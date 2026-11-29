@@ -22,6 +22,16 @@ Then it tests every fix and writes a report with a final **Go / No-Go** verdict.
 
 t-minus was run on **NOTA**, a restaurant-ordering app (Next.js, Supabase, Expo) that had already been audited once. It still found a CRITICAL hole (deleting an account without re-authenticating), fixed it with a test, turned on the auth provider's protections, built branded verification emails, marked required fields, added an accessibility statement and Playwright tests, and proposed four product decisions instead of making them. Verdict: **GO**.
 
+**How the run looked in Claude Code:** a plan in phases, starting with a safety branch.
+
+![t-minus plan: read checklists, checkpoint branch, audit, companion check, fix, test, report](examples/run-plan.png)
+
+It asked once about optional companion tools, credited their authors, and installed only what was picked:
+
+![Companion tools question with authors, links and a None option](examples/companion-question.png)
+
+**What it built:**
+
 ![Verification email in light and dark mode, built during the audit](examples/verification-email.png)
 
 ![Login form before and after: required fields now marked](examples/required-fields.png)
