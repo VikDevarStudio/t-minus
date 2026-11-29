@@ -27,16 +27,7 @@ Then it tests every fix and writes a report with a final **Go / No-Go** verdict.
 ```
 In the Claude desktop app, open the plugin browser in a local Code session and add the marketplace `VikDevarStudio/t-minus`.
 
-**Any agent with the skills CLI** (Claude Code, Cursor, Codex and others)
-```bash
-npx skills add VikDevarStudio/t-minus --skill t-minus
-```
-
-**Manual**
-```bash
-git clone https://github.com/VikDevarStudio/t-minus
-cp -r t-minus/skills/t-minus ~/.claude/skills/
-```
+**Other agents (Cursor, Codex and more) or manual install:** see [INSTALL.md](INSTALL.md).
 
 ## Usage
 
