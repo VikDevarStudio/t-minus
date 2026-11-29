@@ -24,8 +24,9 @@ The detailed checklists live in `references/`. Read each one when you reach its 
 ## How to work
 
 1. **Detect the stack first.** Read the repo: framework, database, auth provider, storage, hosting, payment provider, email/SMS provider, analytics, AI features. Items that name a tool (Supabase, Stripe, Next.js) apply only if that tool is used; otherwise apply the equivalent for the actual stack. Items marked *(if X)* apply only when the app has X.
-2. **Never silently skip an item.** Every item ends up in the report as Fixed / Already OK / Not applicable (with reason) / Needs human.
-3. **Work in phases, in this order**, reading the matching reference file at each phase:
+2. **Audit before you fix.** Do not change any code until the phase (A) audit is written and the companion question has been asked, not even for a CRITICAL finding. Record it as a finding and fix it first thing in phase (B).
+3. **Never silently skip an item.** Every item ends up in the report as Fixed / Already OK / Not applicable (with reason) / Needs human.
+4. **Work in phases, in this order**, reading the matching reference file at each phase:
    - (A) Audit everything and write findings before changing code. Then run the companion check (`companions.md`): detect which companion tools the project already has, and ask the user **once** whether to install any missing ones that fit. Install nothing without a yes, and continue the same way either way.
    - (B) Critical security fixes (`security.md`).
    - (C) Auth and UX fixes (`ux.md`), then walk every user flow and sweep for bugs, typos and rough edges (`polish-and-flows.md`), then edge cases (`reliability.md`).
@@ -34,16 +35,16 @@ The detailed checklists live in `references/`. Read each one when you reach its 
    - (F) Public pages and SEO (`public-pages-seo.md`), only if the app has public or marketing pages.
    - (G) Test every fix, then walk the core user flows once more to confirm nothing broke.
    - (H) Write the report.
-4. **Ask before anything destructive or irreversible:** rewriting git history, dropping or migrating tables with data, rotating live keys, changing the auth provider.
-5. **Fix code, propose product decisions.** Fix bugs, security holes, missing states, accessibility issues, typos and design slop directly. But anything that changes how the product or business works is the user's call: moving or removing sign-up, adding guest checkout, changing onboarding, pricing, fees, refund terms, removing features, or changing what data is collected. For those, explain the problem, propose the change, and ask before doing it. Collect these into one list rather than interrupting for each one.
-6. **Create a safety checkpoint first.** Before changing any code, check that the work is committed (or ask the user to commit) and work on a new branch such as `t-minus-audit`, so every change can be reviewed and reverted.
-7. **Mark legal drafts as drafts.** Every privacy policy, terms, refund, cookie policy, DPA or accessibility statement you write starts with a visible note that it is a draft to be reviewed by a qualified person before publishing.
-8. **Do not break existing features.** Run the app and existing tests after each phase.
-9. **Use general, trusted sources** for legal and security guidance: official provider docs, OWASP, WCAG, and the actual texts of GDPR, CCPA/CPRA, COPPA, CAN-SPAM, DMCA. Do not invent legal facts. Recommend human legal review before launch.
-10. **Verify, do not assume.** Each fix is tested with an automated test or a manual reproduction showing the issue is blocked.
-11. **Extra tools:** run the Cloudflare security audit skill (https://github.com/cloudflare/security-audit-skill/tree/main/skills/security-audit) if available, and run `/security-review` before finishing (Claude Code).
-12. If the user's brief conflicts with a checklist item, resolve it explicitly and note the resolution (see Known tensions).
-13. **Large apps: work phase by phase and save progress.** Write findings and status into `LAUNCH_AUDIT_REPORT.md` as you go, not only at the end, so the audit can continue in a new session if it runs long. If the user asks for one phase only ("run t-minus security only"), do just that phase and its report section.
+5. **Ask before anything destructive or irreversible:** rewriting git history, dropping or migrating tables with data, rotating live keys, changing the auth provider.
+6. **Fix code, propose product decisions.** Fix bugs, security holes, missing states, accessibility issues, typos and design slop directly. But anything that changes how the product or business works is the user's call: moving or removing sign-up, adding guest checkout, changing onboarding, pricing, fees, refund terms, removing features, or changing what data is collected. For those, explain the problem, propose the change, and ask before doing it. Collect these into one list rather than interrupting for each one.
+7. **Create a safety checkpoint first.** Before changing any code, check that the work is committed (or ask the user to commit) and work on a new branch such as `t-minus-audit`, so every change can be reviewed and reverted.
+8. **Mark legal drafts as drafts.** Every privacy policy, terms, refund, cookie policy, DPA or accessibility statement you write starts with a visible note that it is a draft to be reviewed by a qualified person before publishing.
+9. **Do not break existing features.** Run the app and existing tests after each phase.
+10. **Use general, trusted sources** for legal and security guidance: official provider docs, OWASP, WCAG, and the actual texts of GDPR, CCPA/CPRA, COPPA, CAN-SPAM, DMCA. Do not invent legal facts. Recommend human legal review before launch.
+11. **Verify, do not assume.** Each fix is tested with an automated test or a manual reproduction showing the issue is blocked.
+12. **Extra tools:** run the Cloudflare security audit skill (https://github.com/cloudflare/security-audit-skill/tree/main/skills/security-audit) if available, and run `/security-review` before finishing (Claude Code).
+13. If the user's brief conflicts with a checklist item, resolve it explicitly and note the resolution (see Known tensions).
+14. **Large apps: work phase by phase and save progress.** Write findings and status into `LAUNCH_AUDIT_REPORT.md` as you go, not only at the end, so the audit can continue in a new session if it runs long. If the user asks for one phase only ("run t-minus security only"), do just that phase and its report section.
 
 ## Known tensions and how to resolve them
 
@@ -81,5 +82,9 @@ Write `LAUNCH_AUDIT_REPORT.md` with:
 10. Remaining risks and recommendations.
 11. A final **Go / No-Go** verdict: No-Go if any critical security item or any Blocker bug is still open.
 12. The human-only task checklist.
+
+**Keep the report safe to share.** Never write secrets into it. If it contains deployment details (project IDs, internal URLs, emails), tell the user to keep it out of git or redact it before sharing.
+
+**Optional before/after screenshots.** If a browser tool is available, save before and after screenshots of visible fixes to a folder outside the repo (for example `../review/`) for the user's records.
 
 If the audit is a follow-up to an earlier pass, verify earlier fixes instead of redoing them, mark them "Already OK", and append to the existing report.

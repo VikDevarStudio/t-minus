@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.2.2
+
+Lessons from the first real run (on NOTA):
+- **Audit before you fix:** no code changes until the phase (A) audit is written and the companion question is asked, even for CRITICAL findings.
+- **Verification emails:** never show user-entered text (such as a sign-up name) in auth emails; use a generic greeting. Flagged HIGH. The old "greet by username" advice was a content-injection risk.
+- **Hosted auth providers:** turn on the provider's own re-auth settings for password and email changes, since the client SDK can call them directly. Measure the sudo window from the last real sign-in, not the token issue time.
+- **Unused auth callback routes** are removed (login CSRF risk).
+- **Plain-text email fallback** only where the provider supports it.
+- **Safe test accounts:** ask for a test account per role on local or staging data before walking logged-in flows; never create sessions on production.
+- **Report safety:** keep secrets out, and keep reports with deployment details out of git or redact them.
+- Optional before/after screenshots of visible fixes.
+- README: "Tested on a real app" section with screenshots and a sanitized sample report in `examples/`.
+
 ## v1.2.1
 
 - Companion tools no longer tell Claude or the user to add MCP servers (required by the Claude plugin directory). t-minus uses a browser tool or service connector only if one is already connected; local MCP install steps were removed, and the remaining companions are skills and libraries installed from their own READMEs.

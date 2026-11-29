@@ -24,6 +24,7 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - Defend against credential stuffing (rate limits, bot protection, optional breached-password check).
 - **Password reset links** expire, work only once, and are built from a fixed configured domain (never the request Host header) so they cannot point to an attacker's server.
 - Email verification required so nobody can pre-register someone else's email (account pre-hijacking). Link OAuth and password accounts safely.
+- Remove unused auth callback routes (for example an email-link confirmation route when the app signs in with typed codes). Leftover routes can allow login CSRF, signing a victim's browser into the attacker's account.
 - No user enumeration: same response whether or not an email has an account (login, signup, reset).
 - **CSRF protection** on all state-changing requests.
 - **Bot protection** (Turnstile/CAPTCHA) on signup and all public forms.
@@ -92,6 +93,7 @@ Part of the t-minus skill. Work through every item; record each in the report as
 
 **Severity for this section:** CRITICAL items count as critical security items for the Go / No-Go verdict.
 - **CRITICAL:** email/password change or account deletion without re-auth; OTPs never expire or can be reused.
+- **HIGH:** user-entered text (such as a sign-up name) shown in auth emails.
 - **HIGH:** no OTP rate limiting; insecure random generator; codes logged in plain text.
 - **MEDIUM:** sudo window too long; old codes not invalidated; plain-text-only OTP email; missing SPF/DKIM/DMARC.
 - **LOW:** missing `autocomplete="one-time-code"`; email not dark-mode friendly; code hard for email clients to detect.
@@ -99,7 +101,9 @@ Part of the t-minus skill. Work through every item; record each in the report as
 #### Re-authentication (sudo mode)
 - Find every destructive or account-changing action: delete account or data, change email, password or phone, turn 2FA on or off, add API keys, change payment or payout details, transfer ownership, change roles.
 - **Each one requires re-auth** (password, OTP or passkey), even if the user is already logged in. Enforce it on the server, not only in the UI.
+- **Hosted auth providers** (Supabase, Firebase, Auth0, Clerk and similar) often let the client SDK change the password or email directly, so app code cannot block it. Turn on the provider's own protection (for example Supabase "Secure password change" and "Secure email change") and list it as a Needs-human item if only the dashboard can do it.
 - If there is a "sudo mode" window after re-auth, it is short (2 hours or less) and tied to the current session, so it ends on logout or session change.
+- Measure the window from the last **real sign-in** (for example the `auth_time` or `amr` claims in a verified token), not from when the token was issued, because token refresh renews the issue time.
 
 #### OTP hygiene *(if the app uses one-time codes)*
 - Codes **expire** after 5 to 15 minutes.
@@ -114,13 +118,13 @@ Part of the t-minus skill. Work through every item; record each in the report as
 #### Verification email design *(if the app sends OTP or verification emails)*
 Check that verification and OTP emails use a proper HTML template. If they don't, build one that matches the app's branding:
 - App logo at the top.
-- Personal greeting with the username ("Please verify your identity, {username}").
+- A greeting with **no user-entered text** in it: no sign-up name, username or other field the user typed. Anyone can sign up with someone else's email and a "name" like "your account is locked, call this number", and your real email would deliver that text next to a real code. Use a generic greeting ("Hi!"). The same rule applies to every auth email.
 - The code **large, centered, monospace, with wide letter spacing, inside a bordered box**.
 - Expiry note ("This code is valid for 15 minutes and can only be used once").
 - Anti-phishing warning ("Don't share this code. We'll never ask for it by phone or email").
 - Short sign-off ("Thanks, The {App} Team").
 - Works in **light and dark mode**, is mobile-responsive, and uses **inline CSS and table layout** so it renders in Gmail, Outlook and Apple Mail.
-- Includes a **plain-text fallback** (multipart email).
+- Includes a **plain-text fallback** (multipart email) where the email provider supports it. Some hosted auth providers only accept HTML templates; if so, note it as a limitation.
 
 #### "Copy code" friendliness
 Make the code easy for Gmail's "Copy code" chip and OS code autofill to detect:

@@ -18,6 +18,16 @@ Then it tests every fix and writes a report with a final **Go / No-Go** verdict.
 
 > **Why "T-minus"?** In rocket launches, "T" is the moment of liftoff, and "T-minus 10" means ten seconds before launch. During the countdown, every system is checked one by one, and if anything is not safe, the launch is held. This skill does the same for your app.
 
+## Tested on a real app
+
+t-minus was run on **NOTA**, a restaurant-ordering app (Next.js, Supabase, Expo) that had already been audited once. It still found a CRITICAL hole (deleting an account without re-authenticating), fixed it with a test, turned on the auth provider's protections, built branded verification emails, marked required fields, added an accessibility statement and Playwright tests, and proposed four product decisions instead of making them. Verdict: **GO**.
+
+![Verification email in light and dark mode, built during the audit](examples/verification-email.png)
+
+![Login form before and after: required fields now marked](examples/required-fields.png)
+
+A second opinion from the Cloudflare security-audit skill then caught one weakness in t-minus's own email advice (showing the sign-up name in code emails), which is fixed in v1.2.2. Read the full, sanitized [sample report](examples/sample-report.md).
+
 ## Install
 
 **Claude Code (plugin)**

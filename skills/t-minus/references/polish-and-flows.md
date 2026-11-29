@@ -15,7 +15,8 @@ Fix Blockers and Majors. Fix Minor and Polish items when the fix is small and sa
 
 1. **Inventory.** List every route and screen (from the router, pages folder or navigation config) and every role (guest, customer, owner, admin, and so on).
 2. **List the flows** each role can do, end to end. Typical ones: sign up, verify, log in, log out, forgot password, browse, search, filter, view detail, add to cart, edit cart, checkout, pay, see confirmation, track status, view history, edit profile, change password, delete account, and every admin or owner flow.
-3. **Walk each flow** in a real browser if possible (a browser tool if one is already connected in the session, otherwise run the app and step through it, otherwise trace the code path screen by screen). For each flow, try:
+3. **Get safe test accounts first.** Before walking logged-in flows, ask the user for a test account for each role on a local or staging database. Never create accounts, sessions or test data on production. If no safe account exists, trace those flows in code and list them as "Not covered" in the report.
+4. **Walk each flow** in a real browser if possible (a browser tool if one is already connected in the session, otherwise run the app and step through it, otherwise trace the code path screen by screen). For each flow, try:
    - the happy path
    - invalid, empty and extreme input (very long text, emoji, special characters, zero, negative numbers)
    - slow network (throttle to slow 3G) and offline
@@ -26,7 +27,7 @@ Fix Blockers and Majors. Fix Minor and Polish items when the fix is small and sa
    - the same account in two tabs
    - a mobile viewport (360px wide) and a desktop one
    - keyboard only
-4. **Look for dead ends:** screens with no way forward or back, buttons that do nothing, links that go nowhere, flows that end without telling the user what happened.
+5. **Look for dead ends:** screens with no way forward or back, buttons that do nothing, links that go nowhere, flows that end without telling the user what happened.
 
 ---
 
