@@ -20,7 +20,7 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - JWT: strong server-side secret, verify signature and expiry on every request so logins cannot be forged.
 - Tokens in **secure, httpOnly, SameSite cookies**, not localStorage.
 - Sessions expire; stolen tokens do not work forever.
-- **Rate limit** login, OTP verification, signup and password reset. OTP/login codes not guessable (length, short expiry, attempt limits, lockout).
+- **Rate limit** login, OTP verification, signup and password reset. OTP rules and re-auth for sensitive actions are in 2.13.
 - Defend against credential stuffing (rate limits, bot protection, optional breached-password check).
 - **Password reset links** expire, work only once, and are built from a fixed configured domain (never the request Host header) so they cannot point to an attacker's server.
 - Email verification required so nobody can pre-register someone else's email (account pre-hijacking). Link OAuth and password accounts safely.
@@ -88,7 +88,49 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - Logging in place so attacks are noticed.
 - Logs never contain passwords, tokens or card numbers.
 
-### 2.13 Attack scenarios to test (each must be shown blocked)
+### 2.13 Step-up auth, OTP hygiene and verification emails
+
+**Severity for this section:** CRITICAL items count as critical security items for the Go / No-Go verdict.
+- **CRITICAL:** email/password change or account deletion without re-auth; OTPs never expire or can be reused.
+- **HIGH:** no OTP rate limiting; insecure random generator; codes logged in plain text.
+- **MEDIUM:** sudo window too long; old codes not invalidated; plain-text-only OTP email; missing SPF/DKIM/DMARC.
+- **LOW:** missing `autocomplete="one-time-code"`; email not dark-mode friendly; code hard for email clients to detect.
+
+#### Re-authentication (sudo mode)
+- Find every destructive or account-changing action: delete account or data, change email, password or phone, turn 2FA on or off, add API keys, change payment or payout details, transfer ownership, change roles.
+- **Each one requires re-auth** (password, OTP or passkey), even if the user is already logged in. Enforce it on the server, not only in the UI.
+- If there is a "sudo mode" window after re-auth, it is short (2 hours or less) and tied to the current session, so it ends on logout or session change.
+
+#### OTP hygiene *(if the app uses one-time codes)*
+- Codes **expire** after 5 to 15 minutes.
+- Codes **work only once** and are invalidated right after use.
+- **Requesting a new code invalidates the old one.**
+- Wrong attempts are **rate-limited or locked out** per account and per IP.
+- Codes come from a **cryptographically secure random generator** (e.g. `crypto.randomInt`, `secrets`), never `Math.random()`.
+- Codes are **stored hashed** and **never logged** (check application logs, error trackers and email provider logs).
+- **Verification happens server-side only.** The correct code is never sent to the browser.
+- The OTP input uses `autocomplete="one-time-code"` and `inputmode="numeric"` so iOS, Android and browsers can autofill it.
+
+#### Verification email design *(if the app sends OTP or verification emails)*
+Check that verification and OTP emails use a proper HTML template. If they don't, build one that matches the app's branding:
+- App logo at the top.
+- Personal greeting with the username ("Please verify your identity, {username}").
+- The code **large, centered, monospace, with wide letter spacing, inside a bordered box**.
+- Expiry note ("This code is valid for 15 minutes and can only be used once").
+- Anti-phishing warning ("Don't share this code. We'll never ask for it by phone or email").
+- Short sign-off ("Thanks, The {App} Team").
+- Works in **light and dark mode**, is mobile-responsive, and uses **inline CSS and table layout** so it renders in Gmail, Outlook and Apple Mail.
+- Includes a **plain-text fallback** (multipart email).
+
+#### "Copy code" friendliness
+Make the code easy for Gmail's "Copy code" chip and OS code autofill to detect:
+- The subject clearly says it is a code, e.g. "[{App}] Your verification code".
+- The code is **real text, not an image**, on its own line, and not split across elements or broken up with spaces or dashes in the HTML (use CSS letter spacing for the look).
+- **Only one code-like number** in the email: no order numbers, dates or IDs that look like codes.
+- The sending domain has **SPF, DKIM and DMARC** set up. Unauthenticated mail is less likely to get smart features and more likely to land in spam.
+- In the report, note that Gmail decides on its own whether to show the chip. These steps improve the odds but cannot guarantee it.
+
+### 2.14 Attack scenarios to test (each must be shown blocked)
 1. Type `/admin` and get in.
 2. Change an ID in the URL to see another user's data.
 3. Find an API key in the browser.
@@ -120,3 +162,5 @@ Part of the t-minus skill. Work through every item; record each in the report as
 29. Load the site in an invisible frame.
 30. Bounce users to a phishing page.
 31. Discover which emails have accounts.
+32. Change the email or delete the account from a stolen session without re-entering the password.
+33. Reuse an old or already-used OTP.

@@ -12,6 +12,7 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - **Cookie Policy.**
 - **DPA** offered to business customers *(if B2B)*.
 - **Business details** (legal entity, contact).
+- **Accessibility statement** and a working way to report accessibility problems. Inaccessible apps can draw complaints and lawsuits (e.g. ADA in the US, European Accessibility Act in the EU); the full checks are in `accessibility-and-design.md`.
 
 ### 4.2 Consent and data rights
 - Unticked checkbox required to accept Terms; all form consents reviewed.

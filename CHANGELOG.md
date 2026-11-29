@@ -1,5 +1,28 @@
 # Changelog
 
+## v1.2.0
+
+**New checks**
+- Polish, bugs, typos and user flows: t-minus walks every flow for every role, sweeps for console errors, dead buttons, placeholder text and typos, and ranks findings Blocker / Major / Minor / Polish.
+- Screen states in depth: loading, success, error, empty and partial states on every screen; graceful degradation per section; which loader to use and when (with timing rules); error messages with what, why and next step; toast vs modal vs inline placement; no silent failures; all six button states; smarter forms; Fitts's Law tap targets; smooth, non-flickering transitions.
+- UX laws and onboarding: sign-up as late as possible, onboarding that sells outcomes, personalization, activation checklists, useful (not spammy) notifications, one primary action per screen, progressive disclosure, familiar placement by platform and language direction, and convenience features to suggest where they fit.
+- Accessibility is now a full WCAG 2.2 AA checklist, including screen reader testing and an accessibility statement.
+- Semantic colors (success, error, warning, info, neutral) defined as tokens and used consistently.
+- Clutter removal: no explanatory subtitle under every heading, no helper text that repeats the label, no decoration that adds nothing.
+- New App Store / Google Play submission checklist for mobile apps.
+- Step-up auth, OTP hygiene and verification emails: re-auth for sensitive actions, strict OTP rules, branded HTML verification emails with plain-text fallback, "Copy code"-friendly formatting and SPF/DKIM/DMARC, with CRITICAL / HIGH / MEDIUM / LOW severity. Two new attack scenarios (33 total).
+
+**Companion tools (optional)**
+- t-minus detects whether the project already has what tools like Playwright, Supabase MCP, UI UX Pro Max, Superpowers, shadcn/ui, 21st.dev, Motion and Magic UI provide, suggests the missing ones with credit to their authors, and asks before installing anything.
+
+**How it works**
+- Fixes code directly, but proposes product and business changes (sign-up placement, guest checkout, pricing, data collected) and asks first.
+- Works on a separate branch after checking the work is committed.
+- Marks every legal page it writes as a draft for review.
+- Saves progress to the report as it goes, and can run a single phase on request.
+- Go / No-Go is now also No-Go when any Blocker bug is open.
+- README: honest "What it can't do" section and phase-by-phase usage.
+
 ## v1.1.0
 
 - Split the checklists into `skills/t-minus/references/` so Claude loads each one only when it reaches that phase. `SKILL.md` is now a short overview.
