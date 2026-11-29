@@ -98,6 +98,20 @@ t-minus works on its own. During the audit it also checks whether your project a
 
 Full details, detection rules and install commands: [companions.md](skills/t-minus/references/companions.md). All of these belong to their authors and are under their own licenses. t-minus does not include their code.
 
+## What it runs and sends
+
+t-minus is instructions only: Markdown files with no scripts, hooks, MCP servers or bundled code. It does not send data anywhere by itself.
+
+When you run it, it asks Claude to work inside your project with the tools your session already has:
+
+- Read your code and run your project's own build, typecheck, lint and tests
+- Run standard audit commands such as `npm audit` and a git history scan for leaked keys (for example gitleaks, if installed)
+- Look up official documentation on the web (OWASP, WCAG, provider docs, app store guidelines)
+- Create a branch, edit files to fix issues, and write `LAUNCH_AUDIT_REPORT.md`
+- Suggest optional companion tools and install them **only if you say yes**
+
+It asks before anything destructive, such as rewriting git history, migrating data or rotating keys.
+
 ## What it can't do
 
 - **Guarantee zero bugs.** It is a very thorough checklist run by Claude, not a proof. Results depend on the size of the app and the session; big apps work best phase by phase.
