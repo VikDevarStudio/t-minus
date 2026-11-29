@@ -75,17 +75,17 @@ t-minus works on its own. During the audit it also checks whether your project a
 
 | Tool | By | Helps with |
 |---|---|---|
-| [Playwright MCP](https://github.com/microsoft/playwright-mcp) and [Playwright](https://github.com/microsoft/playwright) | Microsoft | Clicking through every user flow in a real browser |
+| [Playwright Test](https://github.com/microsoft/playwright) | Microsoft | Turning user flows into repeatable browser tests |
 | [Cloudflare security-audit skill](https://github.com/cloudflare/security-audit-skill) | Cloudflare | A second security review |
-| [Supabase MCP](https://github.com/supabase-community/supabase-mcp) | Supabase | Checking tables, RLS and the security advisor directly |
-| [Stripe MCP](https://docs.stripe.com/mcp) | Stripe | Checking prices and webhooks against your code |
 | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | nextlevelbuilder | Design-system and UX review |
 | [PRD skill](https://github.com/github/awesome-copilot) | GitHub | Writing requirements for your next feature |
 | [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent (obra) | Planning and test-driven development for your next build |
 | [shadcn/ui](https://github.com/shadcn-ui/ui) | shadcn | Accessible components you own |
-| [21st.dev](https://github.com/21st-dev/magic-mcp) | 21st.dev | Component and design references |
 | [Motion](https://github.com/motiondivision/motion) | Motion | Purposeful animation and gestures |
 | [Magic UI](https://github.com/magicuidesign/magicui) | Magic UI | Animated components for marketing pages |
+| [21st.dev](https://21st.dev) | 21st.dev | Component and design references |
+
+t-minus never adds MCP servers or connectors. If you already have a browser tool or a service connector (such as your database) connected, it uses it during the audit, read-only where possible.
 
 Full details, detection rules and install commands: [companions.md](skills/t-minus/references/companions.md). All of these belong to their authors and are under their own licenses. t-minus does not include their code.
 

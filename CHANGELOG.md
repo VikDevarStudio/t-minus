@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.2.1
+
+- Companion tools no longer tell Claude or the user to add MCP servers (required by the Claude plugin directory). t-minus uses a browser tool or service connector only if one is already connected; local MCP install steps were removed, and the remaining companions are skills and libraries installed from their own READMEs.
+- Added a listing icon, `PRIVACY.md`, and a "What it runs and sends" section in the README; alternate install methods moved to `INSTALL.md`.
+
 ## v1.2.0
 
 **New checks**
@@ -13,7 +18,7 @@
 - Step-up auth, OTP hygiene and verification emails: re-auth for sensitive actions, strict OTP rules, branded HTML verification emails with plain-text fallback, "Copy code"-friendly formatting and SPF/DKIM/DMARC, with CRITICAL / HIGH / MEDIUM / LOW severity. Two new attack scenarios (33 total).
 
 **Companion tools (optional)**
-- t-minus detects whether the project already has what tools like Playwright, Supabase MCP, UI UX Pro Max, Superpowers, shadcn/ui, 21st.dev, Motion and Magic UI provide, suggests the missing ones with credit to their authors, and asks before installing anything.
+- t-minus detects whether the project already has what tools like Playwright, UI UX Pro Max, Superpowers, shadcn/ui, 21st.dev, Motion and Magic UI provide, suggests the missing ones with credit to their authors, and asks before installing anything.
 
 **How it works**
 - Fixes code directly, but proposes product and business changes (sign-up placement, guest checkout, pricing, data collected) and asks first.
