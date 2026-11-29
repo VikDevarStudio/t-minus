@@ -4,7 +4,7 @@ The recommended way for Claude is the plugin (see the README). These options are
 
 **Any agent with the skills CLI** (Claude Code, Cursor, Codex and others)
 ```bash
-npx skills add VikDevarStudio/t-minus --skill t-minus
+npx skills@1.9.1 add VikDevarStudio/t-minus --skill t-minus
 ```
 
 **Manual**

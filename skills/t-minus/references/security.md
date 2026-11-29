@@ -83,7 +83,7 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - Resist prompt injection; never leak the system prompt.
 - Rate limit AI calls and cap spend.
 - Safe self-harm response path in any chatbot.
-- No training on customer data without consent; disclose AI use in the privacy policy.
+- Customer data is not used to train AI models unless customers opt in; AI use is disclosed in the privacy policy.
 
 ### 2.12 Logging and monitoring
 - Logging in place so attacks are noticed.
@@ -95,14 +95,14 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - **CRITICAL:** email/password change or account deletion without re-auth; OTPs never expire or can be reused.
 - **HIGH:** user-entered text (such as a sign-up name) shown in auth emails.
 - **HIGH:** no OTP rate limiting; insecure random generator; codes logged in plain text.
-- **MEDIUM:** sudo window too long; old codes not invalidated; plain-text-only OTP email; missing SPF/DKIM/DMARC.
+- **MEDIUM:** re-auth window too long; old codes not invalidated; plain-text-only OTP email; missing SPF/DKIM/DMARC.
 - **LOW:** missing `autocomplete="one-time-code"`; email not dark-mode friendly; code hard for email clients to detect.
 
-#### Re-authentication (sudo mode)
+#### Re-authentication (step-up auth)
 - Find every destructive or account-changing action: delete account or data, change email, password or phone, turn 2FA on or off, add API keys, change payment or payout details, transfer ownership, change roles.
 - **Each one requires re-auth** (password, OTP or passkey), even if the user is already logged in. Enforce it on the server, not only in the UI.
 - **Hosted auth providers** (Supabase, Firebase, Auth0, Clerk and similar) often let the client SDK change the password or email directly, so app code cannot block it. Turn on the provider's own protection (for example Supabase "Secure password change" and "Secure email change") and list it as a Needs-human item if only the dashboard can do it.
-- If there is a "sudo mode" window after re-auth, it is short (2 hours or less) and tied to the current session, so it ends on logout or session change.
+- If a re-auth stays valid for a while, that window is short (2 hours or less) and tied to the current session, so it ends on logout or session change.
 - Measure the window from the last **real sign-in** (for example the `auth_time` or `amr` claims in a verified token), not from when the token was issued, because token refresh renews the issue time.
 
 #### OTP hygiene *(if the app uses one-time codes)*

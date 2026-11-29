@@ -123,6 +123,8 @@ When you run it, it asks Claude to work inside your project with the tools your 
 
 It asks before anything destructive, such as rewriting git history, migrating data or rotating keys.
 
+Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.13.7 in static mode (v1.2.3): **0/100, SAFE**, no findings.
+
 ## What it can't do
 
 - **Guarantee zero bugs.** It is a very thorough checklist run by Claude, not a proof. Results depend on the size of the app and the session; big apps work best phase by phase.

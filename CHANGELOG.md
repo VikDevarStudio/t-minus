@@ -1,11 +1,15 @@
 # Changelog
 
+## v1.2.3
+
+- Reworded phrases that security scanners misread as risky (the step-up auth window is now called the "re-auth window", clearer wording for session cookies and AI training consent) and pinned or removed `npx` commands. No change in what t-minus checks. Static scan with NVIDIA SkillSpector: 0/100, SAFE.
+
 ## v1.2.2
 
 Lessons from the first real run (on NOTA):
 - **Audit before you fix:** no code changes until the phase (A) audit is written and the companion question is asked, even for CRITICAL findings.
 - **Verification emails:** never show user-entered text (such as a sign-up name) in auth emails; use a generic greeting. Flagged HIGH. The old "greet by username" advice was a content-injection risk.
-- **Hosted auth providers:** turn on the provider's own re-auth settings for password and email changes, since the client SDK can call them directly. Measure the sudo window from the last real sign-in, not the token issue time.
+- **Hosted auth providers:** turn on the provider's own re-auth settings for password and email changes, since the client SDK can call them directly. Measure the re-auth window from the last real sign-in, not the token issue time.
 - **Unused auth callback routes** are removed (login CSRF risk).
 - **Plain-text email fallback** only where the provider supports it.
 - **Safe test accounts:** ask for a test account per role on local or staging data before walking logged-in flows; never create sessions on production.

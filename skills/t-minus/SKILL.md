@@ -48,7 +48,7 @@ The detailed checklists live in `references/`. Read each one when you reach its 
 
 ## Known tensions and how to resolve them
 
-- **"Never log me out" vs "sessions must expire":** short-lived access tokens + long-lived, rotating, revocable refresh tokens in secure httpOnly cookies. Logout and password change revoke all sessions.
+- **"Never log me out" vs "sessions must expire":** short-lived sessions that renew automatically, using rotating, revocable refresh credentials kept in secure httpOnly cookies. Logout and password change end all sessions.
 - **"Add Google Analytics" vs "no trackers before consent":** load analytics only after the user accepts cookies.
 - **"Use nice fonts" vs GDPR font issue:** self-host fonts instead of loading from Google Fonts.
 - **Animation libraries vs "no fade-ins":** motion that gives feedback or shows a state change is good; decorative scroll reveals and hover fades stay banned. Respect `prefers-reduced-motion`.

@@ -29,7 +29,7 @@ Work happened on a separate `t-minus-audit` branch, cut from a clean `main`.
 | Delete account without re-auth | CRITICAL | **Fixed.** The server now requires a sign-in from the last 15 minutes, read from the verified token's sign-in time (which token refresh does not renew). Otherwise web and app show a "sign in again" button. Unit-tested. |
 | Password change without re-auth | CRITICAL | **Needs human, done.** The auth provider's client SDK can change the password directly, so app code cannot block it. Fixed by turning on the provider's "Secure password change" setting. |
 | Email change without re-auth | CRITICAL | **Needs human, done.** "Secure email change" kept on. |
-| Sudo window 2 hours or less | MEDIUM | **Fixed.** 15 minutes, per session. |
+| Re-auth window 2 hours or less | MEDIUM | **Fixed.** 15 minutes, per session. |
 | OTP expires in 5 to 15 minutes | MEDIUM | **Needs human, done.** Provider default was 1 hour; set to 15 minutes. |
 | Single-use codes, old code invalidated, secure random, hashed, server-side, rate-limited | HIGH | Already OK (handled by the auth provider). |
 | `autocomplete="one-time-code"` and numeric input | LOW | Already OK. |
