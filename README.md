@@ -23,7 +23,7 @@ Then it tests every fix and writes a report with a final **Go / No-Go** verdict.
 
 ## Benchmark: 60 of 60 known problems found
 
-On **Brewly**, a test app broken on purpose with 60 confirmed problems (security, reliability, UX and accessibility, legal, operations), t-minus v1.3.1 found **all 60**, fixed **54**, and left the other 6 open for the owner with a clear note on each. Every fix was re-checked by attacking the fixed app again, not taken from the report. It also found 5 real problems the answer key didn't list, such as a payment stub that always succeeded. Claude without the skill listed about 16 security problems and fixed nothing.
+On **Brewly**, a test app broken on purpose with 60 confirmed problems (security, reliability, UX and accessibility, legal, operations), t-minus found **all 60** in two separate runs. v1.3.3 fixed **56** and left the other 4 open for the owner with a clear note on each, and its verdict was No-Go because the legal pages were still drafts. Every fix was re-checked by attacking the fixed app again, not taken from the report. It also found 5 real problems the answer key didn't list, such as a payment stub that always succeeded. Claude without the skill listed about 16 security problems and fixed nothing.
 
 This is a self-test (the test app was made by the t-minus author), so read the [full benchmark](examples/benchmark-brewly.md) for the method and its limits.
 

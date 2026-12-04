@@ -1,6 +1,16 @@
 # Benchmark: t-minus on Brewly (60 known problems)
 
-**Result: 60 of 60 known problems found, 54 fixed, 6 correctly left open for the owner. 0 missed.**
+**Two runs, both 60 of 60 known problems found, 0 missed.**
+
+| | Run 1 (v1.3.1) | Run 2 (v1.3.3) |
+|---|---|---|
+| Known problems found | 60 / 60 | 60 / 60 |
+| Fixed | 54 | 56 |
+| Left open for the owner | 6 | 4 |
+| Verdict | Go, with conditions | **No-Go** (draft legal pages, fake payments) |
+| Whole session, from Claude Code's `/cost` | $6.79, 17 min API time, 101K output tokens | **$4.94, 14 min API time, 79.5K output tokens** |
+
+Run 2 is described under [Second run](#second-run-v133). Everything above it is about run 1.
 
 | | |
 |---|---|
@@ -63,5 +73,32 @@ Asked to review the same app without t-minus, Claude listed about 16 security pr
 - **It is a self-test, not an independent benchmark.** Brewly and its answer key were written by the t-minus author, with Claude, while t-minus was being built. Known problem types are likelier to be caught than unfamiliar ones.
 - One app, one run, one model. Results on a real, larger codebase will vary.
 - The 6 open items and the extra findings were judged by hand.
+
+## Second run (v1.3.3)
+
+The same app, a fresh copy and a new session, after the v1.3.3 changes. It was scored the same way: the fixed code was copied to a separate machine and attacked again.
+
+**What changed in the result:**
+- **2 more fixes:** it built an account page with password change, data download and account deletion (both re-checking the password first), which closes two items left open in run 1.
+- **Correct verdict:** No-Go, because the privacy policy and terms were still drafts with placeholders and payments were still fake. Fake payments now fail closed: orders are refused in production until a real provider is connected.
+- **The three v1.3.3 fixes worked:** it said up front that `/security-review` couldn't run without a git remote and reviewed its own diff by hand, it found and installed the PRD companion, and it applied the stricter verdict rule.
+- **It repaired the one-time sign-in code properly** (6 random digits, expiry, attempt limits, never sent back to the browser) instead of switching the feature off.
+- **A new real find:** the `.env` file with the payment key had been committed to git. It asked before rewriting the history to remove it, and told the owner to rotate the key.
+
+**Re-checked on the separate machine:** every attack listed above is blocked, its 19 API tests pass, and the browser checks (script in a note, double-click, prices, labels, no `alert()`, no token in browser storage) all pass.
+
+**Usage**, from Claude Code's `/cost` for each whole session:
+
+| | Run 1 (v1.3.1) | Run 2 (v1.3.3) | Change |
+|---|---|---|---|
+| Cost | $6.79 | $4.94 | −27% |
+| Output tokens | 101K | 79.5K | −21% |
+| Cache reads | 14.5M | 8.9M | −39% |
+| API time | 17 min | 14 min | −18% |
+| Wall time | 22 min | 20 min | −9% |
+
+Run 2 cost about a quarter less while fixing more, which fits the v1.3.2 "work lean" rules (load checklists only when needed, read files once). But the sessions weren't identical: after its report, run 1 also built two features the owner asked for (pay at pickup and an owner screen), while run 2 built its extra work (an account page) inside the audit. So treat the saving as a good sign from one pair of runs, not a measured effect of the lean rules alone.
+
+**Still open after run 2:** whether to keep collecting birth date and home address (product decision), backups, error tracking, and database foreign keys.
 
 Found something t-minus missed on your own app? Use the [t-minus missed something](https://github.com/VikDevarStudio/t-minus/issues/new/choose) form.
