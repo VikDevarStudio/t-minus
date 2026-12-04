@@ -19,6 +19,8 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - **Cookie consent banner** with a **Reject** button as easy as Accept.
 - No trackers/analytics loaded before consent.
 - Data minimization: do not collect unnecessary data.
+- **Follow the privacy law where your users are**, not only GDPR and CCPA. Examples: Indonesia's UU PDP (Law No. 27 of 2022), Brazil's LGPD, Canada's PIPEDA, the UK GDPR. Check what each requires for consent, user rights and breach notification, using official sources.
+- **Data retention:** decide how long personal data, logs and backups are kept, say it in the privacy policy, and actually delete or anonymize data after that time.
 - Users can **export** their data and **request deletion**.
 - **Age gate:** ask age at signup; no children's data without parental consent (COPPA, under 13).
 - *(If the app collects data for research or a study)* participants give informed consent before any data is collected (an unticked checkbox linked to a plain-language notice), the notice says what is collected, why, for how long and how results are published, and ethics review is obtained where required.

@@ -1,0 +1,17 @@
+# Contributing to t-minus
+
+Thanks for helping. The most useful contribution is telling us about a launch problem t-minus missed.
+
+## Reporting
+
+- **t-minus missed something:** open an issue with the "t-minus missed something" form. Say what went wrong and how Claude could check for it.
+- **t-minus did something wrong:** use the "Bug in t-minus" form, with the version and mode.
+- **Never post secrets, keys, private URLs or personal data**, including in report excerpts.
+
+## Changing the checklists
+
+- Checklists live in `skills/t-minus/references/`. Add an item to the file that matches its area, in the same style: one short, checkable line, with *(if X)* when it only applies to some apps.
+- Keep items general (not tied to one product) and right-sized: no new infrastructure pushed on small apps.
+- Don't add instructions that tell Claude or the user to add MCP servers, or that run downloaded code. The Claude plugin directory rejects them.
+- Update `CHANGELOG.md`, and bump the version in `.claude-plugin/plugin.json` (patch for wording fixes, minor for new checks or modes).
+- Optional but appreciated: run a static scan with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) (`skillspector scan . --no-llm`) and reword anything it misreads.

@@ -12,6 +12,7 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - **Native-app feel** for consumer apps: installable PWA (manifest, icons, splash, standalone display, offline shell), bottom navigation, native-style transitions, large touch targets; or a native wrapper (e.g. Capacitor) if better. Explain the choice. If the app goes to the App Store, a thin wrapper around a website can be rejected; see `app-store.md`.
 - **Primary actions always reachable:** e.g. a sticky/floating cart or checkout bar once items are added (with count and total), not a button buried at the bottom of the page.
 - **Profile page and logout** exist and are easy to find.
+- **Support and feedback:** users can easily report a problem or contact you from inside the app (a help or contact link, or a feedback form), and someone actually reads it.
 - **Check for more:** walk every user flow end to end for each role and fix other UX problems.
 
 ### 1.2 Accounts and onboarding

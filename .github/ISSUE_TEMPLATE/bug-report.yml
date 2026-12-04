@@ -1,0 +1,44 @@
+name: Bug in t-minus
+description: t-minus did something wrong, skipped a step, or broke something
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please **do not paste secrets, keys, private URLs or anyone's personal data**. Shorten or redact report excerpts before posting.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      placeholder: "Example: in review mode it still edited a file."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
+      placeholder: "The command or prompt you used, and what kind of app it ran on."
+  - type: input
+    id: version
+    attributes:
+      label: t-minus version and mode
+      placeholder: "Example: v1.3.0, review"
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you run it?
+      options:
+        - Claude Code (plugin)
+        - Claude Code (manual install)
+        - Claude desktop app
+        - Another agent via the skills CLI
+        - Other

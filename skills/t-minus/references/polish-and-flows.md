@@ -163,6 +163,9 @@ For every screen and every section that loads data, check that all of these exis
 - No horizontal scrolling at 360px.
 
 ### Speed
+- **Core Web Vitals** on the main pages pass Google's "good" thresholds on a mid-range phone: LCP (main content shows) under 2.5 s, INP (response to taps and clicks) under 200 ms, CLS (layout shift) under 0.1. Measure with Lighthouse or PageSpeed Insights.
+- **JavaScript bundle size** is reasonable: no huge libraries for small jobs, heavy parts loaded only when needed.
+- **Images** are resized to the size they are shown at, in a modern format (WebP or AVIF), with width and height set.
 - Route changes feel instant (prefetch likely next pages where the framework supports it).
 - Search inputs are debounced. Long lists paginate or virtualize, with a loading indicator.
 - No fake delays added to look busy.

@@ -28,6 +28,7 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - No user enumeration: same response whether or not an email has an account (login, signup, reset).
 - **CSRF protection** on all state-changing requests.
 - **Bot protection** (Turnstile/CAPTCHA) on signup and all public forms.
+- *(Growing, or if the app handles money or sensitive data)* users can turn on **two-factor authentication** (an authenticator app or passkeys), with recovery codes.
 
 ### 2.3 Authorization and access control
 - Admin/staff routes locked server-side by role; typing `/admin` gets nobody in.
@@ -55,6 +56,9 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - Discount/promo codes cannot be redeemed repeatedly (per-user and global limits enforced atomically).
 - Idempotency keys: double-tapping pay never creates duplicate orders or charges.
 - **Scores, points, leaderboards, referral credits and prizes** are calculated on the server, or at least checked for plausibility there (realistic minimum time, maximum possible score, one entry per person). If real money or prizes depend on them, verify winners before paying out.
+- **Money is stored and calculated exactly:** integer minor units (cents, or whole rupiah) or a decimal type, never floating-point numbers (`0.1 + 0.2` is not `0.3`). One rounding rule, applied in one place, on the server.
+- Taxes, fees and shipping are shown **before** the user pays, and the total charged matches the total shown.
+- Every payment produces a receipt or invoice the user can find later, and refunds or cancellations actually work end to end (status updated, money returned, user told).
 
 ### 2.7 File uploads and storage *(if uploads)*
 - Check real file type (magic bytes, not extension) and size; only allowed types.

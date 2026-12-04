@@ -1,0 +1,50 @@
+name: t-minus missed something
+description: A launch problem t-minus should have caught but didn't
+title: "[Missed] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping make t-minus better. Please **do not paste secrets, keys, private URLs or anyone's personal data**. Describe the problem in general terms.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong after launch (or what you found yourself)?
+      placeholder: "Example: users could submit the checkout form twice and got charged twice."
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: How could t-minus check for it?
+      description: What should Claude look for in the code or the running app?
+      placeholder: "Example: check that the pay button is disabled while the request runs and that the server uses an idempotency key."
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which area does it belong to?
+      options:
+        - Security
+        - Legal and compliance
+        - Reliability and edge cases
+        - UX, user flows and polish
+        - Accessibility and design
+        - Production readiness and operations
+        - App Store / Google Play
+        - Public pages and SEO
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: stack
+    attributes:
+      label: Stack (optional)
+      placeholder: "Example: Next.js, Supabase, Stripe, Vercel"
+  - type: input
+    id: version
+    attributes:
+      label: t-minus version and mode (optional)
+      placeholder: "Example: v1.3.0, full"

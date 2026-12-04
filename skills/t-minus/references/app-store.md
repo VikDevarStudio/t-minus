@@ -40,3 +40,14 @@ Store rules change. Before submitting, check every item against the current [App
 - A way to filter objectionable content, and a process to act on reports quickly.
 - Published contact information for complaints.
 - Violations here can lead to removal, and repeated serious violations can put the whole developer account at risk.
+
+## Mobile app quality *(used by full, audit and store modes)*
+- **Test on real devices**, not only simulators: at least one small, older phone and one recent one, on both platforms you ship.
+- **Startup time and app size** stay reasonable: no huge bundled assets, heavy work deferred until after the first screen.
+- **Offline and poor connections:** the app opens without a network, shows cached content where it makes sense, and recovers when the connection returns.
+- **Deep links and universal links** open the right screen, including when the user is logged out or the app was closed.
+- **Push notifications:** permission asked in context, every notification useful, and tapping one opens the related screen (see `ux.md`).
+- **Old app versions keep working** after backend changes, because users update late. Show a clear "please update" message only when an old version truly can't work (see `operations.md`, API versioning).
+- **Over-the-air updates** (for example Expo EAS Update) are used for fixes only, not to add or change features after review.
+- **Crash reporting** is set up, so crashes on users' phones are visible.
+- Screen reader pass with VoiceOver and TalkBack, safe areas, and tap targets (see `accessibility-and-design.md` and `polish-and-flows.md`).

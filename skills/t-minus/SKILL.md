@@ -11,15 +11,41 @@ The detailed checklists live in `references/`. Read each one when you reach its 
 
 | Phase | Checklist |
 |---|---|
+| Quick check (quick mode only) | [references/quick.md](references/quick.md) |
 | Companion tools (optional) | [references/companions.md](references/companions.md) |
 | Security | [references/security.md](references/security.md) (includes 35 attack scenarios to test) |
 | UX and product | [references/ux.md](references/ux.md) |
 | Polish, bugs, typos and user flows | [references/polish-and-flows.md](references/polish-and-flows.md) |
 | Reliability and edge cases | [references/reliability.md](references/reliability.md) |
+| Production readiness and operations (right-sized) | [references/operations.md](references/operations.md) |
 | Legal and compliance | [references/legal.md](references/legal.md) |
 | App Store / Google Play submission *(if mobile)* | [references/app-store.md](references/app-store.md) |
 | Accessibility and design | [references/accessibility-and-design.md](references/accessibility-and-design.md) |
 | Public pages and SEO | [references/public-pages-seo.md](references/public-pages-seo.md) |
+
+## Modes
+
+Run the mode the user asks for. If they name no mode, run **full**. If they name a single area ("security only", "just UX"), run only that area's checklists.
+
+| Mode | Question it answers | Checklists |
+|---|---|---|
+| **full** (default) | Is the app ready to launch? | All of them, in the phase order below |
+| **audit** | Will it get hacked, sued or rejected? | `security.md`, `reliability.md`, `legal.md`, `app-store.md` *(if mobile)* |
+| **ux** | Does it work well and feel good to use? | `ux.md`, `polish-and-flows.md`, `accessibility-and-design.md`, `public-pages-seo.md` *(if public pages)* |
+| **advanced** | Will it hold up in production as it grows? | `operations.md` (right-sized to the app), plus a deeper look at its "Later" topics where the app is growing or large |
+| **quick** | Is anything a launch blocker right now? | `quick.md` only (about 10 to 15 minutes, blockers only) |
+| **store** | Will the mobile app pass review and work well on phones? | `app-store.md` (including Mobile app quality), plus the mobile parts of `ux.md`, `polish-and-flows.md` and `accessibility-and-design.md` |
+| **review** | What is wrong, without touching anything? | Same checklists as full (or the area the user names), **read-only** |
+| **verify** | Did the last audit's fixes really work? | The findings in the existing `LAUNCH_AUDIT_REPORT.md` |
+
+**review mode rules:** do not change any code, configuration or dependencies, do not create branches, and do not install anything. Only read, run safe read-only checks (build, typecheck, lint, tests, audit commands that do not modify files), and write `LAUNCH_AUDIT_REPORT.md`. Every finding is recorded as "Open" with a suggested fix, instead of being fixed.
+
+**verify mode rules:** read the existing `LAUNCH_AUDIT_REPORT.md` first; if there is none, say so and suggest quick or full mode. Re-test every item marked Fixed and every attack scenario marked blocked, ask the user whether each Needs-human item is done, and re-run the build, tests and core user flows to catch regressions. Do not start new checklist areas. If a fix failed or broke something, record it and fix it following How to work. Append a "Verify" section to the report with each item re-checked, its result, and an updated verdict.
+
+
+Every mode follows **How to work** below (stack detection, audit before fixing, safety branch, asking before anything destructive, proposing product decisions) and writes the report. The one exception is **review**, which makes no changes at all, so it skips the branch and the fixing steps. The companion check only suggests tools relevant to the chosen mode.
+
+In any mode other than full, the report starts by naming the mode and listing the areas **not** checked, and the Go / No-Go verdict covers **only the checked areas**. Never call a partial run a full launch Go.
 
 ## How to work
 
@@ -29,7 +55,7 @@ The detailed checklists live in `references/`. Read each one when you reach its 
 4. **Work in phases, in this order**, reading the matching reference file at each phase:
    - (A) Audit everything and write findings before changing code. Then run the companion check (`companions.md`): detect which companion tools the project already has, and ask the user **once** whether to install any missing ones that fit. Install nothing without a yes, and continue the same way either way.
    - (B) Critical security fixes (`security.md`).
-   - (C) Auth and UX fixes (`ux.md`), then walk every user flow and sweep for bugs, typos and rough edges (`polish-and-flows.md`), then edge cases (`reliability.md`).
+   - (C) Auth and UX fixes (`ux.md`), then walk every user flow and sweep for bugs, typos and rough edges (`polish-and-flows.md`), then edge cases (`reliability.md`), then production readiness sized to the app (`operations.md`).
    - (D) Legal pages and consent flows (`legal.md`), then store submission rules if the app ships to the App Store or Google Play (`app-store.md`).
    - (E) Accessibility and design cleanup (`accessibility-and-design.md`).
    - (F) Public pages and SEO (`public-pages-seo.md`), only if the app has public or marketing pages.
@@ -56,6 +82,7 @@ The detailed checklists live in `references/`. Read each one when you reach its 
 - **"Disable the button until the form is valid" vs "users hunting for why it's disabled":** disable only when the reason is obvious and shown; for long forms keep submit enabled and jump to the first problem on click. Always disable while a request is in flight.
 - **"Changing loading text" vs "no fake delays":** status text should reflect real progress steps, never invented ones, and never add waiting time.
 - **"Native-app feel via a wrapper" vs App Store rules:** a thin website wrapper can be rejected; add real native value or ship as a web app/PWA.
+- **"Production best practices" vs overengineering a small app:** judge the app's scale tier first (`operations.md`). Fix code-level issues at every size, but propose new infrastructure (Kubernetes, queues, multi-region and similar) only when the app actually needs it; otherwise list it as "Later".
 - **Component libraries vs "no untouched shadcn" and other design bans:** use them, but theme them and strip banned effects (gradient text, glassmorphism, grain) from imported components.
 
 ## Human-only tasks (list in the report)
@@ -71,17 +98,18 @@ The detailed checklists live in `references/`. Read each one when you reach its 
 
 Write `LAUNCH_AUDIT_REPORT.md` with:
 1. Detected stack and which conditional items applied.
-2. Every checklist item: status (Fixed / Already OK / Not applicable + reason / Needs human), what changed, which files.
-3. Every attack scenario and edge case: how it was tested, result.
-4. Every user flow walked (per role), and every bug, typo and rough edge found, each with a severity (Blocker / Major / Minor / Polish), the screen it is on, and whether it was fixed.
-5. Companion tools: Already covered / Suggested and installed / Suggested and declined / Not relevant.
-6. Proposed product and business changes waiting for the user's decision, each with the problem it solves.
-7. Dependency scan before/after; packages updated and removed.
-8. Git history scan results; keys needing rotation.
-9. `/security-review` and other audit tool findings and actions.
-10. Remaining risks and recommendations.
-11. A final **Go / No-Go** verdict: No-Go if any critical security item or any Blocker bug is still open.
-12. The human-only task checklist.
+2. Scale tier (demo / small launch, growing, large) and the operations items deferred as "Later", each with the signal that would make it worth doing.
+3. Every checklist item: status (Fixed / Already OK / Not applicable + reason / Needs human), what changed, which files.
+4. Every attack scenario and edge case: how it was tested, result.
+5. Every user flow walked (per role), and every bug, typo and rough edge found, each with a severity (Blocker / Major / Minor / Polish), the screen it is on, and whether it was fixed.
+6. Companion tools: Already covered / Suggested and installed / Suggested and declined / Not relevant.
+7. Proposed product and business changes waiting for the user's decision, each with the problem it solves.
+8. Dependency scan before/after; packages updated and removed.
+9. Git history scan results; keys needing rotation.
+10. `/security-review` and other audit tool findings and actions.
+11. Remaining risks and recommendations.
+12. A final **Go / No-Go** verdict: No-Go if any critical security item or any Blocker bug is still open.
+13. The human-only task checklist.
 
 **Keep the report safe to share.** Never write secrets into it. If it contains deployment details (project IDs, internal URLs, emails), tell the user to keep it out of git or redact it before sharing.
 

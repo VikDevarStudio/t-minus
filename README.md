@@ -1,5 +1,7 @@
 # t-minus
 
+[![skills.sh](https://img.shields.io/badge/skills.sh-listed-black)](https://skills.sh/vikdevarstudio/t-minus)
+
 **The countdown before you ship.** A Claude skill that audits your app before launch and fixes what it finds.
 
 Getting hacked is only one way a launch goes wrong. You can also get fined for a missing privacy policy, charge someone twice when they double-tap "Pay", or lose users because sign-in takes three tabs. t-minus checks all of it in one pass:
@@ -13,6 +15,7 @@ Getting hacked is only one way a launch goes wrong. You can also get fined for a
 - **Will the App Store accept it?** *(mobile apps)* Demo login for reviewers, in-app account deletion, permission explanations, no placeholder content, IPv6 support, report and block for user content
 - **Can everyone use it?** Full WCAG 2.2 AA pass: screen readers, keyboard, contrast, labels, zoom, reduced motion (inaccessible apps can get you sued too)
 - **Does it look AI-generated?** Removes the usual tells (gradient hero text, glassmorphism, untouched shadcn, a subtitle under every heading), checks for consistent semantic colors, and cuts clutter that is not useful
+- **Will it hold up as it grows?** Production readiness sized to your app: timeouts and safe retries, race conditions, database indexes and connection pooling, migrations, CI, rollbacks, health checks, monitoring, incident plan. Big-scale topics (Kubernetes, sharding, multi-region) are only suggested when your app actually needs them
 
 Then it tests every fix and writes a report with a final **Go / No-Go** verdict.
 
@@ -59,12 +62,22 @@ Commit your work first, then open your project and say:
 Run t-minus on this app before I launch.
 ```
 
-For a big app, run it one phase at a time for better results:
+### Modes
 
-```
-Run t-minus security only.
-Now run t-minus UX and user flows.
-```
+Run everything, or just the part you need. With the Claude Code plugin you get slash commands; anywhere else, just name the mode ("run t-minus in audit mode").
+
+| Command | Mode | Checks |
+|---|---|---|
+| `/t-minus:full` | full (default) | Everything below, then a Go / No-Go verdict |
+| `/t-minus:audit` | audit | Will it get hacked, sued or rejected? Security, edge cases, legal, app store rules |
+| `/t-minus:ux` | ux | Does it work well and feel good? UX, user flows, screen states, bugs and typos, accessibility, design, SEO |
+| `/t-minus:advanced` | advanced | Will it hold up in production as it grows? Operations and scaling, sized to your app |
+| `/t-minus:quick` | quick | 10 to 15 minutes before a deploy: launch blockers only |
+| `/t-minus:store` | store | Mobile apps: App Store / Google Play rules and how the app works on real phones |
+| `/t-minus:review` | review | Read-only: audits and writes the report with suggested fixes, but changes nothing |
+| `/t-minus:verify` | verify | Re-checks the last report's findings: did the fixes work, did anything break? |
+
+A partial mode says which areas it did not check, and its verdict covers only what it checked. For a big app, running the modes one at a time also gives better results than one long full run.
 
 Claude will:
 
@@ -84,6 +97,7 @@ Claude will:
 | UX, onboarding and choices | [ux.md](skills/t-minus/references/ux.md) |
 | Polish, bugs, typos and user flows | [polish-and-flows.md](skills/t-minus/references/polish-and-flows.md) |
 | Reliability and edge cases | [reliability.md](skills/t-minus/references/reliability.md) |
+| Production readiness and operations | [operations.md](skills/t-minus/references/operations.md) |
 | Legal and compliance | [legal.md](skills/t-minus/references/legal.md) |
 | App Store / Google Play submission | [app-store.md](skills/t-minus/references/app-store.md) |
 | Accessibility, semantic colors, clutter and design | [accessibility-and-design.md](skills/t-minus/references/accessibility-and-design.md) |
@@ -125,7 +139,7 @@ When you run it, it asks Claude to work inside your project with the tools your 
 
 It asks before anything destructive, such as rewriting git history, migrating data or rotating keys.
 
-Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.13.7 in static mode (v1.2.4): **0/100, SAFE**, no findings.
+Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.13.7 in static mode (v1.3.0): **0/100, SAFE**, no findings.
 
 ## What it can't do
 
@@ -135,7 +149,7 @@ Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.13
 
 ## Contributing
 
-Found a launch problem t-minus missed? [Open an issue](https://github.com/VikDevarStudio/t-minus/issues) with what happened and how to check for it.
+Found a launch problem t-minus missed? [Open an issue](https://github.com/VikDevarStudio/t-minus/issues/new/choose) with the "t-minus missed something" form. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Disclaimer
 
