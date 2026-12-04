@@ -1,11 +1,19 @@
 # Changelog
 
-cd t
+## v1.3.1
+
+- Fixes are now **committed on the audit branch** as the work goes, never left uncommitted (a real run left its fixes uncommitted in a worktree, so the merge had nothing to merge).
+- The report now opens with a **Summary** table: problems found, fixed and still open per area (security, bugs, UX, accessibility and design, legal, production readiness), followed by **Most dangerous finds** (the 1 to 3 most serious problems, explained in plain words), the verdict and the open items, worst first.
+- The report gains a **Where the fixes are** section: branch, commit hashes, and the exact review and merge commands. The verdict says it applies to that branch until it is merged and deployed.
+
+## v1.3.0
+
+- **Modes:** full (default), audit, ux, advanced, quick, store, review and verify. The Claude Code plugin adds a slash command for each, such as `/t-minus:quick` or `/t-minus:review`.
   - **quick:** a 10 to 15 minute pre-deploy check for blockers only (new `quick.md`).
   - **store:** App Store / Google Play rules plus a new Mobile app quality section (real devices, offline, deep links, old app versions, over-the-air updates, crash reporting).
   - **review:** read-only; writes the report with suggested fixes and changes nothing.
   - **verify:** re-checks the last report's findings and catches regressions.
-  Elsewhere, name the mode in plain words. A partial mode lists what it did not check, and its verdict covers only the checked areas.
+  A partial mode lists what it didn't check, and its verdict only covers the checked areas.
 - **New checks:** money stored and calculated exactly (no floating point), taxes and fees shown before paying, receipts and working refunds; privacy laws where your users are (for example Indonesia's UU PDP, Brazil's LGPD) and data retention; Core Web Vitals, bundle size and images; database constraints; `.env.example` and setup docs; an in-app way to get support; privacy-friendly launch metrics; optional two-factor authentication for users.
 - GitHub issue forms ("t-minus missed something", "Bug in t-minus") and `CONTRIBUTING.md`. skills.sh badge in the README.
 - **New checklist: production readiness and operations** (`operations.md`), right-sized to the app. It starts by judging the scale tier, then covers resilience (timeouts, safe retries with backoff, circuit breakers, webhook de-duplication, race conditions, locking), database (indexes, query optimization, connection pooling, migrations, tested restores), caching and CDN, background jobs and cron, deploy and release (CI/CD, rollbacks, staging, health checks, feature flags), observability (error tracking, uptime, p95/p99 latency, SLOs), scaling limits and cost, and incident readiness. Large-scale topics (Kubernetes, sharding, multi-region and similar) are listed as "Later" with the signal that would make them worth doing, instead of being pushed on small apps.

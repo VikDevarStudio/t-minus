@@ -63,7 +63,7 @@ In any mode other than full, the report starts by naming the mode and listing th
    - (H) Write the report.
 5. **Ask before anything destructive or irreversible:** rewriting git history, dropping or migrating tables with data, rotating live keys, changing the auth provider.
 6. **Fix code, propose product decisions.** Fix bugs, security holes, missing states, accessibility issues, typos and design slop directly. But anything that changes how the product or business works is the user's call: moving or removing sign-up, adding guest checkout, changing onboarding, pricing, fees, refund terms, removing features, or changing what data is collected. For those, explain the problem, propose the change, and ask before doing it. Collect these into one list rather than interrupting for each one.
-7. **Create a safety checkpoint first.** Before changing any code, check that the work is committed (or ask the user to commit) and work on a new branch such as `t-minus-audit`, so every change can be reviewed and reverted.
+7. **Create a safety checkpoint first.** Before changing any code, check that the work is committed (or ask the user to commit) and work on a new branch such as `t-minus-audit`, so every change can be reviewed and reverted. **Commit your fixes on that branch as you go** (one commit per phase is fine) and never finish with fixes left uncommitted: an uncommitted fix can't be merged or deployed, and is easy to lose. If you work in a separate git worktree, commit there too.
 8. **Mark legal drafts as drafts.** Every privacy policy, terms, refund, cookie policy, DPA or accessibility statement you write starts with a visible note that it is a draft to be reviewed by a qualified person before publishing.
 9. **Do not break existing features.** Run the app and existing tests after each phase.
 10. **Use general, trusted sources** for legal and security guidance: official provider docs, OWASP, WCAG, and the actual texts of GDPR, CCPA/CPRA, COPPA, CAN-SPAM, DMCA. Do not invent legal facts. Recommend human legal review before launch.
@@ -96,7 +96,23 @@ In any mode other than full, the report starts by naming the mode and listing th
 
 ## Report
 
-Write `LAUNCH_AUDIT_REPORT.md` with:
+Write `LAUNCH_AUDIT_REPORT.md`. Start it with a **Summary** so the result is clear at a glance:
+
+| Area | Found | Fixed | Still open |
+|---|---|---|---|
+| Security vulnerabilities | | | |
+| Bugs and edge cases | | | |
+| UX problems and missing features | | | |
+| Accessibility and design | | | |
+| Legal and privacy | | | |
+| Production readiness | | | |
+| **Total** | | | |
+
+Under the table, add **Most dangerous finds**: the 1 to 3 most serious problems found, fixed or not. For each, say in one plain sentence what an attacker or a user could have done (for example "anyone could log in as the admin" or "one bad request crashed the server for everyone"), its severity, and whether it is Fixed or still open. Describe the risk, never the secret or a working exploit.
+
+Then give the verdict (**Go / No-Go**) and list every item that is still open, worst first, with its severity. Count only real problems (not "Already OK" or "Not applicable"), and make the numbers match the detailed sections below. In review mode the Fixed column is always 0. Leave out areas the mode did not check, and say they were not checked.
+
+Then include:
 1. Detected stack and which conditional items applied.
 2. Scale tier (demo / small launch, growing, large) and the operations items deferred as "Later", each with the signal that would make it worth doing.
 3. Every checklist item: status (Fixed / Already OK / Not applicable + reason / Needs human), what changed, which files.
@@ -108,8 +124,9 @@ Write `LAUNCH_AUDIT_REPORT.md` with:
 9. Git history scan results; keys needing rotation.
 10. `/security-review` and other audit tool findings and actions.
 11. Remaining risks and recommendations.
-12. A final **Go / No-Go** verdict: No-Go if any critical security item or any Blocker bug is still open.
+12. A final **Go / No-Go** verdict: No-Go if any critical security item or any Blocker bug is still open. If the fixes are on a branch, say that the verdict applies to that branch and that the live app keeps its problems until the branch is merged and deployed.
 13. The human-only task checklist.
+14. **Where the fixes are:** the branch name, the commit hashes, and the exact commands to review and merge them (for example `git diff main..t-minus-audit` and `git checkout main`, `git merge t-minus-audit`, `git push`). Before finishing, run `git status` and confirm nothing is left uncommitted.
 
 **Keep the report safe to share.** Never write secrets into it. If it contains deployment details (project IDs, internal URLs, emails), tell the user to keep it out of git or redact it before sharing.
 
