@@ -68,7 +68,7 @@ In any mode other than full, the report starts by naming the mode and listing th
 9. **Do not break existing features.** Run the app and existing tests after each phase.
 10. **Use general, trusted sources** for legal and security guidance: official provider docs, OWASP, WCAG, and the actual texts of GDPR, CCPA/CPRA, COPPA, CAN-SPAM, DMCA. Do not invent legal facts. Recommend human legal review before launch.
 11. **Verify, do not assume.** Each fix is tested with an automated test or a manual reproduction showing the issue is blocked.
-12. **Extra tools:** run the Cloudflare security audit skill (https://github.com/cloudflare/security-audit-skill/tree/main/skills/security-audit) if available, and run `/security-review` before finishing (Claude Code).
+12. **Extra tools:** run the Cloudflare security audit skill (https://github.com/cloudflare/security-audit-skill/tree/main/skills/security-audit) if available, and run `/security-review` before finishing (Claude Code). `/security-review` compares against the remote's default branch, so it fails on a repo with no remote. In that case, or if it fails for any other reason, review the full diff of your branch against the starting point (`git diff main..t-minus-audit`) yourself, using the security checklist, and say in the report that the tool could not run and why.
 13. If the user's brief conflicts with a checklist item, resolve it explicitly and note the resolution (see Known tensions).
 14. **Large apps: work phase by phase and save progress.** Write findings and status into `LAUNCH_AUDIT_REPORT.md` as you go, not only at the end, so the audit can continue in a new session if it runs long. If the user asks for one phase only ("run t-minus security only"), do just that phase and its report section.
 
@@ -135,7 +135,7 @@ Then include:
 9. Git history scan results; keys needing rotation.
 10. `/security-review` and other audit tool findings and actions.
 11. Remaining risks and recommendations.
-12. A final **Go / No-Go** verdict: No-Go if any critical security item or any Blocker bug is still open. If the fixes are on a branch, say that the verdict applies to that branch and that the live app keeps its problems until the branch is merged and deployed.
+12. A final **Go / No-Go** verdict: No-Go if any critical security item or any Blocker bug is still open, or if a legal page the app links to (privacy policy, terms) still contains placeholders or is marked as a draft. Drafts you wrote count as progress, not as done: in that case say "No-Go until the legal pages are completed and reviewed" and list exactly what is missing. If the fixes are on a branch, say that the verdict applies to that branch and that the live app keeps its problems until the branch is merged and deployed.
 13. The human-only task checklist.
 14. **Where the fixes are:** the branch name, the commit hashes, and the exact commands to review and merge them (for example `git diff main..t-minus-audit` and `git checkout main`, `git merge t-minus-audit`, `git push`). Before finishing, run `git status` and confirm nothing is left uncommitted.
 

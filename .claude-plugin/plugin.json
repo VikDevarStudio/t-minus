@@ -1,7 +1,7 @@
 {
   "name": "t-minus",
   "displayName": "T-Minus",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "description": "Pre-launch audit for web and mobile apps (especially AI-built ones): security, legal compliance, UX, edge cases, accessibility, design slop and SEO, with a written report.",
   "author": {
     "name": "VikDevarStudio"

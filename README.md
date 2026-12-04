@@ -21,6 +21,12 @@ Then it tests every fix and writes a report with a final **Go / No-Go** verdict.
 
 > **Why "T-minus"?** In rocket launches, "T" is the moment of liftoff, and "T-minus 10" means ten seconds before launch. During the countdown, every system is checked one by one, and if anything is not safe, the launch is held. This skill does the same for your app.
 
+## Benchmark: 60 of 60 known problems found
+
+On **Brewly**, a test app broken on purpose with 60 confirmed problems (security, reliability, UX and accessibility, legal, operations), t-minus v1.3.1 found **all 60**, fixed **54**, and left the other 6 open for the owner with a clear note on each. Every fix was re-checked by attacking the fixed app again, not taken from the report. It also found 5 real problems the answer key didn't list, such as a payment stub that always succeeded. Claude without the skill listed about 16 security problems and fixed nothing.
+
+This is a self-test (the test app was made by the t-minus author), so read the [full benchmark](examples/benchmark-brewly.md) for the method and its limits.
+
 ## Tested on a real app
 
 t-minus was run on **NOTA**, a restaurant-ordering app (Next.js, Supabase, Expo) that had already been audited once. It still found a CRITICAL hole (deleting an account without re-authenticating), fixed it with a test, turned on the auth provider's protections, built branded verification emails, marked required fields, added an accessibility statement and Playwright tests, and proposed four product decisions instead of making them. Verdict: **GO**.
@@ -139,7 +145,7 @@ When you run it, it asks Claude to work inside your project with the tools your 
 
 It asks before anything destructive, such as rewriting git history, migrating data or rotating keys.
 
-Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.13.7 in static mode (v1.3.2): **0/100, SAFE**, no findings.
+Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.13.7 in static mode (v1.3.3): **0/100, SAFE**, no findings.
 
 ## What it can't do
 

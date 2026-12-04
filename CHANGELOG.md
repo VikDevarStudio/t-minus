@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.3.3
+
+Lessons from the Brewly benchmark (60 of 60 known problems found; see `examples/benchmark-brewly.md`):
+- **`/security-review` fallback:** it needs a git remote, so on a local-only repo (or if it fails) t-minus reviews its own branch diff by hand with the security checklist and says so in the report.
+- **Stricter verdict:** a privacy policy or terms page that still has placeholders or is marked as a draft now means No-Go until it is completed and reviewed.
+- **PRD companion:** points to the exact `skills/prd` folder in github/awesome-copilot, with how to add it, and warns not to conclude a skill is missing from a cut-off repo listing.
+- Benchmark write-up added to `examples/`, with a summary in the README.
+
 ## v1.3.2
 
 - **Work lean:** load each checklist only when its phase starts and only if it applies, read project files once and in targeted pieces, make the smallest fix that solves the problem (reuse existing code, the standard library and built-in platform features first), and keep chat updates and the report short. Coverage stays the same: every item still gets a status.
