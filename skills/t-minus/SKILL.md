@@ -12,7 +12,7 @@ The detailed checklists live in `references/`. Read each one when you reach its 
 | Phase | Checklist |
 |---|---|
 | Companion tools (optional) | [references/companions.md](references/companions.md) |
-| Security | [references/security.md](references/security.md) (includes 33 attack scenarios to test) |
+| Security | [references/security.md](references/security.md) (includes 35 attack scenarios to test) |
 | UX and product | [references/ux.md](references/ux.md) |
 | Polish, bugs, typos and user flows | [references/polish-and-flows.md](references/polish-and-flows.md) |
 | Reliability and edge cases | [references/reliability.md](references/reliability.md) |

@@ -20,7 +20,7 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - JWT: strong server-side secret, verify signature and expiry on every request so logins cannot be forged.
 - Tokens in **secure, httpOnly, SameSite cookies**, not localStorage.
 - Sessions expire; stolen tokens do not work forever.
-- **Rate limit** login, OTP verification, signup and password reset. OTP rules and re-auth for sensitive actions are in 2.13.
+- **Rate limit** login, OTP verification, signup and password reset. OTP rules and re-auth for sensitive actions are in 2.14.
 - Defend against credential stuffing (rate limits, bot protection, optional breached-password check).
 - **Password reset links** expire, work only once, and are built from a fixed configured domain (never the request Host header) so they cannot point to an attacker's server.
 - Email verification required so nobody can pre-register someone else's email (account pre-hijacking). Link OAuth and password accounts safely.
@@ -48,12 +48,13 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - Escape user content on render (a `<script>` in a username renders as text).
 - Error messages never leak stack traces or internals.
 
-### 2.6 Payments and business logic *(if payments, pricing, discounts or credits)*
+### 2.6 Payments and business logic *(if payments, pricing, discounts, credits, scores or rewards)*
 - **Recheck every price and total on the server**; never trust client values.
 - Reject invalid quantities (negative, zero, non-integer, absurdly large).
 - Payments confirmed only via **verified webhooks** (verify every Stripe/other provider signature), never a client "success" call.
 - Discount/promo codes cannot be redeemed repeatedly (per-user and global limits enforced atomically).
 - Idempotency keys: double-tapping pay never creates duplicate orders or charges.
+- **Scores, points, leaderboards, referral credits and prizes** are calculated on the server, or at least checked for plausibility there (realistic minimum time, maximum possible score, one entry per person). If real money or prizes depend on them, verify winners before paying out.
 
 ### 2.7 File uploads and storage *(if uploads)*
 - Check real file type (magic bytes, not extension) and size; only allowed types.
@@ -77,6 +78,7 @@ Part of the t-minus skill. Work through every item; record each in the report as
 
 ### 2.10 Abuse and cost control
 - Rate limit all routes, especially anything that costs money per request (SMS, email, AI, third-party APIs). Protect SMS/OTP from bill-pumping.
+- Set limits with **shared IP addresses** in mind (schools, offices, mobile carriers): many real users can share one IP, so combine per-IP limits with per-account or per-device limits and keep lockouts short.
 - Spend caps on paid APIs; billing alerts recommended.
 
 ### 2.11 AI features *(if any AI/chatbot)*
@@ -89,7 +91,15 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - Logging in place so attacks are noticed.
 - Logs never contain passwords, tokens or card numbers.
 
-### 2.13 Step-up auth, OTP hygiene and verification emails
+### 2.13 Realtime and WebSockets *(if the app uses WebSockets, Socket.io, server-sent events or realtime channels)*
+- **One bad message must never take the server down.** Validate every incoming event on the server: its type, shape, size and value ranges. Treat callback or acknowledgement arguments as untrusted too (check that a callback really is a function before calling it). Wrap handlers so an error in one event is caught and logged instead of stopping the process.
+- **Check the `Origin`** when a connection opens and reject other websites (cross-site WebSocket hijacking).
+- **Check permissions on every privileged event**, not only when the connection opens. Admin actions need the admin check each time.
+- **Rate limit** new connections and messages per client, and cap message size.
+- **Send each client only what it may see.** Broadcasts and rooms must not leak other users' data.
+- Reconnects work: state is restored after a dropped connection or a server restart.
+
+### 2.14 Step-up auth, OTP hygiene and verification emails
 
 **Severity for this section:** CRITICAL items count as critical security items for the Go / No-Go verdict.
 - **CRITICAL:** email/password change or account deletion without re-auth; OTPs never expire or can be reused.
@@ -134,7 +144,7 @@ Make the code easy for Gmail's "Copy code" chip and OS code autofill to detect:
 - The sending domain has **SPF, DKIM and DMARC** set up. Unauthenticated mail is less likely to get smart features and more likely to land in spam.
 - In the report, note that Gmail decides on its own whether to show the chip. These steps improve the odds but cannot guarantee it.
 
-### 2.14 Attack scenarios to test (each must be shown blocked)
+### 2.15 Attack scenarios to test (each must be shown blocked)
 1. Type `/admin` and get in.
 2. Change an ID in the URL to see another user's data.
 3. Find an API key in the browser.
@@ -168,3 +178,5 @@ Make the code easy for Gmail's "Copy code" chip and OS code autofill to detect:
 31. Discover which emails have accounts.
 32. Change the email or delete the account from a stolen session without re-entering the password.
 33. Reuse an old or already-used OTP.
+34. Crash the server with one malformed realtime message.
+35. Send a fake score or reward claim straight from the browser console.

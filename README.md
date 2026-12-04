@@ -4,7 +4,7 @@
 
 Getting hacked is only one way a launch goes wrong. You can also get fined for a missing privacy policy, charge someone twice when they double-tap "Pay", or lose users because sign-in takes three tabs. t-minus checks all of it in one pass:
 
-- **Will it get hacked?** 33 concrete attack scenarios, from changing an ID in the URL to faking a payment
+- **Will it get hacked?** 35 concrete attack scenarios, from changing an ID in the URL to faking a payment
 - **Will it get you in legal trouble?** Privacy policy, cookie consent, age gate, auto-renewal rules, unsubscribe links
 - **Will it break in real life?** Double taps, iPhone photos, time zones, lost signal after paying, 10,000 users at once
 - **Is anything broken or sloppy?** Walks every user flow for every role, and sweeps for console errors, dead buttons, placeholder text and typos
@@ -24,19 +24,21 @@ t-minus was run on **NOTA**, a restaurant-ordering app (Next.js, Supabase, Expo)
 
 **How the run looked in Claude Code:** a plan in phases, starting with a safety branch.
 
-![t-minus plan: read checklists, checkpoint branch, audit, companion check, fix, test, report](examples/run-plan.png)
+![t-minus plan: read checklists, checkpoint branch, audit, companion check, fix, test, report](https://raw.githubusercontent.com/VikDevarStudio/t-minus-assets/main/run-plan.png)
 
 It asked once about optional companion tools, credited their authors, and installed only what was picked:
 
-![Companion tools question with authors, links and a None option](examples/companion-question.png)
+![Companion tools question with authors, links and a None option](https://raw.githubusercontent.com/VikDevarStudio/t-minus-assets/main/companion-question.png)
 
 **What it built:**
 
-![Verification email in light and dark mode, built during the audit](examples/verification-email.png)
+![Verification email in light and dark mode, built during the audit](https://raw.githubusercontent.com/VikDevarStudio/t-minus-assets/main/verification-email.png)
 
-![Login form before and after: required fields now marked](examples/required-fields.png)
+![Login form before and after: required fields now marked](https://raw.githubusercontent.com/VikDevarStudio/t-minus-assets/main/required-fields.png)
 
 A second opinion from the Cloudflare security-audit skill then caught one weakness in t-minus's own email advice (showing the sign-up name in code emails), which is fixed in v1.2.2. Read the full, sanitized [sample report](examples/sample-report.md).
+
+A second run, on a **live realtime web app** with no accounts, a NoSQL database and cash prizes, found that one malformed message could crash the whole server, that the prize leaderboard trusted the browser's score, and that real secrets were still readable in public git history. See the [second sample report](examples/sample-report-realtime.md).
 
 ## Install
 
@@ -123,7 +125,7 @@ When you run it, it asks Claude to work inside your project with the tools your 
 
 It asks before anything destructive, such as rewriting git history, migrating data or rotating keys.
 
-Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.13.7 in static mode (v1.2.3): **0/100, SAFE**, no findings.
+Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.13.7 in static mode (v1.2.4): **0/100, SAFE**, no findings.
 
 ## What it can't do
 

@@ -21,6 +21,7 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - Data minimization: do not collect unnecessary data.
 - Users can **export** their data and **request deletion**.
 - **Age gate:** ask age at signup; no children's data without parental consent (COPPA, under 13).
+- *(If the app collects data for research or a study)* participants give informed consent before any data is collected (an unticked checkbox linked to a plain-language notice), the notice says what is collected, why, for how long and how results are published, and ethics review is obtained where required.
 
 ### 4.3 Subscriptions *(if any recurring billing or free trial)*
 - Auto-renewal terms disclosed before checkout, right next to the pay button.

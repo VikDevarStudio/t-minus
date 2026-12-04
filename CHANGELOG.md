@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.2.4
+
+Lessons from the second real run (a live realtime web app):
+- New security section **2.13 Realtime and WebSockets**: validate every message, never let one bad message stop the server, check the `Origin`, check permissions on every privileged event, rate limit, and send each client only what it may see.
+- **Scores, points, leaderboards and prizes** are calculated or plausibility-checked on the server; verify winners before paying out.
+- **Shared IP addresses:** combine per-IP limits with per-account or per-device limits.
+- Bug sweep: unresolved git merge-conflict markers and references to missing files.
+- Legal: informed consent and ethics review for apps that collect research data.
+- Companions: never write MCP configuration files such as `.mcp.json`.
+- Two new attack scenarios (35 total). Step-up auth moved to 2.14, attack scenarios to 2.15.
+- Second sanitized sample report in `examples/`.
+- Screenshots moved out of the plugin and into a separate assets repo, so the plugin only contains files it uses (Claude plugin directory policy).
+
 ## v1.2.3
 
 - Reworded phrases that security scanners misread as risky (the step-up auth window is now called the "re-auth window", clearer wording for session cookies and AI training consent) and pinned or removed `npx` commands. No change in what t-minus checks. Static scan with NVIDIA SkillSpector: 0/100, SAFE.

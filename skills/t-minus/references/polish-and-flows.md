@@ -40,6 +40,8 @@ Fix Blockers and Majors. Fix Minor and Polish items when the fix is small and sa
 - No placeholder content: "Lorem ipsum", "Test", "asdf", fake names, sample prices, demo data visible in production.
 - No framework defaults left: "Vite App" or "Create Next App" titles, default favicon, default README text shown to users.
 - No hardcoded `localhost` URLs, test API endpoints or development keys in production config.
+- No unresolved git merge-conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`) in any file, including CSS and HTML.
+- No references to files that do not exist (scripts, stylesheets, images, fonts).
 - Missing environment variables fail loudly at startup, not silently at runtime.
 - No broken internal links, broken external links or broken images.
 - Event listeners, intervals and subscriptions are cleaned up (no memory leaks or duplicated realtime events after navigating back and forth).
