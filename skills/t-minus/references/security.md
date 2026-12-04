@@ -9,6 +9,8 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - Frontend uses only the **public, limited** database key (e.g. Supabase anon/publishable). Admin/master key (e.g. Supabase `service_role`) is server-only. An exposed admin key makes row-level security useless.
 - `.env` files not committed; `.gitignore` correct; production values separate from development.
 - Scan full git history for leaked keys (gitleaks/trufflehog). For each leak: **rotate it** (deleting is not enough), then purge from history (ask first).
+- **Give exact rotation steps for every leaked key.** Look up the provider's current documentation and tell the user where to create the new key, where to revoke the old one, which environment variables and deployments to update, and in what order, so nothing breaks in between. Don't just say "rotate the key".
+- **Separate, least-privilege keys per environment.** Development, staging and production each have their own keys and databases, and each key can do only what that part of the app needs (for example a restricted payment key, or a storage key limited to one bucket). A leaked development key must not open production.
 - `.git` folder cannot be downloaded from the deployed site.
 - No source maps exposed in production.
 - Debug mode off; admin/debug endpoints removed or locked; production settings checked.
@@ -28,6 +30,8 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - No user enumeration: same response whether or not an email has an account (login, signup, reset).
 - **CSRF protection** on all state-changing requests.
 - **Bot protection** (Turnstile/CAPTCHA) on signup and all public forms.
+- Users can see where they are signed in and **sign out of all other devices**, and changing the password or email ends every other session.
+- **Account recovery can't be talked around.** If support can change a user's email, reset two-factor authentication or unlock an account, there is a written check of identity first (for example confirming from the original email address), and every such change is logged and notifies the old email.
 - *(Growing, or if the app handles money or sensitive data)* users can turn on **two-factor authentication** (an authenticator app or passkeys), with recovery codes.
 
 ### 2.3 Authorization and access control
@@ -48,6 +52,7 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - Validate and sanitize **all input on the server**, not just in the form.
 - Escape user content on render (a `<script>` in a username renders as text).
 - Error messages never leak stack traces or internals.
+- **Spreadsheet exports are safe** *(if the app exports CSV or Excel)*: cells that start with `=`, `+`, `-`, `@`, a tab or a carriage return are prefixed with a single quote, so a user-entered value can't become a formula that runs when an admin opens the file.
 
 ### 2.6 Payments and business logic *(if payments, pricing, discounts, credits, scores or rewards)*
 - **Recheck every price and total on the server**; never trust client values.
@@ -74,6 +79,7 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - No SSRF: server never fetches arbitrary URLs (e.g. cloud metadata endpoints with keys).
 - Third-party CDN scripts avoided or pinned with Subresource Integrity.
 - No dangling DNS / forgotten subdomains open to takeover.
+- **A way to report security problems:** a `/.well-known/security.txt` file (RFC 9116) with a contact address and an expiry date, and a short note in the footer or docs. Researchers who find a hole can then tell you instead of posting it.
 
 ### 2.9 Dependencies and supply chain
 - Scan dependencies (`npm audit` or equivalent); update risky packages; remove unused ones.
@@ -84,6 +90,7 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - Rate limit all routes, especially anything that costs money per request (SMS, email, AI, third-party APIs). Protect SMS/OTP from bill-pumping.
 - Set limits with **shared IP addresses** in mind (schools, offices, mobile carriers): many real users can share one IP, so combine per-IP limits with per-account or per-device limits and keep lockouts short.
 - Spend caps on paid APIs; billing alerts recommended.
+- **Free tiers, trials and sign-up bonuses** can't be farmed with endless new accounts: limit them per verified email, phone, payment method or device where it matters, and watch for bursts of new accounts from one source.
 
 ### 2.11 AI features *(if any AI/chatbot)*
 - Resist prompt injection; never leak the system prompt.
@@ -94,6 +101,7 @@ Part of the t-minus skill. Work through every item; record each in the report as
 ### 2.12 Logging and monitoring
 - Logging in place so attacks are noticed.
 - Logs never contain passwords, tokens or card numbers.
+- **Personal data is scrubbed from logs and error reports too:** error trackers and analytics don't receive full request bodies, emails, addresses or free-text fields by default (turn on the tool's data scrubbing), and log retention is stated in the privacy policy.
 
 ### 2.13 Realtime and WebSockets *(if the app uses WebSockets, Socket.io, server-sent events or realtime channels)*
 - **One bad message must never take the server down.** Validate every incoming event on the server: its type, shape, size and value ranges. Treat callback or acknowledgement arguments as untrusted too (check that a callback really is a function before calling it). Wrap handlers so an error in one event is caught and logged instead of stopping the process.

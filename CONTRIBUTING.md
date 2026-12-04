@@ -8,6 +8,14 @@ Thanks for helping. The most useful contribution is telling us about a launch pr
 - **t-minus did something wrong:** use the "Bug in t-minus" form, with the version and mode.
 - **Never post secrets, keys, private URLs or personal data**, including in report excerpts.
 
+## What happens to a "missed something" report
+
+Every confirmed report becomes a check in the next version:
+
+1. We confirm the problem is real and general (not tied to one product).
+2. It's added to the checklist where it belongs, written as one short, checkable line, and to the stack pack if it's specific to one tool.
+3. The `CHANGELOG.md` entry credits the reporter by GitHub username, unless they'd rather not be named.
+
 ## Changing the checklists
 
 - Checklists live in `skills/t-minus/references/`. Add an item to the file that matches its area, in the same style: one short, checkable line, with *(if X)* when it only applies to some apps.

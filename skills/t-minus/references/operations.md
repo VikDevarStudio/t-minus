@@ -92,6 +92,11 @@ Rules:
 - *(Growing)* **API versioning** (for example `/v1`) before outside clients or old mobile app versions depend on an API; old app versions keep working after backend changes. Libraries and public APIs follow **semantic versioning** with a changelog.
 - *(Growing)* **Secrets management** with a rotation schedule, including token signing keys (**JWT key rotation** with overlap so active sessions survive), and minimal-permission access (**IAM**) for cloud accounts, CI and service accounts.
 - **Dependencies:** keep them up to date in small steps rather than one painful upgrade later (avoid dependency hell); remove unused ones.
+- **Supported versions only:** the language runtime (for example Node.js), framework and database are versions that still get security fixes. Look up their end-of-life dates and flag anything past it or within six months of it.
+- **Cost forecast:** estimate the monthly bill at about 100, 1,000 and 10,000 active users, from the services the app actually uses (hosting, database, storage, bandwidth, email, SMS, AI calls, maps). Look up current prices when you run, show the assumptions, label it an estimate, and name the first plan limit the app will hit. Use the numbers for the billing alerts.
+- **Domain and certificates don't lapse:** the domain is set to auto-renew with a working payment method, certificates renew automatically, and both expiry dates are recorded (live mode checks them from outside; see `live.md`).
+
+- **When a third-party service is down** (payments, email, AI, maps, the auth provider), the app shows a clear message for that feature and the rest keeps working, instead of a blank page or an endless spinner. Users aren't charged or left with half-finished actions.
 
 ## 9. Incidents and recovery
 

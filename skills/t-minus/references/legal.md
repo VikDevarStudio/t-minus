@@ -25,10 +25,31 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - **Age gate:** ask age at signup; no children's data without parental consent (COPPA, under 13).
 - *(If the app collects data for research or a study)* participants give informed consent before any data is collected (an unticked checkbox linked to a plain-language notice), the notice says what is collected, why, for how long and how results are published, and ethics review is obtained where required.
 
+- **Record what people agreed to:** store when each user accepted the Terms and Privacy Policy and which version, and when they gave or withdrew each consent (marketing, cookies, research). When the Terms change materially, tell users before it takes effect.
+- **Deletion reaches everywhere:** deleting an account also deletes or anonymizes the user's data at third parties (email tool, analytics, payment provider customer records where allowed, file storage), and the privacy policy says how long it stays in backups.
+- **Data leaving the country:** if users' data is stored or processed in another country (for example Indonesian users' data on servers in the US or Singapore), check what the user's local law requires for cross-border transfers and say where data is stored in the privacy policy.
+- **Sensitive and regulated data:** if the app handles health, financial, biometric, location history, children's or other specially protected data, say so plainly in the report, list the rules that are likely to apply (for example HIPAA for US health data, or the stricter "specific personal data" rules in UU PDP), and recommend a specialist before launch. Don't claim compliance.
+
+### 4.2b Data map
+
+Build a **data map** before writing or checking the privacy policy, from the code and config rather than from guesses:
+
+| Data | Why it's collected | Where it's stored (service, region) | Who it's shared with | How long it's kept | Required? |
+|---|---|---|---|---|---|
+
+Include every form field, automatic data (IP address, device, cookies, logs), uploads, payment data and anything sent to AI or analytics services. Then:
+- Write or correct the privacy policy **from the map**, so it names the real third parties, purposes and retention periods. Leave a placeholder only for facts the code can't show (legal entity, address, contact person).
+- Every row without a clear purpose is a data-minimization finding: propose removing it (a product decision).
+- Put the map in the report so the owner can check it.
+
 ### 4.3 Subscriptions *(if any recurring billing or free trial)*
 - Auto-renewal terms disclosed before checkout, right next to the pay button.
 - Reminder before a free trial auto-charges.
 - Cancel online, with no more steps than signing up.
+
+### 4.3b AI and open-source notices
+- *(if the app has a chatbot or AI assistant)* People are told they're talking to an AI system, not a person, at the start of the conversation, and AI-generated images, audio or video are labelled where required (for example by the EU AI Act's transparency rules).
+- **Third-party notices:** open-source licenses that require attribution (MIT, BSD, Apache-2.0 and others) are honored with a notices page or file shipped with the app, and no dependency's license conflicts with how the app is distributed (for example GPL code in a closed-source mobile app).
 
 ### 4.4 Remove or fix
 - Audit third-party SDKs and what data they send.

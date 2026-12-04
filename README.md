@@ -17,7 +17,24 @@ Getting hacked is only one way a launch goes wrong. You can also get fined for a
 - **Does it look AI-generated?** Removes the usual tells (gradient hero text, glassmorphism, untouched shadcn, a subtitle under every heading), checks for consistent semantic colors, and cuts clutter that is not useful
 - **Will it hold up as it grows?** Production readiness sized to your app: timeouts and safe retries, race conditions, database indexes and connection pooling, migrations, CI, rollbacks, health checks, monitoring, incident plan. Big-scale topics (Kubernetes, sharding, multi-region) are only suggested when your app actually needs them
 
-Then it tests every fix and writes a report with a final **Go / No-Go** verdict.
+- **Is the live site safe from outside?** *(new in 2.0)* HTTPS, headers, exposed files, secrets in your JavaScript, email DNS, domain expiry, checked on the deployed site
+- **Did it miss your stack's classic mistakes?** *(new in 2.0)* Packs for Supabase, Firebase, Next.js, Stripe, hosting, hosted login, AI features, MongoDB and Expo
+
+Then it tests every fix, sends a separate attacker that hasn't seen the fixes to try to break the app again, and writes a report with a final **Go / No-Go** verdict and a launch-day plan.
+
+## New in 2.0
+
+The biggest update so far: 4 new modes, 9 stack packs, 4 new checklist areas, a blind red-team pass, live site checks and about 20 new checks. Highlights:
+
+- **`/t-minus:live`** checks your deployed site from the outside (only sites you run; it looks, never attacks).
+- **`/t-minus:fix`** applies the fixes from a review you've read, only the ones you approve. **`/t-minus:diff`** audits only what changed since the last audit. **`/t-minus:redteam`** has a fresh attacker try to break the running app.
+- **Blind red-team pass:** every full run ends with a separate subagent attacking the fixed app without seeing the changes.
+- **Data map:** the privacy policy is written from what the code actually collects, stores and shares, not from a template.
+- **Pre-mortem and spec check:** the five most likely ways *your* launch fails, and whether every requirement in your PRD was actually built.
+- **`LAUNCH_DAY.md`** and a first-week watch plan, a score history across runs, reports in your own language, and optional beginner explanations.
+- **New areas:** repository and CI security, user-posted content safety, languages and countries, admin roles and business customers.
+
+Full list in [CHANGELOG.md](CHANGELOG.md), what's next in [ROADMAP.md](ROADMAP.md).
 
 > **Why "T-minus"?** In rocket launches, "T" is the moment of liftoff, and "T-minus 10" means ten seconds before launch. During the countdown, every system is checked one by one, and if anything is not safe, the launch is held. This skill does the same for your app.
 
@@ -82,6 +99,12 @@ Run everything, or just the part you need. With the Claude Code plugin you get s
 | `/t-minus:store` | store | Mobile apps: App Store / Google Play rules and how the app works on real phones |
 | `/t-minus:review` | review | Read-only: audits and writes the report with suggested fixes, but changes nothing |
 | `/t-minus:verify` | verify | Re-checks the last report's findings: did the fixes work, did anything break? |
+| `/t-minus:live` | live | Checks your deployed site from the outside: HTTPS, headers, exposed files, secrets in bundles, email DNS, domain expiry |
+| `/t-minus:fix` | fix | Applies the fixes from an existing review report, only the ones you approve |
+| `/t-minus:diff` | diff | Audits only what changed since the last audit; quick enough for every release |
+| `/t-minus:redteam` | redteam | A fresh attacker tries to break the running app locally, without seeing your changes; read-only |
+
+Add `explain` to any command (for example `/t-minus:full explain`) to get a plain-language "why it matters" with each finding. To run t-minus on every pull request, see [docs/github-action.md](docs/github-action.md).
 
 A partial mode says which areas it did not check, and its verdict covers only what it checked. For a big app, running the modes one at a time also gives better results than one long full run.
 
@@ -108,6 +131,14 @@ Claude will:
 | App Store / Google Play submission | [app-store.md](skills/t-minus/references/app-store.md) |
 | Accessibility, semantic colors, clutter and design | [accessibility-and-design.md](skills/t-minus/references/accessibility-and-design.md) |
 | Public pages and SEO | [public-pages-seo.md](skills/t-minus/references/public-pages-seo.md) |
+| Stack packs (Supabase, Firebase, Next.js, Stripe, hosting, hosted login, AI features, MongoDB, Expo) | [stacks/](skills/t-minus/references/stacks/README.md) |
+| Repository and CI | [repo-and-ci.md](skills/t-minus/references/repo-and-ci.md) |
+| Admin, roles and business customers | [admin-and-b2b.md](skills/t-minus/references/admin-and-b2b.md) |
+| User-posted content | [ugc.md](skills/t-minus/references/ugc.md) |
+| Languages and countries | [i18n.md](skills/t-minus/references/i18n.md) |
+| Live site (deployed) | [live.md](skills/t-minus/references/live.md) |
+| Blind red-team pass | [redteam.md](skills/t-minus/references/redteam.md) |
+| Launch day and the first week | [launch-day.md](skills/t-minus/references/launch-day.md) |
 
 Items that only apply to some apps (payments, uploads, AI features, subscriptions, marketing pages) are marked conditional.
 
@@ -145,7 +176,7 @@ When you run it, it asks Claude to work inside your project with the tools your 
 
 It asks before anything destructive, such as rewriting git history, migrating data or rotating keys.
 
-Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.13.7 in static mode (v1.3.3): **0/100, SAFE**, no findings.
+Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.13.7 in static mode (v2.0.0): **0/100, SAFE**, no findings.
 
 ## What it can't do
 

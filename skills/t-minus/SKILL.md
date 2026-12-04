@@ -22,6 +22,14 @@ The detailed checklists live in `references/`. Read each one when you reach its 
 | App Store / Google Play submission *(if mobile)* | [references/app-store.md](references/app-store.md) |
 | Accessibility and design | [references/accessibility-and-design.md](references/accessibility-and-design.md) |
 | Public pages and SEO | [references/public-pages-seo.md](references/public-pages-seo.md) |
+| Stack packs *(load only the ones detected)* | [references/stacks/](references/stacks/README.md): Supabase, Firebase, Next.js, Stripe, hosting, hosted login, AI features, MongoDB, Expo/React Native |
+| Repository and CI | [references/repo-and-ci.md](references/repo-and-ci.md) |
+| Admin, roles and business customers *(if admin area or teams)* | [references/admin-and-b2b.md](references/admin-and-b2b.md) |
+| User-posted content *(if users post anything)* | [references/ugc.md](references/ugc.md) |
+| Languages and countries | [references/i18n.md](references/i18n.md) |
+| Live site checks (live mode, or full mode when a URL is given) | [references/live.md](references/live.md) |
+| Blind red-team pass | [references/redteam.md](references/redteam.md) |
+| Launch day and the first week | [references/launch-day.md](references/launch-day.md) |
 
 ## Modes
 
@@ -29,38 +37,50 @@ Run the mode the user asks for. If they name no mode, run **full**. If they name
 
 | Mode | Question it answers | Checklists |
 |---|---|---|
-| **full** (default) | Is the app ready to launch? | All of them, in the phase order below |
-| **audit** | Will it get hacked, sued or rejected? | `security.md`, `reliability.md`, `legal.md`, `app-store.md` *(if mobile)* |
-| **ux** | Does it work well and feel good to use? | `ux.md`, `polish-and-flows.md`, `accessibility-and-design.md`, `public-pages-seo.md` *(if public pages)* |
+| **full** (default) | Is the app ready to launch? | All of them, in the phase order below, ending with the red-team pass and `LAUNCH_DAY.md`. If the user gives a deployed URL, also `live.md` |
+| **audit** | Will it get hacked, sued or rejected? | `security.md`, `reliability.md`, `legal.md`, `repo-and-ci.md`, the detected stack packs, `admin-and-b2b.md` and `ugc.md` *(if they apply)*, `app-store.md` *(if mobile)* |
+| **ux** | Does it work well and feel good to use? | `ux.md`, `polish-and-flows.md`, `accessibility-and-design.md`, `i18n.md`, `public-pages-seo.md` *(if public pages)* |
 | **advanced** | Will it hold up in production as it grows? | `operations.md` (right-sized to the app), plus a deeper look at its "Later" topics where the app is growing or large |
 | **quick** | Is anything a launch blocker right now? | `quick.md` only (about 10 to 15 minutes, blockers only) |
 | **store** | Will the mobile app pass review and work well on phones? | `app-store.md` (including Mobile app quality), plus the mobile parts of `ux.md`, `polish-and-flows.md` and `accessibility-and-design.md` |
 | **review** | What is wrong, without touching anything? | Same checklists as full (or the area the user names), **read-only** |
 | **verify** | Did the last audit's fixes really work? | The findings in the existing `LAUNCH_AUDIT_REPORT.md` |
+| **live** | How does the deployed site look from outside? | `live.md` only, against URLs the user owns |
+| **fix** | Apply the fixes from a review I've read | The Open items in the existing `LAUNCH_AUDIT_REPORT.md` |
+| **diff** | Is what changed since the last audit safe? | Only the checklist items touched by the changes |
+| **redteam** | Can a fresh attacker break it? | `redteam.md` only, read-only |
 
 **review mode rules:** do not change any code, configuration or dependencies, do not create branches, and do not install anything. Only read, run safe read-only checks (build, typecheck, lint, tests, audit commands that do not modify files), and write `LAUNCH_AUDIT_REPORT.md`. Every finding is recorded as "Open" with a suggested fix, instead of being fixed.
 
 **verify mode rules:** read the existing `LAUNCH_AUDIT_REPORT.md` first; if there is none, say so and suggest quick or full mode. Re-test every item marked Fixed and every attack scenario marked blocked, ask the user whether each Needs-human item is done, and re-run the build, tests and core user flows to catch regressions. Do not start new checklist areas. If a fix failed or broke something, record it and fix it following How to work. Append a "Verify" section to the report with each item re-checked, its result, and an updated verdict.
 
 
-Every mode follows **How to work** below (stack detection, audit before fixing, safety branch, asking before anything destructive, proposing product decisions) and writes the report. The one exception is **review**, which makes no changes at all, so it skips the branch and the fixing steps. The companion check only suggests tools relevant to the chosen mode.
+**live mode rules:** follow the rules at the top of `live.md` exactly: only sites the user confirms they run, look but don't attack, and keep requests few. Change no code. Findings go into the report as Open with suggested fixes; offer `fix` mode afterwards.
+
+**fix mode rules:** read the existing `LAUNCH_AUDIT_REPORT.md`; if there is none, suggest review or full mode. List the Open items and ask the user which to fix (offer "all code fixes" as one choice; product decisions each need an explicit yes). Then follow How to work from phase (B) on: safety branch, fix in severity order, test, commit as you go. Update each item's status in the report, append a "Fix" section, and re-give the verdict.
+
+**diff mode rules:** find the starting point: the commit of the last audit (from "Where the fixes are" in the report or the report's git history) or a ref the user names. If there is none, suggest quick or full mode. Read `git diff <start>..HEAD`, then audit the changed files and whatever they affect (routes, database schema, dependencies, auth, payments), applying only the checklist items and attack scenarios those changes touch. Fix like full mode unless the user asks for review only. Append a "Diff audit since <ref>" section and a history line.
+
+**redteam mode rules:** follow "Standalone redteam mode" in `redteam.md`: change nothing, and record each successful attack as an Open finding.
+
+Every mode follows **How to work** below (stack detection, audit before fixing, safety branch, asking before anything destructive, proposing product decisions) and writes the report. The exceptions are **review**, **live** and **redteam**, which make no changes at all, so they skip the branch and the fixing steps. The companion check only suggests tools relevant to the chosen mode.
 
 In any mode other than full, the report starts by naming the mode and listing the areas **not** checked, and the Go / No-Go verdict covers **only the checked areas**. Never call a partial run a full launch Go.
 
 ## How to work
 
-1. **Detect the stack first.** Read the repo: framework, database, auth provider, storage, hosting, payment provider, email/SMS provider, analytics, AI features. Items that name a tool (Supabase, Stripe, Next.js) apply only if that tool is used; otherwise apply the equivalent for the actual stack. Items marked *(if X)* apply only when the app has X.
+1. **Detect the stack first.** Read the repo: framework, database, auth provider, storage, hosting, payment provider, email/SMS provider, analytics, AI features. Items that name a tool (Supabase, Stripe, Next.js) apply only if that tool is used; otherwise apply the equivalent for the actual stack. Items marked *(if X)* apply only when the app has X. Then load the matching **stack packs** from `references/stacks/` (only those detected) and treat their items and attack items as part of the checklists.
 2. **Audit before you fix.** Do not change any code until the phase (A) audit is written and the companion question has been asked, not even for a CRITICAL finding. Record it as a finding and fix it first thing in phase (B).
 3. **Never silently skip an item.** Every item ends up in the report as Fixed / Already OK / Not applicable (with reason) / Needs human.
 4. **Work in phases, in this order**, reading the matching reference file at each phase:
-   - (A) Audit everything and write findings before changing code. Then run the companion check (`companions.md`): detect which companion tools the project already has, and ask the user **once** whether to install any missing ones that fit. Install nothing without a yes, and continue the same way either way.
+   - (A) Start with a **pre-mortem**: write the five most likely ways *this* launch fails (for this app's users, data, money and traffic), and make sure each one maps to a check or a fix you will do. If the project has a PRD or spec (`PRD.md`, `SPEC.md`, `docs/prd*` and similar), also build a **spec check** table: each requirement, and whether it is Built, Partly built or Missing, with where it lives. Then audit everything and write findings before changing code. Then run the companion check (`companions.md`): detect which companion tools the project already has, and ask the user **once** whether to install any missing ones that fit. Install nothing without a yes, and continue the same way either way.
    - (B) Critical security fixes (`security.md`).
    - (C) Auth and UX fixes (`ux.md`), then walk every user flow and sweep for bugs, typos and rough edges (`polish-and-flows.md`), then edge cases (`reliability.md`), then production readiness sized to the app (`operations.md`).
    - (D) Legal pages and consent flows (`legal.md`), then store submission rules if the app ships to the App Store or Google Play (`app-store.md`).
    - (E) Accessibility and design cleanup (`accessibility-and-design.md`).
    - (F) Public pages and SEO (`public-pages-seo.md`), only if the app has public or marketing pages.
-   - (G) Test every fix, then walk the core user flows once more to confirm nothing broke.
-   - (H) Write the report.
+   - (G) Test every fix, then walk the core user flows once more to confirm nothing broke. Then run the **blind red-team pass** (`redteam.md`) and fix anything it breaks.
+   - (H) Write the report, write `LAUNCH_DAY.md` from `launch-day.md` (full mode), and add a line to the score history.
 5. **Ask before anything destructive or irreversible:** rewriting git history, dropping or migrating tables with data, rotating live keys, changing the auth provider.
 6. **Fix code, propose product decisions.** Fix bugs, security holes, missing states, accessibility issues, typos and design slop directly. But anything that changes how the product or business works is the user's call: moving or removing sign-up, adding guest checkout, changing onboarding, pricing, fees, refund terms, removing features, or changing what data is collected. For those, explain the problem, propose the change, and ask before doing it. Collect these into one list rather than interrupting for each one.
 7. **Create a safety checkpoint first.** Before changing any code, check that the work is committed (or ask the user to commit) and work on a new branch such as `t-minus-audit`, so every change can be reviewed and reverted. **Commit your fixes on that branch as you go** (one commit per phase is fine) and never finish with fixes left uncommitted: an uncommitted fix can't be merged or deployed, and is easy to lose. If you work in a separate git worktree, commit there too.
@@ -138,6 +158,17 @@ Then include:
 12. A final **Go / No-Go** verdict: No-Go if any critical security item or any Blocker bug is still open, or if a legal page the app links to (privacy policy, terms) still contains placeholders or is marked as a draft. Drafts you wrote count as progress, not as done: in that case say "No-Go until the legal pages are completed and reviewed" and list exactly what is missing. If the fixes are on a branch, say that the verdict applies to that branch and that the live app keeps its problems until the branch is merged and deployed.
 13. The human-only task checklist.
 14. **Where the fixes are:** the branch name, the commit hashes, and the exact commands to review and merge them (for example `git diff main..t-minus-audit` and `git checkout main`, `git merge t-minus-audit`, `git push`). Before finishing, run `git status` and confirm nothing is left uncommitted.
+
+15. **Pre-mortem** (the five likely failure modes and how each was covered) and, if there is a spec, the **spec check** table.
+16. **Data map** (`legal.md` 4.2b).
+17. **Red-team pass** (`redteam.md`): who ran it, what was tried, what got through, what was fixed.
+18. **Live checks** (`live.md`), if live checks ran.
+
+**Language:** write the report, `LAUNCH_DAY.md` and any drafts in the language the user writes to you in (code, file names and commands stay as they are). If a legal draft is written in a language other than the one the business will publish in, say so.
+
+**Beginner explanations:** if the user asks for explanations (for example "explain", "I'm a beginner", or `explain` in the command arguments), add a short "Why it matters" sentence to each finding, in plain words, without jargon.
+
+**Score history:** append one line to `T-MINUS-HISTORY.md` in the repo for every run: date, t-minus version (from the plugin manifest if you can see it), mode, found / fixed / still open, and the verdict. Create the file if it doesn't exist. Over time it shows whether the app is getting safer.
 
 **Keep the report safe to share.** Never write secrets into it. If it contains deployment details (project IDs, internal URLs, emails), tell the user to keep it out of git or redact it before sharing.
 

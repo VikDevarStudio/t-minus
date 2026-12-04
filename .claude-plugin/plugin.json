@@ -1,8 +1,8 @@
 {
   "name": "t-minus",
   "displayName": "T-Minus",
-  "version": "1.3.3",
-  "description": "Pre-launch audit for web and mobile apps (especially AI-built ones): security, legal compliance, UX, edge cases, accessibility, design slop and SEO, with a written report.",
+  "version": "2.0.0",
+  "description": "Pre-launch audit for web and mobile apps (especially AI-built ones): security, legal, UX, edge cases, accessibility, design and SEO, with stack packs, live site checks and a blind red-team pass, then a written report.",
   "author": {
     "name": "VikDevarStudio"
   },
@@ -17,7 +17,11 @@
     "accessibility",
     "vibe-coding",
     "claude-code",
-    "skill"
+    "skill",
+    "supabase",
+    "nextjs",
+    "stripe",
+    "firebase"
   ],
   "documentationUrl": "https://github.com/VikDevarStudio/t-minus#readme",
   "supportUrl": "https://github.com/VikDevarStudio/t-minus/issues",

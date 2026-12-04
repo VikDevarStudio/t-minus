@@ -1,5 +1,50 @@
 # Changelog
 
+## v2.0.0
+
+The biggest update so far: 58 additions in seven groups.
+
+**New modes (4)**
+- `live`: checks the deployed site from the outside (`live.md`). Only for sites the user confirms they run; plain page loads, HEAD requests and DNS lookups, few requests, never attacks.
+- `fix`: applies the Open items from an existing review report, only the ones the user approves.
+- `diff`: audits only what changed since the last audit or a named commit.
+- `redteam`: a fresh attacker tries to break the running app locally, read-only.
+
+**Workflow (11)**
+- Blind red-team pass at the end of every full run, by a subagent that sees the running app but not the diff or report (`redteam.md`).
+- Stack packs are loaded automatically when their stack is detected.
+- Pre-mortem: the five most likely ways this launch fails, each mapped to a check.
+- Spec check: if a PRD or spec exists, each requirement is marked Built, Partly built or Missing.
+- Data map, and the privacy policy written from it (`legal.md` 4.2b).
+- `LAUNCH_DAY.md`: before, during and rollback triggers for launch day.
+- First-week watch plan (day 1, 3 and 7) inside `LAUNCH_DAY.md`.
+- Score history in `T-MINUS-HISTORY.md`, one line per run.
+- Reports and drafts in the language the user writes in.
+- Optional beginner explanations ("why it matters") with `explain`.
+- Exact key rotation steps per provider for every leaked key, looked up at run time.
+
+**Stack packs (9)** in `references/stacks/`: Supabase, Firebase, Next.js, Stripe, hosting (Vercel, Netlify, Railway, Render, Cloudflare, Fly.io), hosted login (Clerk, Auth0, Auth.js, Firebase Auth, Supabase Auth), AI features, MongoDB, Expo and React Native. Each has its own attack items for the red-team pass.
+
+**New checklist areas (4)**
+- `repo-and-ci.md`: access and 2FA, branch protection, secret scanning, least-privilege CI tokens, `pull_request_target` and script injection in workflows, pinned actions, dependency updates.
+- `ugc.md`: report and block, moderation tools, spam limits, photo location stripping, community rules and laws such as the EU Digital Services Act, safer defaults for minors.
+- `i18n.md`: no stitched-together sentences, translation files, plurals, longer text, international names, phones and addresses, right-to-left languages, language choice.
+- `admin-and-b2b.md`: server-side admin roles and 2FA, least-privilege staff roles, audit log, safe impersonation, tenant isolation tests, safe invites, customer API keys.
+
+**Live checks (8 groups)** in `live.md`: HTTPS and certificate expiry, headers and cookies, files that shouldn't be public plus secrets in JavaScript bundles, CORS and error pages, indexing of staging sites and `security.txt`, email DNS (SPF, DKIM, DMARC), domain expiry and dangling DNS, speed and weight from outside.
+
+**New checks in existing checklists (19)**
+- Security: separate, least-privilege keys per environment; see and sign out other sessions; account recovery that support staff can't be talked around; free-tier and trial farming; personal data scrubbed from logs and error reports; spreadsheet formula injection in CSV exports; `security.txt` for reporting security problems.
+- Operations: supported (not end-of-life) runtime and framework versions; a cost forecast at 100, 1,000 and 10,000 users; domain and certificate auto-renewal; graceful behavior when a third-party service is down.
+- Legal: records of which Terms version and consents each user agreed to; deletion that reaches third parties and backups; cross-border data transfers; sensitive and regulated data flagged for a specialist; telling users they're talking to an AI; open-source license notices.
+- Accessibility: help in the same place on every page (WCAG 2.2 Consistent Help).
+- Public pages: staging and preview copies not indexed, one canonical URL per page.
+
+**Docs (3)**
+- `docs/github-action.md`: run t-minus in review mode on every pull request (a starting point, marked as not yet tested end to end).
+- `ROADMAP.md`.
+- `CONTRIBUTING.md`: how a "t-minus missed something" report becomes a credited check.
+
 ## v1.3.3
 
 Lessons from the Brewly benchmark (60 of 60 known problems found; see `examples/benchmark-brewly.md`):

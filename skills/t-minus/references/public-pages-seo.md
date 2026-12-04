@@ -14,6 +14,7 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - Response time promise
 - Sticky mobile call to action
 - `robots.txt` and sitemap
+- Staging and preview copies of the site are not indexed (`noindex` or password protection), and every page has one canonical URL
 - Unique page titles
 - Meta descriptions
 - Social share images (Open Graph)
