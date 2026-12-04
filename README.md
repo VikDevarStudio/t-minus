@@ -38,11 +38,13 @@ Full list in [CHANGELOG.md](CHANGELOG.md), what's next in [ROADMAP.md](ROADMAP.m
 
 > **Why "T-minus"?** In rocket launches, "T" is the moment of liftoff, and "T-minus 10" means ten seconds before launch. During the countdown, every system is checked one by one, and if anything is not safe, the launch is held. This skill does the same for your app.
 
-## Benchmark: 60 of 60 known problems found
+## Benchmarks: every known problem found, in three runs
 
 On **Brewly**, a test app broken on purpose with 60 confirmed problems (security, reliability, UX and accessibility, legal, operations), t-minus found **all 60** in two separate runs. v1.3.3 fixed **56** and left the other 4 open for the owner with a clear note on each, and its verdict was No-Go because the legal pages were still drafts. Every fix was re-checked by attacking the fixed app again, not taken from the report. It also found 5 real problems the answer key didn't list, such as a payment stub that always succeeded. Claude without the skill listed about 16 security problems and fixed nothing.
 
-This is a self-test (the test app was made by the t-minus author), so read the [full benchmark](examples/benchmark-brewly.md) for the method and its limits.
+On **Brewly Marketplace**, a bigger test app with 70 confirmed problems (payments, AI features, shops and staff, reviews, languages, CI and more), t-minus 2.0 found **all 70**, fixed **61**, and left the other 8 for the owner. It loaded the Stripe and AI stack packs, wrote a data map, checked the app against its PRD, and sent a separate red-team subagent that got past nothing serious.
+
+These are self-tests (the test apps were made by the t-minus author), so read the full write-ups for the method and limits: [Brewly](examples/benchmark-brewly.md) and [Brewly Marketplace](examples/benchmark-marketplace.md).
 
 ## Tested on a real app
 
