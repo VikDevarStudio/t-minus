@@ -139,7 +139,7 @@ When you run it, it asks Claude to work inside your project with the tools your 
 
 It asks before anything destructive, such as rewriting git history, migrating data or rotating keys.
 
-Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.13.7 in static mode (v1.3.1): **0/100, SAFE**, no findings.
+Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.13.7 in static mode (v1.3.2): **0/100, SAFE**, no findings.
 
 ## What it can't do
 
@@ -154,6 +154,19 @@ Found a launch problem t-minus missed? [Open an issue](https://github.com/VikDev
 ## Disclaimer
 
 t-minus is a checklist and helper, not a guarantee. It does not replace a professional security audit or legal advice. Have a qualified person review your legal pages before launch.
+
+## Credits
+
+t-minus stands on other people's work:
+
+- **[Ponytail](https://github.com/DietrichGebert/ponytail)** by DietrichGebert (MIT): the idea behind t-minus's "work lean" rules, making the smallest fix and reusing existing code before writing new code.
+- **Companion tools** and their authors are credited in [`companions.md`](skills/t-minus/references/companions.md): Playwright (Microsoft), the Cloudflare security-audit skill, UI UX Pro Max, the PRD skill (GitHub awesome-copilot), Superpowers (Jesse Vincent), shadcn/ui, Motion and Magic UI.
+- **[Laws of UX](https://lawsofux.com)** by Jon Yablonski: the UX laws t-minus checks against (Hick's, Jakob's, Fitts's, Tesler's and others).
+- **Standards and guidelines:** [OWASP](https://owasp.org), [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (W3C), Apple's App Store Review Guidelines and Google Play's policies.
+- **[NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector)** for the static safety scan.
+- **And other creators not mentioned here**, whose videos, posts and open-source work shaped the checklists.
+
+Built something t-minus learned from and you're not listed? [Open an issue](https://github.com/VikDevarStudio/t-minus/issues/new/choose).
 
 ## License
 

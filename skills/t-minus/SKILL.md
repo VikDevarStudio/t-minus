@@ -72,6 +72,17 @@ In any mode other than full, the report starts by naming the mode and listing th
 13. If the user's brief conflicts with a checklist item, resolve it explicitly and note the resolution (see Known tensions).
 14. **Large apps: work phase by phase and save progress.** Write findings and status into `LAUNCH_AUDIT_REPORT.md` as you go, not only at the end, so the audit can continue in a new session if it runs long. If the user asks for one phase only ("run t-minus security only"), do just that phase and its report section.
 
+## Work lean
+
+A thorough audit does not need to be a wasteful one. Spend effort on finding and fixing problems, not on re-reading and re-explaining.
+
+- **Load checklists only when you need them.** Read a reference file when its phase starts, and only the ones that apply to this mode and stack (skip `app-store.md` for a web-only app, `public-pages-seo.md` for an internal tool). Don't load everything up front.
+- **Read the project once, in targeted pieces.** Search for what you need before opening files, read only the relevant part of large files, and don't open the same file twice unless it changed.
+- **Make the smallest fix that solves the problem.** Reuse the project's existing code and helpers, the standard library and the platform's built-in features before writing new code or adding a dependency. A three-line fix beats a new module. (This idea comes from Ponytail; see Credits in the README.)
+- **Keep chat updates short.** Say what phase you're in and what you found in a line or two. The details go in the report, not the conversation.
+- **Keep the report tight.** Tables over paragraphs, one line for each item that is Already OK or Not applicable, and full detail only for real problems.
+- **Never save effort by skipping checks.** Lean means less waste, not less coverage: every item still gets a status.
+
 ## Known tensions and how to resolve them
 
 - **"Never log me out" vs "sessions must expire":** short-lived sessions that renew automatically, using rotating, revocable refresh credentials kept in secure httpOnly cookies. Logout and password change end all sessions.

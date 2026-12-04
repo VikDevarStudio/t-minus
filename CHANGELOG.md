@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.3.2
+
+- **Work lean:** load each checklist only when its phase starts and only if it applies, read project files once and in targeted pieces, make the smallest fix that solves the problem (reuse existing code, the standard library and built-in platform features first), and keep chat updates and the report short. Coverage stays the same: every item still gets a status.
+- **Credits** section in the README: Ponytail, the companion tool authors, Laws of UX, OWASP, WCAG, app store guidelines and NVIDIA SkillSpector.
+
 ## v1.3.1
 
 - Fixes are now **committed on the audit branch** as the work goes, never left uncommitted (a real run left its fixes uncommitted in a worktree, so the merge had nothing to merge).
