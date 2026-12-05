@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.1.0
+
+- **Model routing:** t-minus now sends routine work to cheaper models and keeps judgment on the strongest one. Three plugin agents, each with its own model: `scout` (Haiku) maps the project read-only; `polisher` (Sonnet) applies small, already-diagnosed, low-risk fixes and refuses anything touching auth, payments, permissions, deletion, secrets or legal text; `red-team` (same model as the session) runs the blind red-team pass. The main session reviews every delegated result, does anything risky itself, and takes over when a subagent's result is wrong instead of retrying it.
+- **`quality` option:** add `quality` to a command to turn delegation off (everything except the red-team pass runs on the session's model).
+- The report states which agents ran on which models.
+- **Companions stay out of your repo:** prefer user-level installs; if a tool can only install into the project, t-minus says how many files it adds first and commits them separately. (A Brewly Marketplace run had added about 100 companion files to the app's repository.)
+- Without the plugin (for example when installed through the skills CLI), t-minus uses a general-purpose subagent with the matching model if the agent tool allows it, or does the work itself.
+
 ## v2.0.0
 
 The biggest update so far: 58 additions in seven groups.

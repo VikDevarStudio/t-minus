@@ -5,7 +5,7 @@ Part of the t-minus skill. After the fixes, a fresh attacker who hasn't seen the
 ## How to run it
 
 1. **Start the app locally** (or on a staging copy) with throwaway test data and local test accounts for each role. Never production, never real user data.
-2. **If you can start a subagent** (for example Claude Code's Task tool), give it only:
+2. **If you can start a subagent,** use the plugin's `red-team` agent (`t-minus:red-team`) if it's available, otherwise a general-purpose subagent. Give it only:
    - how to reach the running app (local URL) and the test accounts,
    - the attack scenarios from `security.md` section 2.15, plus the attack items from any stack pack in use,
    - these rules: local or staging only, don't change code or files, don't delete shared data, try each scenario honestly, and report every attempt with the exact request or steps and what happened.

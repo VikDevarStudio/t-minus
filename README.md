@@ -22,6 +22,10 @@ Getting hacked is only one way a launch goes wrong. You can also get fined for a
 
 Then it tests every fix, sends a separate attacker that hasn't seen the fixes to try to break the app again, and writes a report with a final **Go / No-Go** verdict and a launch-day plan.
 
+## New in 2.1: model routing
+
+Routine work goes to cheaper models and judgment stays on the strongest one. A fast `scout` agent maps the project, a mid-tier `polisher` agent makes small low-risk fixes (never auth, payments, permissions or legal text), and the red-team agent and every security decision stay on your session's model. The main session checks every delegated result. Add `quality` to any command to turn delegation off.
+
 ## New in 2.0
 
 The biggest update so far: 4 new modes, 9 stack packs, 4 new checklist areas, a blind red-team pass, live site checks and about 20 new checks. Highlights:
@@ -178,7 +182,7 @@ When you run it, it asks Claude to work inside your project with the tools your 
 
 It asks before anything destructive, such as rewriting git history, migrating data or rotating keys.
 
-Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.13.7 in static mode (v2.0.0): **0/100, SAFE**, no findings.
+Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.13.7 in static mode (v2.1.0): **0/100, SAFE**, no findings.
 
 ## What it can't do
 

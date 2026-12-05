@@ -69,7 +69,7 @@ In any mode other than full, the report starts by naming the mode and listing th
 
 ## How to work
 
-1. **Detect the stack first.** Read the repo: framework, database, auth provider, storage, hosting, payment provider, email/SMS provider, analytics, AI features. Items that name a tool (Supabase, Stripe, Next.js) apply only if that tool is used; otherwise apply the equivalent for the actual stack. Items marked *(if X)* apply only when the app has X. Then load the matching **stack packs** from `references/stacks/` (only those detected) and treat their items and attack items as part of the checklists.
+1. **Detect the stack first.** Read the repo: framework, database, auth provider, storage, hosting, payment provider, email/SMS provider, analytics, AI features. Items that name a tool (Supabase, Stripe, Next.js) apply only if that tool is used; otherwise apply the equivalent for the actual stack. Items marked *(if X)* apply only when the app has X. Where subagents are available, have the `scout` agent build the inventory first (see Model routing) and check its key findings yourself. Then load the matching **stack packs** from `references/stacks/` (only those detected) and treat their items and attack items as part of the checklists.
 2. **Audit before you fix.** Do not change any code until the phase (A) audit is written and the companion question has been asked, not even for a CRITICAL finding. Record it as a finding and fix it first thing in phase (B).
 3. **Never silently skip an item.** Every item ends up in the report as Fixed / Already OK / Not applicable (with reason) / Needs human.
 4. **Work in phases, in this order**, reading the matching reference file at each phase:
@@ -102,6 +102,25 @@ A thorough audit does not need to be a wasteful one. Spend effort on finding and
 - **Keep chat updates short.** Say what phase you're in and what you found in a line or two. The details go in the report, not the conversation.
 - **Keep the report tight.** Tables over paragraphs, one line for each item that is Already OK or Not applicable, and full detail only for real problems.
 - **Never save effort by skipping checks.** Lean means less waste, not less coverage: every item still gets a status.
+
+## Model routing
+
+Spend the strongest model only where judgment matters. When subagents are available (Claude Code), route work like this:
+
+| Work | Who does it | Model |
+|---|---|---|
+| Mapping the project: stack, routes, data stores, third parties, secret-looking files, places that insert HTML, dependencies, tests | the **`scout`** agent (`t-minus:scout` when installed as a plugin) | fast (Haiku) |
+| Small, already-diagnosed, low-risk fixes: typos, labels, alt text, missing loading/empty/error states, copy, formatting, simple accessibility and translation fixes | the **`polisher`** agent | mid (Sonnet) |
+| The blind red-team pass | the **`red-team`** agent | same as the main session |
+| Everything else: deciding what is wrong and how bad it is, security, login and sessions, roles and permissions, payments and prices, data access, data deletion, legal text, reviewing every subagent's result, the verdict | **you**, the main session | the session's model |
+
+Rules:
+- **Never delegate** a Blocker, a CRITICAL or HIGH security item, or any change to auth, sessions, roles, payments, prices, data access, deletion, secrets or legal wording. Do those yourself.
+- **Check every delegated result before you rely on it.** Read the polisher's diff and test output before committing. Spot-check the scout's inventory against the code (open at least the auth, payment and data-access files yourself). If a result is wrong, incomplete or unsure, **do that piece yourself**; don't retry the same agent on the same task.
+- Give each subagent only what its task needs (the files, the problem, the expected result), not the whole conversation.
+- If the plugin's agents aren't available but your agent tool accepts a model choice, start a general-purpose subagent with the matching model and the same instructions. If there are no subagents at all, do the work yourself.
+- **The user can choose:** `quality` in the command arguments (or "best quality") means no delegation except the red-team pass, so everything runs on the session's model. The default is the routing above.
+- In the report, add one line saying which agents ran and on which models, or that routing was off.
 
 ## Known tensions and how to resolve them
 
