@@ -1,6 +1,21 @@
 # Changelog
 
-## Unreleased: 25 extra checks
+## v3.1.0
+
+25 extra checks, three fixes found after 3.0 went public, and a re-tested unit-economics pass.
+
+**Fixes**
+- Self-test: "clock.cjs follows the clock file" failed when `node --test` ran in a terminal (seen on Windows PowerShell). It wasn't Windows: `node --test` sets `FORCE_COLOR` for test files in a terminal, so the child printed the number with colour codes and the test couldn't read it. The child now prints plain text; the test still fails if the clock stops following the file.
+- README "What it runs and sends" and `PRIVACY.md` said t-minus has no scripts or code. They now say which helper scripts exist, what they read and write, and that they only send requests to your own computer.
+- `CHANGELOG` and `benchmarks/MISSES.md`: the passkey item (M5) was re-run on 3.0.0, so it no longer says "not re-run".
+
+**Unit economics, re-tested on Brewly Marketplace** (a blind run on the 3.1 code; every leak re-run by hand)
+- The 3.0 marketplace changes held: it modelled per order size, counted the payment fee on the whole amount, proved the money-in leaks (browser-set price, unsigned and replayed webhooks, points set by the customer, a redeem race, free-drink signups), used the nearest-region price when the local one was missing, noted VAT and flagged the deprecated model.
+- New from that run: an app that keeps no fee at all gets a break-even take rate per order size; exchange rates are looked up with a date; nearest-region prices carry that region's surcharges; sale taxes are kept apart from the app's costs; signed-in counts as no barrier when accounts are free and unverified (one rule in `unit-economics.md` and `paid-routes.md`); the worst-night bill no longer trusts a mock-mode request rate.
+- `paid-routes` marks GET routes, which run on every page view, link preview and crawler visit, and suggests caching them.
+
+**Extra checks (25)**
+
 
 A folder of drop-in checks, each one built from an idea and tested on Brewly, Brewly Marketplace and RuangKos (Django). Each check is one script in `skills/t-minus/scripts/extras/` and one checklist in `skills/t-minus/references/extras/` that names its phase and when it applies. Every helper is a lead finder: the checklist says to confirm each hit in the code or the running app before it goes in the report.
 
@@ -8,7 +23,7 @@ A folder of drop-in checks, each one built from an idea and tested on Brewly, Br
 - **Read-only (18):** blast-radius (what a database leak would expose), brand, copy-scan (every word users see), data-diet (personal data collected but never used), dataflow (Mermaid chart of personal data), demo-data (seeded logins, placeholder content), expiry (future failure calendar), ghost-routes (leftover and missing routes), go-public (beta-to-live switch list), history-scan (git history before going public), id-pack (Midtrans, Xendit, DOKU, WhatsApp, KTP/NIK, Rupiah), licenses, paid-routes (feeds `unit-economics.md`), perf (N+1, missing indexes, unbounded lists), regret (dark patterns, deletes with no way back), silent-fail, supply-chain, translate-guard.
 - **Live, loopback only (5):** role-matrix (every route as every role), double-submit (one write sent 2 to 5 times at once), link-reuse (reset, invite, sign-in code and share links reused or used by another account), cache-leak (one user's page served to another), names-deck (real-world names, phones and addresses). Writes need `--yes-send` or `--allow-writes`.
 - **Report tools (2):** standards (suggested OWASP Top 10:2025, ASVS 5.0, WCAG 2.2, GDPR and UU PDP references per finding) and seal (SHA-256 of report, ledger and code in `.t-minus/seal.json`; `--verify` says if either changed since).
-- Test results per check and per app are in the add-on's TESTS.md.
+- Tested on Brewly, Brewly Marketplace and RuangKos: 24 work; `translate-guard` works partly (it finds a missing or wrong `lang` and brand names without `translate="no"`, but whether a page actually breaks under the browser's translator needs a real browser, so those items stay "Present, untested"). Full results per check and per app are in the v3.1.0 release notes.
 
 ## v3.0.0
 
@@ -43,7 +58,7 @@ The biggest update so far. Headline: **every green is tested, current and comple
 - Self-tests moved out of the skill folder: `node --test tests/tminus.test.mjs` (19 tests), so installed copies don't carry test files.
 
 **Fixes from the 3.0 feature tests and the Juice Shop run**
-- New checklist item for passkeys / WebAuthn (`security.md` 2.2): signature, challenge, origin and counter checked, and a credential can only be registered to the signed-in user. The Juice Shop run found 85 of 87; both misses were passkey bugs. Logged as M5 in `benchmarks/MISSES.md`; not re-run on 3.0 yet.
+- New checklist item for passkeys / WebAuthn (`security.md` 2.2): signature, challenge, origin and counter checked, and a credential can only be registered to the signed-in user. The Juice Shop run found 85 of 87; both misses were passkey bugs. Logged as M5 in `benchmarks/MISSES.md`; re-run on 3.0.0 on Dec 11 2026 (a focused review): both flaws named and re-exploited.
 - Unit economics now covers marketplaces and commissions, one-off payments, money coming in (refund and webhook-replay leaks), prices it can't confirm, and VAT/PPN.
 - SkillSpector: helper scripts reworded (string joins instead of template strings, no child processes) so the static scan reads them fully. Score 0/100 SAFE; no rule was removed.
 

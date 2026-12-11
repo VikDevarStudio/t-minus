@@ -1,6 +1,6 @@
-# Credits for t-minus 3.0.0
+# Credits for t-minus 3.1.0
 
-Everything t-minus 3.0 used, learned from or was tested with. t-minus does not copy code from any of these; where an idea already existed elsewhere, it says so below. Licenses are as published by each project on Dec 10 2026.
+Everything t-minus 3.0 and 3.1 used, learned from or was tested with. t-minus does not copy code from any of these; where an idea already existed elsewhere, it says so below. Licenses are as published by each project on Dec 10 2026.
 
 ## Tools used to build and test this release
 
@@ -103,6 +103,12 @@ Read while building the 25 extra checks in `scripts/extras/` (Dec 2026). Each ch
 - GDPR, Regulation (EU) 2016/679 (`standards`): https://eur-lex.europa.eu/eli/reg/2016/679/oj
 - Mermaid flowchart syntax (`dataflow` output): https://mermaid.js.org
 - NVIDIA SkillSpector 2.13.8, used to scan the checks (0/100, SAFE): https://github.com/NVIDIA/SkillSpector
+
+## Added in 3.1.0
+
+- Express 4.17.1 (MIT, https://expressjs.com): installed from npm only to run the Brewly Marketplace practice app on this computer for the unit-economics re-test.
+- Node.js test runner (`node --test`): the colour behaviour behind the clock-test fix was reproduced by running the tests under a terminal, not taken from documentation.
+- Prices read on Dec 11 2026 by the unit-economics re-test: OpenAI gpt-4o-mini model page (https://developers.openai.com/api/docs/models/gpt-4o-mini), the OpenAI deprecations page (https://developers.openai.com/api/docs/deprecations), Stripe pricing for Singapore as the nearest region (https://stripe.com/en-sg/pricing), Stripe's Indonesia support page, the Directorate General of Taxes press release on PPN 2025 (pajak.go.id) and dated mid-market exchange rates (pluang.com).
 
 ## People
 

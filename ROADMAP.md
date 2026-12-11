@@ -20,6 +20,16 @@ What's planned for t-minus, roughly in order. Want something moved up, or want t
 
 - A comparison mode that runs the same checks on two branches and shows what got better or worse.
 
+## Done in 3.1.0
+
+25 extra checks (18 read-only, 5 live on your own computer, `standards` and `seal`), the terminal colour fix for the self-tests, accurate "What it runs and sends" and privacy pages, and unit-economics rules for zero-fee marketplaces, currencies and mock-mode request rates. See `CHANGELOG.md`.
+
+### Known gaps in 3.1.0
+
+- **`translate-guard` works partly:** whether a page crashes or freezes under the browser's translator needs a real browser; without one those items are reported "Present, untested".
+- **Extra checks tested on three practice apps only** (two Node, one Django). Flask, FastAPI, Xendit, DOKU and WhatsApp rules were tested on small fixtures.
+- **Unit economics** is still a model with written assumptions, not a bill. Real dollar cost per t-minus run and model routing were not measured in this environment.
+
 ## Done in 3.0.0
 
 Proven / Present / Missing statuses, the coverage gate, the findings ledger, hostile-repo rules and scanner, promises, time machine, cockpit and slides modes, click-to-effect, safety net, unit economics, exploit chains, helper self-tests and install paths for other agents. See `CHANGELOG.md`.
@@ -32,7 +42,7 @@ Proven / Present / Missing statuses, the coverage gate, the findings ledger, hos
 
 ### Known gaps in 3.0.0
 
-- **Passkeys / WebAuthn:** the new checklist item comes from two Juice Shop misses and has not been re-run on 3.0.
+- **Passkeys / WebAuthn:** re-run on 3.0.0 on Dec 11 2026 (a focused review, not a full Juice Shop sweep): both flaws named and re-exploited.
 - **Prompt-injection scanner languages:** `inject-scan` knows English and Indonesian. Other languages rely on the model reading the text.
 - **Races that crash the app:** a double-redeem race can still crash a test server; it now crashes the sandbox copy, not the real app, and is reported, but t-minus can't always tell a crash from a refusal without reading the server log.
 - **Unit economics** is a model with assumptions written down, not a bill. It needs the owner's real prices and traffic to be exact.

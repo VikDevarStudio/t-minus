@@ -44,7 +44,7 @@ Most audit tools say "OK" when they found nothing wrong. t-minus 3.0 only says "
 
 Full list and test results in [CHANGELOG.md](CHANGELOG.md).
 
-## Extra checks
+## Extra checks (new in 3.1)
 
 25 drop-in checks in `skills/t-minus/scripts/extras/`, each with its own checklist that says when it applies. `node skills/t-minus/scripts/tminus.mjs extras` lists them, and `extras all <dir>` runs the read-only ones in about half a second. Five are live checks that only talk to an app on your own computer: every route as every role, one write sent several times at once, reset and invite links reused, one user's page served to another, and real-world names in your forms. Two help with the report: `standards` maps findings to OWASP Top 10:2025, ASVS 5.0, WCAG 2.2, GDPR and UU PDP, and `seal` ties the report to the exact code it audited. Their output is a list of leads; t-minus confirms each one before it reports it.
 

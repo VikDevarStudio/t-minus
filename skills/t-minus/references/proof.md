@@ -37,7 +37,7 @@ Write `.t-minus/ledger.json` at the end of every run (create `.t-minus/` and add
 ```json
 {
   "version": 1,
-  "tminus": "3.0.0",
+  "tminus": "3.1.0",
   "mode": "full",
   "commit": "abc1234",
   "date": "2026-12-11",
