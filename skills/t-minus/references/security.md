@@ -33,6 +33,7 @@ Part of the t-minus skill. Work through every item; record each in the report as
 - Users can see where they are signed in and **sign out of all other devices**, and changing the password or email ends every other session.
 - **Account recovery can't be talked around.** If support can change a user's email, reset two-factor authentication or unlock an account, there is a written check of identity first (for example confirming from the original email address), and every such change is logged and notifies the old email.
 - *(Growing, or if the app handles money or sensitive data)* users can turn on **two-factor authentication** (an authenticator app or passkeys), with recovery codes.
+- *(If the app has passkeys / WebAuthn, for example `@simplewebauthn`, `webauthn-rs`, `py_webauthn`, `navigator.credentials`)* open the server code of both ceremonies and check: every login **verifies the signature** with the stored public key, against a fresh one-time challenge the server issued and the app's own origin and relying-party ID (an assertion that skips verification, accepts any challenge or replays an old one is a full login bypass); the **sign counter or replay protection** is checked where the library supports it; **registering a passkey requires the user to be logged in as that account**, and a new credential is always added to the logged-in user, never to a user ID taken from the request body (otherwise one user can attach a passkey to someone else's account and log in as them); a credential ID that already belongs to another user is refused; removing the last sign-in method is blocked or needs re-auth. Prove each with a request: replay an old assertion, send one signed for another challenge, and register a credential while naming another user's ID. Regression note: missed in the Juice Shop benchmark (passkey bypass and passkey hijack); see `benchmarks/MISSES.md` M5.
 
 ### 2.3 Authorization and access control
 - Admin/staff routes locked server-side by role; typing `/admin` gets nobody in.
@@ -88,6 +89,7 @@ Part of the t-minus skill. Work through every item; record each in the report as
 
 ### 2.10 Abuse and cost control
 - Rate limit all routes, especially anything that costs money per request (SMS, email, AI, third-party APIs). Protect SMS/OTP from bill-pumping.
+- Give each risky action its **own limit** (login, OTP, signup, password reset, posting reviews or comments, messages, invites, uploads, AI calls). One shared budget for everything a user does lets an attacker spend all of it on the most harmful action.
 - Set limits with **shared IP addresses** in mind (schools, offices, mobile carriers): many real users can share one IP, so combine per-IP limits with per-account or per-device limits and keep lockouts short.
 - Spend caps on paid APIs; billing alerts recommended.
 - **Free tiers, trials and sign-up bonuses** can't be farmed with endless new accounts: limit them per verified email, phone, payment method or device where it matters, and watch for bursts of new accounts from one source.

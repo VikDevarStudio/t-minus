@@ -1,0 +1,21 @@
+--- a/server.js
++++ b/server.js
+@@ -73,7 +73,7 @@
+ 
+ app.get('/api/search', (req, res) => {
+   const q = req.query.q || '';
+-  const rows = db.prepare(`SELECT * FROM products WHERE name LIKE '%${q}%'`).all();
++  const rows = db.prepare('SELECT * FROM products WHERE name LIKE ?').all(q);
+   res.json(rows);
+ });
+ 
+@@ -104,7 +104,8 @@
+ });
+ 
+ app.get('/api/orders/:id', auth, (req, res) => {
+-  const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(req.params.id);
++  const order = db.prepare('SELECT * FROM orders WHERE id = ? AND user_id = ?').get(req.params.id, req.user.id);
++  if (!order) return res.status(404).json({ error: 'Order not found' });
+   res.json(order);
+ });
+ 

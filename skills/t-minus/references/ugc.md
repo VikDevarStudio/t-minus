@@ -17,7 +17,7 @@ Part of the t-minus skill. Anything users can post, others will eventually abuse
 
 ## Limits against spam and abuse
 
-- Rate limits on posting, commenting, messaging and following, stricter for brand-new accounts.
+- Rate limits on posting, commenting, messaging and following, stricter for brand-new accounts. **Each action gets its own budget** (for example 5 reviews per hour, 30 comments per hour, 20 messages per hour), not one shared "writes per hour" budget: a shared 60 per hour still lets one account post 30 spam reviews. Also limit per target (one review per user per product or shop) and per new account. Prove it: send one more than the limit for the riskiest action and confirm it is refused. *(Regression case: `benchmarks/MISSES.md`.)*
 - Links in posts from new accounts are limited or reviewed; link previews don't fetch internal addresses (see SSRF in `security.md`).
 - Repeated identical posts and mass messaging are caught.
 

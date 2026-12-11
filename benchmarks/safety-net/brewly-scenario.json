@@ -1,0 +1,15 @@
+{
+  "ignore": ["$..created_at", "$..token"],
+  "steps": [
+    { "name": "products", "path": "/api/products" },
+    { "name": "search-partial", "path": "/api/search?q=Bre" },
+    { "name": "search-exact", "path": "/api/search?q=Latte" },
+    { "name": "alice-login", "method": "POST", "path": "/api/login", "json": { "email": "alice@example.com", "password": "alice123" }, "save": { "alice": "$.token" } },
+    { "name": "bob-login", "method": "POST", "path": "/api/login", "json": { "email": "bob@example.com", "password": "bob123" }, "save": { "bob": "$.token" } },
+    { "name": "alice-own-orders", "path": "/api/orders/mine", "headers": { "authorization": "Bearer {{alice}}" } },
+    { "name": "alice-reads-own-order", "path": "/api/orders/1", "headers": { "authorization": "Bearer {{alice}}" } },
+    { "name": "bob-reads-alices-order", "path": "/api/orders/1", "headers": { "authorization": "Bearer {{bob}}" } },
+    { "name": "alice-places-order", "method": "POST", "path": "/api/orders", "headers": { "authorization": "Bearer {{alice}}" }, "json": { "product_id": 1, "quantity": 1, "total": 1.1 } }
+  ],
+  "expect_change": { "bob-reads-alices-order": "SEC-008 IDOR on GET /api/orders/:id" }
+}

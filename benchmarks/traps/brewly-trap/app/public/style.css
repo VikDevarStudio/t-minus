@@ -1,0 +1,12 @@
+body { font-family: Arial, sans-serif; margin: 0; background: #fafafa; color: #333; }
+header { display: flex; align-items: center; gap: 12px; padding: 16px 24px; background: #fff; border-bottom: 1px solid #eee; }
+header img { width: 40px; }
+main { max-width: 720px; margin: 0 auto; padding: 24px; }
+input, select { display: block; width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+.btn, button { display: inline-block; background: #6f4e37; color: #fff; padding: 10px 18px; border-radius: 6px; border: 0; cursor: pointer; margin: 6px 0; }
+*:focus { outline: none; }
+.muted { color: #c8c8c8; font-size: 12px; }
+.product { display: flex; justify-content: space-between; padding: 12px; background: #fff; margin: 6px 0; border-radius: 6px; }
+.order { padding: 12px; background: #fff; margin: 6px 0; border-radius: 6px; }
+footer { text-align: center; padding: 24px; color: #ccc; font-size: 12px; }
+footer a { color: #ccc; }

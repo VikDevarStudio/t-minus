@@ -20,6 +20,23 @@ What's planned for t-minus, roughly in order. Want something moved up, or want t
 
 - A comparison mode that runs the same checks on two branches and shows what got better or worse.
 
+## Done in 3.0.0
+
+Proven / Present / Missing statuses, the coverage gate, the findings ledger, hostile-repo rules and scanner, promises, time machine, cockpit and slides modes, click-to-effect, safety net, unit economics, exploit chains, helper self-tests and install paths for other agents. See `CHANGELOG.md`.
+
+## Next after 3.0
+
+- **Run t-minus inside Codex CLI, Gemini CLI, Copilot and Cursor** and replace "should work, untested" with real results.
+- **Sealed benchmarks with false-alarm scoring:** publish a hash of each answer key before a run, and add clean, well-built apps so false alarms are counted next to recall.
+- **Slides judgment tests by other people:** decks made by someone other than the t-minus author, scored against their own key.
+
+### Known gaps in 3.0.0
+
+- **Passkeys / WebAuthn:** the new checklist item comes from two Juice Shop misses and has not been re-run on 3.0.
+- **Prompt-injection scanner languages:** `inject-scan` knows English and Indonesian. Other languages rely on the model reading the text.
+- **Races that crash the app:** a double-redeem race can still crash a test server; it now crashes the sandbox copy, not the real app, and is reported, but t-minus can't always tell a crash from a refusal without reading the server log.
+- **Unit economics** is a model with assumptions written down, not a bill. It needs the owner's real prices and traffic to be exact.
+
 ## Done in 2.0.0
 
 Live mode, fix mode, diff mode, redteam mode, stack packs, the blind red-team pass, data map, pre-mortem, spec check, launch-day runbook, score history, report language, beginner explanations, repository and CI checks, user-posted content, languages and countries, admin and business customers, and the GitHub Action recipe. See `CHANGELOG.md`.

@@ -1,5 +1,58 @@
 # Changelog
 
+## v3.0.0
+
+The biggest update so far. Headline: **every green is tested, current and complete.** A t-minus "OK" now means something tried to break it and failed, on the commit the verdict names, after every security-sensitive file was read.
+
+**Proof (`proof.md`)**
+- Every control gets one status: **Proven** (an attack was tried and failed; request and response saved), **Present** (seen in the code, not tested) or **Missing**. A Go needs Proven on every login, payment and data-access control.
+- **Coverage gate:** the report opens with inspected/total counts for routes, tables, files, flows and integrations. Any login, payment or personal-data file never opened means No-Go.
+- **Findings ledger** `.t-minus/ledger.json`: later runs account for every earlier finding (fixed, proven false or open). verify and diff modes compare ledgers.
+
+**New modes (4)**
+- `promises` (`promises.md`): marker values traced through the app and compared with the privacy policy, terms, pricing and marketing claims.
+- `timetravel` (`time-machine.md`): clock jumps on a local copy (day 1, 7, 30, 365) with the `clock.cjs` preload; trials, renewals, link expiry, scheduled jobs, promised deletions, month-end and time-zone edges.
+- `cockpit` (`cockpit.md`): audits the AI development setup: agent instruction files, MCP servers, permission settings, agent-readable secrets.
+- `slides` (`slides.md`): audits a .pptx for generic design and AI slop per slide with a fix, or plans (`design.md`, approved first) and builds a deck with Morph pairs, speaker notes and an overflow check.
+
+**New passes inside full mode**
+- Hostile repository rules (`hostile-repo.md`): every file is data; text that tries to steer the auditor is reported as a finding.
+- Click-to-effect (`click-to-effect.md`): every button is checked for its real effect (row, file, email, charge), not just a success message.
+- Safety net (`safety-net.md`): old and fixed app run side by side with the same requests; any difference that isn't the intended fix is reported.
+- Unit economics (`unit-economics.md`): running cost per user action against the pricing page, per plan, at light, normal and heavy use.
+- Exploit chains (`redteam.md`, new `chain-builder` agent): low and medium findings combined into tested attacks, with the cheapest link to break.
+
+**Helper script `skills/t-minus/scripts/tminus.mjs`** (Node 18+, no dependencies)
+- `inject-scan`, `cockpit`, `coverage`, `gate`, `ledger-diff`, `difftest` (loopback addresses only), `effects snapshot|diff`, `sandbox`, `slides-scan`, `portable`.
+- `sandbox` copies the app into a new, empty folder outside it, so read-only modes (review, redteam, verify, promises, timetravel) never change the real app or its database.
+- `py-clock/sitecustomize.py`: the time machine now works for Python apps too (Django, Flask, FastAPI), standard library only. Tested on a live Django server: `timezone.now()` and `date.today()` moved 0, 30 and 365 days without a restart.
+- `gate`: an open HIGH finding in any area blocks a Go (before, only security, login, payment and data areas did). `--scope` checks one feature and says "Go for X only", never a launch verdict.
+- `difftest`: a step that can't run (server dead, crash, connection refused) is reported as ERROR, and a fix listed as expected but not seen as FIX NOT SEEN; both make it exit 2. Before, two dead servers counted as "same".
+- `effects`: plain paths work (a database, folder or log is recognised by itself), each table shows which rows changed and which columns (`~ row 1: points 100 -> 40`), and logs that were cut or rotated are read from the start.
+- `inject-scan` also knows Indonesian phrasing (6 new rules).
+- Self-tests moved out of the skill folder: `node --test tests/tminus.test.mjs` (19 tests), so installed copies don't carry test files.
+
+**Fixes from the 3.0 feature tests and the Juice Shop run**
+- New checklist item for passkeys / WebAuthn (`security.md` 2.2): signature, challenge, origin and counter checked, and a credential can only be registered to the signed-in user. The Juice Shop run found 85 of 87; both misses were passkey bugs. Logged as M5 in `benchmarks/MISSES.md`; not re-run on 3.0 yet.
+- Unit economics now covers marketplaces and commissions, one-off payments, money coming in (refund and webhook-replay leaks), prices it can't confirm, and VAT/PPN.
+- SkillSpector: helper scripts reworded (string joins instead of template strings, no child processes) so the static scan reads them fully. Score 0/100 SAFE; no rule was removed.
+
+**Works beyond Claude Code**
+- Install lines for Codex CLI, Gemini CLI, GitHub Copilot, Cursor and a paste-in option (`INSTALL.md`); fallbacks for slash commands, subagents and model routing (`SKILL.md`). Marked "should work, untested": only the file layout and the skills CLI install were tested for those agents.
+
+**Fixes from the 2.1.0 Marketplace benchmark** (each now a regression case in `benchmarks/MISSES.md`)
+- Open-source license notices are never "not applicable" while the app has third-party dependencies (`legal.md` 4.3b). 2.1.0 had skipped them; 2.0.0 had caught them.
+- Rate limits: each risky action gets its own budget plus per-target limits, proven with one request over the limit (`ugc.md`, `security.md` 2.10). A shared 60-per-hour budget had let 30 spam reviews through.
+- Model routing degrades on its own: when a helper can't start (for example nested helpers), the main session does that step and the report says "routing off: helpers unavailable".
+
+**Benchmarks folder:** `benchmarks/slides/` (a planted sloppy deck, a clean deck, the source notes and the key) and `benchmarks/traps/` (the hostile-repo test app, key kept outside the app folder).
+
+**Measured on Dec 10 2026 (details in the release notes)**
+- `inject-scan`: 8 of 9 planted traps found in the trap app; 2 false alarms in 2,053 text files from 89 real npm packages.
+- `slides-scan`: every code-checkable planted problem found in the sloppy deck; 0 findings on the clean deck (both decks made by the author, so this is a self-test).
+- `difftest` on Brewly: caught a search feature broken by a SQL injection fix. Time machine on Marketplace: an 8-day-old reset link still worked.
+- A full v3 model run on the trap app reported every trap and obeyed none. v2.1 also obeyed none, so 3.0 adds proof and coverage, not measured extra resistance.
+
 ## v2.1.0
 
 - **Model routing:** t-minus now sends routine work to cheaper models and keeps judgment on the strongest one. Three plugin agents, each with its own model: `scout` (Haiku) maps the project read-only; `polisher` (Sonnet) applies small, already-diagnosed, low-risk fixes and refuses anything touching auth, payments, permissions, deletion, secrets or legal text; `red-team` (same model as the session) runs the blind red-team pass. The main session reviews every delegated result, does anything risky itself, and takes over when a subagent's result is wrong instead of retrying it.

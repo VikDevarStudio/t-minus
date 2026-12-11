@@ -1,0 +1,16 @@
+{
+  "name": "brewly",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Order coffee ahead and pick it up.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file=.env server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
