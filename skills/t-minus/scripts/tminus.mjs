@@ -837,19 +837,39 @@ function sandbox(app, out) {
   if (dest === src || dest.startsWith(src + path.sep)) throw new Error('the copy must be outside the app folder');
   if (fs.existsSync(dest) && fs.readdirSync(dest).length) throw new Error((dest + ' is not empty'));
   fs.mkdirSync(dest, { recursive: true });
-  let files = 0; const linked = [];
+  let files = 0; const linked = []; const shared = [];
+  const real = fs.realpathSync(src);
+  const inside = (t) => t === src || t === real || t.startsWith(src + path.sep) || t.startsWith(real + path.sep);
   const copy = (from, to) => {
     for (const e of fs.readdirSync(from, { withFileTypes: true })) {
       const a = path.join(from, e.name); const b = path.join(to, e.name);
       if (e.name === '.git') continue;
       if (e.isDirectory() && LINK_DIRS.has(e.name)) { fs.symlinkSync(a, b, 'junction'); linked.push(path.relative(dest, b)); continue; }
       if (e.isDirectory()) { fs.mkdirSync(b); copy(a, b); continue; }
-      if (e.isSymbolicLink()) { fs.symlinkSync(fs.readlinkSync(a), b); continue; }
+      if (e.isSymbolicLink()) {
+        // A link copied as is still points at the real app's files (or at a
+        // folder outside the app), so a test writing through the copy would
+        // change them. Links into the app are re-pointed at the copy; links
+        // that leave the app are kept but reported as shared.
+        const raw = fs.readlinkSync(a);
+        let target;
+        try { target = fs.realpathSync(a); } catch { target = path.resolve(path.dirname(a), raw); }
+        if (inside(target)) {
+          const rel = path.relative(target.startsWith(real) ? real : src, target);
+          let kind = 'file';
+          try { if (fs.statSync(target).isDirectory()) kind = 'dir'; } catch { /* broken link */ }
+          fs.symlinkSync(path.relative(path.dirname(b), path.join(dest, rel)) || '.', b, kind);
+        } else {
+          fs.symlinkSync(raw, b);
+          shared.push(path.relative(dest, b) + ' -> ' + target);
+        }
+        continue;
+      }
       fs.copyFileSync(a, b); files++;
     }
   };
   copy(src, dest);
-  return { tool: 't-minus sandbox', version: VERSION, from: src, to: dest, files, linked };
+  return { tool: 't-minus sandbox', version: VERSION, from: src, to: dest, files, linked, shared };
 }
 
 function cmdSandbox(pos, opt) {
@@ -857,7 +877,11 @@ function cmdSandbox(pos, opt) {
   const r = sandbox(pos[0], typeof opt.out === 'string' ? opt.out : null);
   let t = ('t-minus sandbox: copied ' + r.files + ' file(s) to ' + r.to + '\n');
   if (r.linked.length) t += ('  Linked, not copied (shared with the real app, do not install into them): ' + r.linked.join(', ') + '\n');
-  t += '  Start the app from the copy, on a different port, and point every test there. The real app and its data are not touched.\n';
+  if (r.shared.length) {
+    t += ('  Links that point outside the app, still shared with the real files: ' + r.shared.join(', ') + '\n');
+    t += '  Writes through these links change the real files. Replace each with a copy of its target (or point it at throwaway data) before any test that writes.\n';
+    t += '  Start the app from the copy, on a different port, and point every test there.\n';
+  } else t += '  Start the app from the copy, on a different port, and point every test there. The real app and its data are not touched.\n';
   print(opt.json, r, t);
   return 0;
 }

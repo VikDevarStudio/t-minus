@@ -53,7 +53,7 @@ Most audit tools say "OK" when they found nothing wrong. t-minus 3.0 only says "
 - **Unit economics:** traces what each user action costs to run (AI tokens, SMS, emails, images) against the pricing page, and flags plans that lose money at heavy use.
 - **Slides** (`/t-minus:slides`): audits a .pptx for generic design and AI slop, per slide with a concrete fix: purple-blue gradients, icons in circles, three identical cards, text under 18pt, overflow, personal data, missing speaker notes, Morph pairs, numbers that aren't in your source. It can also build a deck in stages, starting with a `design.md` you approve.
 - **Works beyond Claude.** Install lines for Codex CLI, Gemini CLI, GitHub Copilot and Cursor, fallbacks when there are no subagents, and a format check (`tminus.mjs portable`). Only Claude Code has been run end to end; the others are marked "format-checked, not run".
-- **Read-only means read-only.** Review, red-team and the other read-only modes run on a copy made by `tminus.mjs sandbox`, so a crash or a test write never touches your real app or data.
+- **Read-only means read-only.** Review, red-team and the other read-only modes run on a copy made by `tminus.mjs sandbox`, so a crash or a test write never touches your real app or data. The sandbox lists any folder or link still shared with the real app, and a copy that talks to a database server needs its own throwaway database first.
 - **Self-tests:** `node --test tests/tminus.test.mjs` runs 19 tests of the helper script, including the planted slide decks, the Python clock and the Indonesian prompt-injection rules.
 
 Full list and test results in [CHANGELOG.md](CHANGELOG.md).

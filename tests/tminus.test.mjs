@@ -336,6 +336,24 @@ test('sandbox: copies the app outside itself, links dependencies, and leaves the
   assert.equal(run(['sandbox', app, '--out', out]).code, 1);
 });
 
+test('sandbox: links into the app point at the copy, links out of the app are reported as shared', { skip: process.platform === 'win32' ? 'needs symlink rights on Windows' : false }, () => {
+  const outside = tmp({ 'db.json': '{"orders":1}' });
+  const app = tmp({ 'server.js': 'console.log(1)\n', 'real/app.db': 'db' });
+  fs.symlinkSync(outside, path.join(app, 'data'));
+  fs.symlinkSync(path.join(app, 'real', 'app.db'), path.join(app, 'abs.db'));
+  const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'tminus-sbx-')), 'copy');
+  const r = run(['sandbox', app, '--out', out, '--json']);
+  assert.equal(r.code, 0, r.err);
+  const j = JSON.parse(r.out);
+  assert.equal(j.shared.length, 1);
+  assert.match(j.shared[0], /^data -> /);
+  fs.writeFileSync(path.join(out, 'abs.db'), 'changed in the copy');
+  assert.equal(fs.readFileSync(path.join(app, 'real', 'app.db'), 'utf8'), 'db', 'a link into the app still wrote to the original');
+  const t = run(['sandbox', app, '--out', path.join(path.dirname(out), 'copy2')]);
+  assert.match(t.out, /still shared with the real files: data -> /);
+  assert.doesNotMatch(t.out, /data are not touched/);
+});
+
 test('clock: a missing or empty clock says the time is NOT shifted', () => {
   const r = spawnSync(process.execPath, ['--require', CLOCK, '-e', '1'], { encoding: 'utf8', env: { ...process.env, TMINUS_CLOCK_FILE: path.join(os.tmpdir(), 'no-such-clock-file'), TMINUS_CLOCK_DAYS: '' } });
   assert.match(r.stderr, /NOT shifted/);
