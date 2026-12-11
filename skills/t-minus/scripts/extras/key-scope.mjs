@@ -6,7 +6,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { args, render, walk, textFiles, lineOf, excerpt } from './_lib.mjs';
+import { args, render, walk, textFiles, lineOf, excerpt, lf } from './_lib.mjs';
 
 export const meta = {
   name: 'key-scope',
@@ -97,7 +97,7 @@ export async function scan(root) {
   const put = (name, value, where) => { if (!keys.has(name)) keys.set(name, { value: '', where: [] }); const k = keys.get(name); if (value && (!k.value || PLACEHOLDER.test(k.value))) k.value = value; k.where.push(where); };
   for (const rel of walk(root).filter((r) => ENV_NAME.test(path.basename(r)))) {
     let text = '';
-    try { text = fs.readFileSync(path.join(root, rel), 'utf8'); } catch { continue; }
+    try { text = lf(fs.readFileSync(path.join(root, rel), 'utf8')); } catch { continue; }
     const tmpl = /\.(example|sample|template|dist)$/.test(rel);
     text.split('\n').forEach((ln, i) => {
       const m = /^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/.exec(ln);

@@ -178,3 +178,25 @@ test('all three helpers catch the Marketplace misses', { skip: fs.existsSync(pat
   const lic = scan('licenses', MARKET);
   assert.ok(lic.findings.some((f) => f.sev === 'MEDIUM' && f.file === 'Dockerfile' && /No third-party notices file/.test(f.what)), 'notices');
 });
+
+// Windows checkouts (core.autocrlf) give every file CR LF endings; the helpers must find the same things.
+test('helpers report the same findings on CR LF files as on LF files', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tm-crlf-'));
+  const files = {
+    '.env': 'STRIPE_SECRET_KEY=sk_live_' + 'x'.repeat(24) + '\nOPENAI_API_KEY=sk-' + 'y'.repeat(40) + '\n',
+    'server.js': "const express = require('express');\nconst app = express();\napp.get('/api/config', (req, res) => res.json({ aiKey: process.env.OPENAI_API_KEY }));\napp.listen(3000);\n",
+    'settings.py': "import os\nPAYMENTS_LIVE = os.getenv('PAYMENTS_LIVE', 'false') == 'true'\n",
+  };
+  const out = {};
+  for (const eol of ['\n', '\r\n']) {
+    const root = path.join(dir, eol === '\n' ? 'lf' : 'crlf');
+    for (const [rel, text] of Object.entries(files)) {
+      fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+      fs.writeFileSync(path.join(root, rel), text.replace(/\n/g, eol));
+    }
+    out[eol] = ['key-scope', 'go-public'].map((c) => spawnSync(process.execPath, [TM, c, root], { encoding: 'utf8', env: ENV }).stdout.split(root).join('ROOT')).join('\n');
+  }
+  assert.match(out['\n'], /aiKey/);
+  assert.match(out['\n'], /PAYMENTS_LIVE/);
+  assert.equal(out['\r\n'], out['\n']);
+});

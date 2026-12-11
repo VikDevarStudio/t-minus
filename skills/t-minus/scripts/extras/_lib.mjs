@@ -52,9 +52,12 @@ export function readText(root, rel) {
   try {
     const abs = path.join(root, rel);
     if (fs.statSync(abs).size > MAX_BYTES) return null;
-    return fs.readFileSync(abs, 'utf8');
+    return lf(fs.readFileSync(abs, 'utf8'));
   } catch { return null; }
 }
+
+// Windows checkouts (core.autocrlf) end lines with CR LF; helpers match on LF, so read both the same.
+export function lf(text) { return typeof text === 'string' ? text.replace(/\r\n?/g, '\n') : text; }
 
 export function textFiles(root, filter = () => true) {
   const out = [];

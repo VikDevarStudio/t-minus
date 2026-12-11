@@ -85,7 +85,7 @@ function readText(root, rel) {
     const abs = path.join(root, rel);
     const st = fs.statSync(abs);
     if (st.size > MAX_BYTES) return null;
-    return fs.readFileSync(abs, 'utf8');
+    return fs.readFileSync(abs, 'utf8').replace(/\r\n?/g, '\n'); // CR LF (Windows) read as LF
   } catch { return null; }
 }
 

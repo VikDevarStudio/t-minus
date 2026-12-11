@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { args, render, excerpt } from './_lib.mjs';
+import { args, render, excerpt, lf } from './_lib.mjs';
 
 export const meta = {
   name: 'ai-diff',
@@ -134,13 +134,13 @@ export async function scan(root, opt = {}) {
     for (const rel of un.out.split('\0').filter((x) => x && !own(x))) {
       if (ENV_FILE.test(rel)) { files.push({ path: rel, old: rel, status: 'A', add: [], rem: [], envOnly: true }); continue; }
       let t = '';
-      try { const abs = path.join(root, rel); if (fs.statSync(abs).size < 1_500_000) t = fs.readFileSync(abs, 'utf8'); } catch { continue; }
+      try { const abs = path.join(root, rel); if (fs.statSync(abs).size < 1_500_000) t = lf(fs.readFileSync(abs, 'utf8')); } catch { continue; }
       if (t.includes('\0')) continue;
       files.push({ path: rel, old: rel, status: 'A', untracked: true, add: t.split('\n').map((s, i) => ({ s, line: i + 1 })), rem: [] });
     }
   }
   const showOld = (rel) => { const r = git(root, ['show', from + ':' + rel]); return r.ok ? r.out : null; };
-  const showNew = (rel) => { if (to) { const r = git(root, ['show', to + ':' + rel]); return r.ok ? r.out : null; } try { return fs.readFileSync(path.join(root, rel), 'utf8'); } catch { return null; } };
+  const showNew = (rel) => { if (to) { const r = git(root, ['show', to + ':' + rel]); return r.ok ? lf(r.out) : null; } try { return lf(fs.readFileSync(path.join(root, rel), 'utf8')); } catch { return null; } };
   const code = files.filter((f) => !ENV_FILE.test(f.path) && !/(^|\/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|poetry\.lock)$/.test(f.path));
   const allAdd = code.flatMap((f) => f.add); const allRem = code.flatMap((f) => f.rem);
   const gAuthAdd = tokens(allAdd, AUTH); const gAuthRem = tokens(allRem, AUTH);

@@ -458,7 +458,7 @@ test('check-misses reports FAIL when the helper does not do its job', () => {
 // ------------------------------------------------------- GitHub Action files
 
 test('action.yml is marked untested, has the inputs, keeps inputs out of shell scripts and invents no SHAs', () => {
-  const y = fs.readFileSync(path.join(REPO, 'action.yml'), 'utf8');
+  const y = fs.readFileSync(path.join(REPO, 'action.yml'), 'utf8').replace(/\r\n/g, '\n'); // Windows checkouts use CR LF
   assert.match(y.split('\n')[0], /UNTESTED/);
   for (const k of ['mode', 'fail-level', 'anthropic_api_key']) assert.match(y, new RegExp('^  ' + k + ':', 'm'));
   assert.match(y, /using: 'composite'/);
@@ -473,7 +473,7 @@ test('action.yml is marked untested, has the inputs, keeps inputs out of shell s
 });
 
 test('weekly-watch template runs weekly, compares runs, says not tested and invents no SHAs', () => {
-  const d = fs.readFileSync(path.join(REPO, 'docs', 'weekly-watch.md'), 'utf8');
+  const d = fs.readFileSync(path.join(REPO, 'docs', 'weekly-watch.md'), 'utf8').replace(/\r\n/g, '\n'); // Windows checkouts use CR LF
   assert.match(d, /not tested: Actions can't run here/i);
   assert.match(d, /schedule:\n\s+- cron: '[^']+'/);
   assert.match(d, /issues: write/);

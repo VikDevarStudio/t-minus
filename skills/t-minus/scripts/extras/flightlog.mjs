@@ -10,7 +10,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { args } from './_lib.mjs';
+import { args, lf } from './_lib.mjs';
 import { sha256, redact, help, out, fail, writeInside } from './_report.mjs';
 
 export const meta = {
@@ -34,7 +34,7 @@ export function entryHash(e) {
 function rawLines(root) {
   const abs = path.join(root, '.t-minus', FILE);
   if (!fs.existsSync(abs)) return [];
-  const text = fs.readFileSync(abs, 'utf8');
+  const text = lf(fs.readFileSync(abs, 'utf8'));
   const lines = text.split('\n');
   if (lines.length && lines[lines.length - 1] === '') lines.pop();
   return lines;

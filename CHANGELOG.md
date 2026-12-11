@@ -45,7 +45,9 @@
 - 7 stack packs: Django (all 17 items applied to RuangKos by reading the code: 15 found something, 2 partly), Rails, Laravel, Flutter, Clerk, Convex and AI agents / MCP servers (no practice app; untested).
 - Small additions from the 3.0 site and install tests: a meta CSP with `upgrade-insecure-requests` breaks plain-http localhost previews in WebKit; `vw`-sized headings overflow at 200% zoom in WebKit; Codex, Gemini and Copilot CLIs were format-checked, not run.
 
-**Self-tests:** `node --test tests/*.test.mjs` runs 127 tests in 8 files, and passes with `FORCE_COLOR=1` too.
+**Windows line endings:** with `core.autocrlf` on, a Windows checkout gives every file CR LF endings. On copies of the practice apps converted to CR LF, `key-scope` lost the `.env` file links, `go-public` missed three live switches and `silent-fail` missed one. The helpers now read CR LF files the same as LF (same findings on all three apps), and a self-test checks it.
+
+**Self-tests:** `node --test tests/*.test.mjs` runs 128 tests in 8 files, and passes with `FORCE_COLOR=1` and on a CR LF checkout too.
 
 ## v3.1.0
 

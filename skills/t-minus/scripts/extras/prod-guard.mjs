@@ -8,7 +8,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { args, render, walk, textFiles, lineOf, excerpt } from './_lib.mjs';
+import { args, render, walk, textFiles, lineOf, excerpt, lf } from './_lib.mjs';
 
 export const meta = {
   name: 'prod-guard',
@@ -47,7 +47,7 @@ export async function scan(root) {
     const kind = envKind(path.basename(rel));
     if (kind === 'prod') continue;
     let text = '';
-    try { text = fs.readFileSync(path.join(root, rel), 'utf8'); } catch { continue; }
+    try { text = lf(fs.readFileSync(path.join(root, rel), 'utf8')); } catch { continue; }
     const where = kind === 'template' ? 'the template that people copy to start the app locally' : kind === 'test' ? 'a test env file' : kind === 'dev' ? 'a development env file' : 'the default env file (read by local runs)';
     for (const { k, v, line } of parseEnv(text)) {
       if (!v) continue;

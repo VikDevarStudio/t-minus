@@ -8,7 +8,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { args, render } from './_lib.mjs';
+import { args, render, lf } from './_lib.mjs';
 
 export const meta = {
   name: 'data-cost',
@@ -34,7 +34,7 @@ function listDir(root, rel, depth, out) {
   }
 }
 const size = (root, rel) => { try { return fs.statSync(path.join(root, rel)).size; } catch { return -1; } };
-const read = (root, rel) => { try { return fs.readFileSync(path.join(root, rel), 'utf8'); } catch { return ''; } };
+const read = (root, rel) => { try { return lf(fs.readFileSync(path.join(root, rel), 'utf8')); } catch { return ''; } };
 const fmt = (b) => (b >= MB ? (b / MB).toFixed(2) + ' MB' : (b / KB).toFixed(1) + ' KB');
 
 export async function scan(root, opt = {}) {
