@@ -200,7 +200,7 @@ Full details, detection rules and install commands: [companions.md](skills/t-min
 
 ## What it runs and sends
 
-t-minus is instructions only: Markdown files with no scripts, hooks, MCP servers or bundled code. It does not send data anywhere by itself.
+t-minus is Markdown instructions plus small helper scripts in `skills/t-minus/scripts/`: `tminus.mjs` (Node 18 or newer, no dependencies), `slides-scan.mjs`, `portable.mjs` and the time-machine clock preloads (`clock.cjs`, and a standard-library Python version). They run on your machine only when a mode calls them, and `difftest` refuses any address that is not on your own computer. There are no hooks, MCP servers or dependencies, and t-minus does not send data anywhere by itself.
 
 When you run it, it asks Claude to work inside your project with the tools your session already has:
 
@@ -212,7 +212,7 @@ When you run it, it asks Claude to work inside your project with the tools your 
 
 It asks before anything destructive, such as rewriting git history, migrating data or rotating keys.
 
-Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.13.7 in static mode (v2.1.0): **0/100, SAFE**, no findings.
+Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) 2.13.8 in static mode (v3.0.0 plugin folders: skills, agents, commands and `.claude-plugin`): **0/100, SAFE**, no findings.
 
 ## What it can't do
 
