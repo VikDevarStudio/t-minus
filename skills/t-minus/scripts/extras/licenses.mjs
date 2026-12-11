@@ -268,14 +268,23 @@ export async function scan(root, opt = {}) {
       fix: 'Install them (npm ci / pip install in a virtualenv) and re-run, or run a license tool in the environment the app uses.' });
   }
 
-  // Notices file
+  // Notices file. Packages not installed yet count too: almost all npm and PyPI packages are
+  // MIT/BSD/Apache, and each pulls in more. A container image built from the project carries
+  // every installed package, so handing it out is distribution (legal.md 4.3b).
   const permissiveShipped = prodPkgs.filter((p) => classify(p.license) === 'permissive').length + vendored.length;
-  if (!noticeFiles.length && permissiveShipped) {
+  const noticeBase = permissiveShipped + notInstalled.length;
+  const imageFile = all.find((r) => /(^|\/)(Dockerfile|Containerfile)([.-][\w.-]+)?$/.test(r) || r.endsWith('.Dockerfile'));
+  if (!noticeFiles.length && noticeBase) {
+    const what0 = permissiveShipped ? ('' + permissiveShipped + ' MIT/BSD/Apache-style package(s)') : ('' + notInstalled.length + ' direct dependenc' + (notInstalled.length === 1 ? 'y' : 'ies') + ' (licenses unknown until installed, usually MIT/BSD/Apache, each with its own dependencies)');
     if (distributed) {
-      out.push({ sev: 'MEDIUM', file: '(project)', what: ('No third-party notices file (ATTRIBUTIONS, NOTICE, THIRD_PARTY_LICENSES, credits page) but ' + permissiveShipped + ' MIT/BSD/Apache-style package(s) ship to users in a ' + (mobile ? 'mobile/desktop app' : 'browser bundle') + '. MIT and BSD require keeping the copyright notice; Apache-2.0 also requires passing on NOTICE files.'),
+      out.push({ sev: 'MEDIUM', file: '(project)', what: ('No third-party notices file (ATTRIBUTIONS, NOTICE, THIRD_PARTY_LICENSES, credits page) but ' + what0 + ' ship to users in a ' + (mobile ? 'mobile/desktop app' : 'browser bundle') + '. MIT and BSD require keeping the copyright notice; Apache-2.0 also requires passing on NOTICE files.'),
         fix: 'Generate a notices file (license-checker / rollup-plugin-license / pip-licenses), ship it with the build and link it from an \x22Open-source licenses\x22 page or the app\x27s About screen.' });
+    } else if (imageFile) {
+      out.push({ sev: 'MEDIUM', file: imageFile, what: ('No third-party notices file, and ' + imageFile + ' builds a container image that carries ' + what0 + ' with all their dependencies. Publishing or handing out that image is distribution, so MIT and BSD copyright notices (and Apache-2.0 NOTICE files) must go with it. Never mark this not applicable while the app has dependencies.'),
+        fix: 'Generate THIRD-PARTY-NOTICES from the installed production packages (npm ls --omit=dev --all with license-checker, or pip-licenses), commit it, copy it into the image, and link it from the app\x27s About or legal page.' });
     } else {
-      notes.push(('No third-party notices file. The ' + permissiveShipped + ' permissive package(s) seem to run only on the server, which is not distribution, so notices are good practice rather than required. Re-check if any code ships to users.'));
+      out.push({ sev: 'LOW', file: '(project)', what: ('No third-party notices file. The app has ' + what0 + ' that seem to run only on the server, which is not distribution, so a notices file is good practice rather than required today. Record it as an Open LOW item, not \x22not applicable\x22: a front-end bundle or a Docker image later needs it.'),
+        fix: 'Generate THIRD-PARTY-NOTICES from the installed production packages (license-checker or pip-licenses) and keep it in the repo.' });
     }
   }
 
@@ -360,7 +369,7 @@ export async function scan(root, opt = {}) {
 
   // Summary
   const countStr = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, v]) => ('' + k + ' ' + v)).join(', ');
-  notes.unshift(('Project license: ' + stance.own + '. Distribution: ' + (distributed ? (mobile ? 'ships to users as an app' : 'ships code to browsers (bundler, frontend framework or vendored files)') : 'server only as far as the code shows') + '.'));
+  notes.unshift(('Project license: ' + stance.own + '. Distribution: ' + (distributed ? (mobile ? 'ships to users as an app' : 'ships code to browsers (bundler, frontend framework or vendored files)') : 'server only as far as the code shows') + (imageFile && !distributed ? (', but ' + imageFile + ' builds a container image that carries the packages') : '') + '.'));
   if (pkgs.length) notes.unshift(('Packages: ' + prodPkgs.length + ' shipped' + (devCount ? (', ' + devCount + ' dev-only (not counted)') : '') + ', from ' + (sources.join(', ')) + '. By license: ' + (countStr || 'none') + '.'));
   else notes.unshift('No npm or Python packages found.');
   notes.push(('Fonts: ' + fontFiles.length + ' file(s), ' + fontFaces.length + ' @font-face rule(s), ' + googleFonts.length + ' Google/Bunny Fonts link(s) (SIL OFL or Apache: free, no notice needed on a website). Media: ' + shipped.length + ' shipped asset(s). Notices file: ' + (noticeFiles.length ? noticeFiles.join(', ') : 'none') + '.'));

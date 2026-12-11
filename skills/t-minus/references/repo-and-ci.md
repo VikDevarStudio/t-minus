@@ -23,7 +23,7 @@ Part of the t-minus skill. The repo and its automation can leak secrets or let s
 
 - Each workflow sets the smallest `permissions:` it needs (for example `contents: read`), not the default broad token.
 - Workflows triggered by outside contributors don't run untrusted code with secrets. In GitHub Actions, `pull_request_target` must not check out and run the pull request's code.
-- Untrusted text (issue titles, PR titles, branch names, comment bodies) is never pasted directly into `run:` shell scripts; pass it through an environment variable instead. Otherwise a crafted title can run commands.
+- Untrusted text (issue titles, PR titles, branch names, comment bodies) is never pasted directly into `run:` shell scripts; pass it through an environment variable instead. Otherwise a crafted title can run commands. Run the `ci-inject` helper (`references/extras/ci-inject.md`) and never mark CI not applicable while the repo has workflows.
 - Third-party actions are pinned to a full commit SHA (or at least a tag from a publisher you trust), not a moving branch.
 - CI installs from the lockfile (`npm ci`, `pnpm install --frozen-lockfile` or the equivalent), runs the tests and the build on every pull request, and fails when they fail.
 
