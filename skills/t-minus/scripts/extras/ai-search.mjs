@@ -1,0 +1,104 @@
+// t-minus extra check: ai-search (idea #145, "can AI assistants find and read this site?").
+// Reads robots.txt rules for AI crawlers (blocked, allowed or not mentioned), looks for
+// llms.txt and a sitemap, and checks the public HTML pages for main content that only
+// appears after JavaScript runs (an empty root div), a title, a meta description and
+// structured data (JSON-LD). Whether AI crawlers should be allowed is the owner's
+// choice: pass --want allow or --want block to compare. Read-only.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { args, render, walk, readText } from './_lib.mjs';
+
+export const meta = {
+  name: 'ai-search',
+  idea: '#145',
+  kind: 'static',
+  summary: 'AI search readiness: robots.txt rules for AI crawlers, llms.txt, sitemap, JS-only content, title/description/JSON-LD',
+  usage: 'node tminus.mjs ai-search <project-dir> [--want allow|block] [--json]',
+};
+
+export const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'Google-Extended', 'PerplexityBot', 'Perplexity-User', 'CCBot', 'Applebot-Extended', 'Bytespider', 'Meta-ExternalAgent', 'Amazonbot', 'cohere-ai'];
+const PUBLIC_DIRS = /^(public|static|dist|build|out|www|_site|templates|[\w-]+\/templates|[\w-]+\/static|src\/app|app)\//;
+
+export function parseRobots(text) {
+  const groups = []; let cur = null; let lastWasAgent = false;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.replace(/#.*/, '').trim(); if (!line) continue;
+    const m = /^([\w-]+)\s*:\s*(.*)$/.exec(line); if (!m) continue;
+    const k = m[1].toLowerCase(); const v = m[2].trim();
+    if (k === 'user-agent') { if (!cur || !lastWasAgent) { cur = { agents: [], rules: [] }; groups.push(cur); } cur.agents.push(v.toLowerCase()); lastWasAgent = true; }
+    else { lastWasAgent = false; if (cur && (k === 'allow' || k === 'disallow')) cur.rules.push({ k, v }); }
+  }
+  return groups;
+}
+export function botStatus(groups, bot) {
+  const own = groups.filter((g) => g.agents.includes(bot.toLowerCase()));
+  const use = own.length ? own : groups.filter((g) => g.agents.includes('*'));
+  const rules = use.flatMap((g) => g.rules);
+  const root = rules.filter((r) => r.v === '/' || r.v === '/*');
+  const blockedAll = root.some((r) => r.k === 'disallow') && !root.some((r) => r.k === 'allow');
+  const some = rules.some((r) => r.k === 'disallow' && r.v);
+  return { status: blockedAll ? 'blocked' : some ? 'partly blocked' : 'allowed', via: own.length ? 'named' : use.length ? 'User-agent *' : 'no rule' };
+}
+
+export async function scan(root, opt = {}) {
+  const files = walk(root); const findings = []; const notes = [];
+  const want = typeof opt.want === 'string' ? opt.want.toLowerCase() : null;
+  const html = files.filter((f) => /\.(html?|ejs|hbs|njk|jinja|j2|liquid|astro)$/i.test(f) && (PUBLIC_DIRS.test(f) || !f.includes('/')) && !/(^|\/)(emails?|mail|admin)\//.test(f));
+  const code = files.filter((f) => /\.(m?js|cjs|ts|tsx|py|php|rb)$/.test(f) && !/(^|\/)(tests?|scripts\/extras)\//.test(f));
+  const codeHas = (re) => code.find((f) => re.test(readText(root, f) || ''));
+  if (!html.length && !files.some((f) => /(^|\/)(page|layout)\.(t|j)sx?$/.test(f))) return { title: 'ai-search', findings, notes: ['No public HTML pages or page components found: not applicable (API only?).'] };
+  // robots.txt
+  const robots = files.find((f) => /(^|\/)robots\.txt$/.test(f) && f.split('/').length <= 3);
+  const robotsRoute = !robots && codeHas(/robots\.txt|robots\(\)|MetadataRoute\.Robots/);
+  if (robots) {
+    const groups = parseRobots(readText(root, robots) || '');
+    const st = AI_BOTS.map((b) => ({ b, ...botStatus(groups, b) }));
+    const named = st.filter((s) => s.via === 'named');
+    notes.push('robots.txt (' + robots + '): ' + st.map((s) => s.b + ' ' + s.status + (s.via === 'named' ? '' : ' (' + s.via + ')')).join(', ') + '.');
+    if (!named.length) notes.push('No AI crawler is named in robots.txt, so they follow the User-agent * rules. Ask the owner whether that is intended.');
+    if (want) {
+      const bad = st.filter((s) => (want === 'allow' ? s.status !== 'allowed' : s.status !== 'blocked'));
+      if (bad.length) findings.push({ sev: 'MEDIUM', file: robots, what: 'The owner wants AI crawlers ' + (want === 'allow' ? 'allowed' : 'blocked') + ', but robots.txt leaves ' + bad.map((s) => s.b + ' ' + s.status).slice(0, 8).join(', ') + '.', fix: want === 'allow' ? 'Add a User-agent group naming those bots with Allow: / (and keep private paths disallowed for all).' : 'Add User-agent lines for each of those bots with Disallow: /. robots.txt is a request, not a lock: content that must stay private needs auth.' });
+    }
+    if (st.every((s) => s.status === 'blocked') && !want) notes.push('Every AI crawler is blocked: the site will not be read for AI answers or AI search. Confirm that is the owner\x27s choice.');
+  } else if (robotsRoute) notes.push('robots.txt is generated by code (' + robotsRoute + '): read the route and list what it allows for each AI crawler.');
+  else findings.push({ sev: 'LOW', file: '(project)', what: 'No robots.txt. All crawlers, AI ones included, may read every public page, and nothing points them to a sitemap.', fix: 'Add robots.txt with the owner\x27s choice for AI crawlers (GPTBot, ClaudeBot, Google-Extended, PerplexityBot, CCBot ...), private paths disallowed, and a Sitemap: line.' });
+  // llms.txt and sitemap
+  const llms = files.find((f) => /(^|\/)llms(-full)?\.txt$/.test(f));
+  notes.push(llms ? 'llms.txt present (' + llms + ').' : 'No llms.txt (an optional plain-text guide to the site for AI tools; adoption is uneven, so treat it as a nice-to-have).');
+  const sitemap = files.find((f) => /(^|\/)sitemap[\w-]*\.xml$/.test(f)) || codeHas(/sitemap\.xml|django\.contrib\.sitemaps|MetadataRoute\.Sitemap|sitemap\(\)/);
+  if (!sitemap) findings.push({ sev: 'LOW', file: '(project)', what: 'No sitemap.xml file or sitemap route found.', fix: 'Generate a sitemap of public pages (framework plugin or django.contrib.sitemaps) and list it in robots.txt.' });
+  else notes.push('Sitemap: ' + sitemap + '.');
+  // pages
+  let jsOnly = 0; let noTitle = 0; let noDesc = 0; let ld = 0; const examples = {};
+  const pages = html.filter((f) => !/(^|\/)(partials?|includes?|components?|layouts?)\//.test(f)).slice(0, 40);
+  for (const f of pages) {
+    const t = readText(root, f) || '';
+    const isTemplate = /\{%|\{\{|<%/.test(t);
+    const body = (/<body[^>]*>([\s\S]*?)(<\/body>|$)/i.exec(t) || [])[1];
+    if (/<html|<body/i.test(t) && body != null) {
+      const visible = body.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<noscript[\s\S]*?<\/noscript>|<!--[\s\S]*?-->/gi, '').replace(/<[^>]+>/g, ' ').replace(/\{[%{][\s\S]*?[%}]\}/g, ' ').replace(/\s+/g, ' ').trim();
+      if (visible.length < 40 && /<div[^>]+id\s*=\s*[\x27\x22](root|app|__next|__nuxt|svelte)[\x27\x22]/i.test(body)) { jsOnly++; examples.js = examples.js || f; }
+    }
+    const extendsBase = /\{%\s*extends/.test(t);
+    if (!/<title[\s>]/i.test(t) && !extendsBase && /<html/i.test(t)) { noTitle++; examples.t = examples.t || f; }
+    else if (/<title>\s*(React App|Vite App|Vite \+ React|Document|Untitled|My App|Home)\s*<\/title>/i.test(t)) { noTitle++; examples.t = examples.t || f; }
+    if (/<head/i.test(t) && !/<meta[^>]+name\s*=\s*[\x27\x22]description/i.test(t) && !(isTemplate && /block\s+(meta|description)/.test(t))) { noDesc++; examples.d = examples.d || f; }
+    if (/application\/ld\+json/i.test(t)) ld++;
+  }
+  if (jsOnly) findings.push({ sev: 'MEDIUM', file: examples.js, what: jsOnly + ' page(s) ship an empty root div: the main content only exists after JavaScript runs. Many AI crawlers do not run JavaScript, so they see a blank page.', fix: 'Render the public pages on the server or prerender them (SSR, SSG, a prerender step), so the HTML already holds the headings and text.' });
+  if (noTitle) findings.push({ sev: 'LOW', file: examples.t, what: noTitle + ' page(s) with no title or a starter title (React App, Vite App, Document).', fix: 'Give each public page a unique, descriptive <title>.' });
+  if (noDesc) findings.push({ sev: 'LOW', file: examples.d, what: noDesc + ' page(s) with a <head> but no meta description.', fix: 'Add a one-sentence meta description per public page saying what it offers.' });
+  notes.push('Pages read: ' + pages.length + '. JSON-LD structured data on ' + ld + ' page(s)' + (ld ? '' : ' (add Organization / Product / LocalBusiness / FAQ as fits, so assistants can quote facts like prices and hours)') + '.');
+  notes.push('Manual step (not tested by this helper): ask a few assistants the questions a customer would ask and see whether they find and quote the site correctly.');
+  return { title: 'ai-search', findings, notes };
+}
+
+export async function run(argv) {
+  const { pos, opt } = args(argv);
+  if (opt.help) { process.stdout.write(meta.summary + '\nUsage: ' + meta.usage + '\n  --want allow|block  what the owner wants for AI crawlers\n'); return 0; }
+  const root = path.resolve(pos[0] || '.');
+  if (!fs.existsSync(root)) { process.stderr.write('No such folder: ' + root + '\n'); return 1; }
+  return render(await scan(root, opt), !!opt.json);
+}
