@@ -1,5 +1,5 @@
 // Self-tests for the extra checks in skills/t-minus/scripts/extras/. Zero dependencies.
-//   node --test tests/
+//   node --test tests/*.test.mjs   (Node 22 does not accept a bare folder here)
 // Every fixture is built in a temporary folder; live tests use a server on 127.0.0.1.
 
 import { test } from 'node:test';

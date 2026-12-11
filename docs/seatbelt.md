@@ -17,7 +17,7 @@ Seatbelt is an **opt-in** Claude Code hook that ships with t-minus. Before Claud
 
 It compares counts before and after the edit, so code that already had the pattern isn't flagged again when you edit near it. For `Write`, it reads the current file (if any) to see what the write replaces. The secret check asks `git check-ignore` whether the file is ignored and stays quiet for ignored files (your env files). The auth check only looks at code files.
 
-Seatbelt is a pattern check, not a proof. It will miss dangerous edits written in other ways, and it will sometimes ask about an edit that is fine (for example a route that really should be public). It is a seatbelt, not the audit: run t-minus before launch either way.
+Seatbelt is a pattern check, not a proof. It will miss dangerous edits written in other ways, and it will sometimes ask about an edit that is fine (for example a route that really should be public). It only sees Edit, Write and MultiEdit: a change Claude makes with a shell command (for example sed, or echo into a file) is not looked at. It is a seatbelt, not the audit: run t-minus before launch either way.
 
 ## Turn it on
 

@@ -54,7 +54,7 @@ Most audit tools say "OK" when they found nothing wrong. t-minus 3.0 only says "
 - **Slides** (`/t-minus:slides`): audits a .pptx for generic design and AI slop, per slide with a concrete fix: purple-blue gradients, icons in circles, three identical cards, text under 18pt, overflow, personal data, missing speaker notes, Morph pairs, numbers that aren't in your source. It can also build a deck in stages, starting with a `design.md` you approve.
 - **Works beyond Claude.** Install lines for Codex CLI, Gemini CLI, GitHub Copilot and Cursor, fallbacks when there are no subagents, and a format check (`tminus.mjs portable`). Only Claude Code has been run end to end; the others are marked "format-checked, not run".
 - **Read-only means read-only.** Review, red-team and the other read-only modes run on a copy made by `tminus.mjs sandbox`, so a crash or a test write never touches your real app or data. The sandbox lists any folder or link still shared with the real app, and a copy that talks to a database server needs its own throwaway database first.
-- **Self-tests:** `node --test tests/tminus.test.mjs` runs 19 tests of the helper script, including the planted slide decks, the Python clock and the Indonesian prompt-injection rules.
+- **Self-tests:** `node --test tests/tminus.test.mjs` runs 21 tests of the helper script, including the planted slide decks, the Python clock and the Indonesian prompt-injection rules.
 
 Full list and test results in [CHANGELOG.md](CHANGELOG.md).
 
@@ -62,7 +62,7 @@ Full list and test results in [CHANGELOG.md](CHANGELOG.md).
 
 69 drop-in helpers in 3.2 (46 read-only checks, 5 live checks, 12 report tools and 6 tools); 3.1 added the first 25 in `skills/t-minus/scripts/extras/`, each with its own checklist that says when it applies. `node skills/t-minus/scripts/tminus.mjs extras` lists them, and `extras all <dir>` runs the read-only ones in about half a second. Five are live checks that only talk to an app on your own computer: every route as every role, one write sent several times at once, reset and invite links reused, one user's page served to another, and real-world names in your forms. Two help with the report: `standards` maps findings to OWASP Top 10:2025, ASVS 5.0, WCAG 2.2, GDPR and UU PDP, and `seal` ties the report to the exact code it audited. Their output is a list of leads; t-minus confirms each one before it reports it.
 
-`node --test tests/*.test.mjs` runs 115 tests of the helper script and the extras: planted problems in small apps, a duplicate-write check against a local server, the loopback-only rule, the standards mapping, the seal, tampering with the run log, and the Marketplace miss cases.
+`node --test tests/*.test.mjs` runs 131 tests of the helper script and the extras: planted problems in small apps, a duplicate-write check against a local server, the loopback-only rule (every request stays on the app you named), the standards mapping, the seal, tampering with the run log, and the Marketplace miss cases.
 
 ## New in 2.1: model routing
 

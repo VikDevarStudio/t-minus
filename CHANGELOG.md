@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+Fixes from running t-minus on its own repo (main 64536a7). Each was reproduced first; every code fix comes with a test that fails on the old code.
+
+- **Live checks keep every request on the app you named.** `role-matrix`, `cache-leak`, `names-deck` and `double-submit` checked only the `--base` address, so a route path like `//other.host/x`, a full address in `--path` or `--paths`, or a login block pointing elsewhere sent cookies, bearer tokens and test passwords to that other machine. `difftest` joined origin and path as text, so a path starting with a dot after a port-less `http://localhost` reached another host. Every request now goes through one same-origin check.
+- **Sandbox no longer shares linked data silently.** Links into the app now point at the copy; links that leave the app are listed as still shared, and the "not touched" line only shows when nothing is. SKILL.md and the README say a copy that talks to a database server needs its own throwaway database.
+- **Docs:** test counts in the README (131 and 21), the test command in two test headers (Node 22 needs `tests/*.test.mjs`), and seatbelt only seeing Edit, Write and MultiEdit, not shell commands.
+
 ## v3.2.0
 
 **3.1.0 was never published on its own.** 3.1.0 and 3.2.0 ship together in one push: everything in the v3.1.0 entry below is part of this release too.

@@ -1,5 +1,5 @@
 // Self-tests for the t-minus helper scripts. Zero dependencies.
-//   node --test tests/
+//   node --test tests/*.test.mjs   (Node 22 does not accept a bare folder here)
 // Every fixture is built in a temporary folder; nothing outside it is touched.
 
 import { test } from 'node:test';
