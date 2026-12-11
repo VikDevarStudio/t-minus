@@ -123,6 +123,8 @@ A second run, on a **live realtime web app** with no accounts, a NoSQL database 
 ```
 In the Claude desktop app, open the plugin browser in a local Code session and add the marketplace `VikDevarStudio/t-minus`.
 
+**Lite edition:** [`plugins/t-minus-lite`](plugins/t-minus-lite) is a checklists-only copy with no scripts, made for the Claude plugin directory. It has no coverage gate, extra checks or score, so use the full plugin above when you can.
+
 **Codex CLI, Gemini CLI, GitHub Copilot, Cursor and other agents** (format-checked, not run end to end):
 ```bash
 npx skills@1.9.1 add VikDevarStudio/t-minus --skill t-minus -g
