@@ -10,4 +10,4 @@ At phase (A), list this folder once and note which extra checks apply to this ap
 
 The helpers are zero-dependency Node scripts in `scripts/extras/`. `node <skill-dir>/scripts/tminus.mjs extras` lists them and `node <skill-dir>/scripts/tminus.mjs extras all <project-dir>` runs every read-only one at once. Their output is a lead list, never a verdict: open each hit, confirm it in the code or the running app, and record only what you confirmed. A helper that finds nothing doesn't prove the area is fine; the file's manual steps still apply.
 
-Live helpers send requests only to an app running on this computer (localhost or 127.x), never to a deployed site.
+Live helpers send requests only to an app running on this computer (localhost or 127.x), never to a deployed site. Two helpers are tools for the report rather than checks: `standards` only reads the ledger, and `seal` writes one file, `.t-minus/seal.json`.
