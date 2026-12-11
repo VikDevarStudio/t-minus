@@ -13,3 +13,10 @@ Load a pack only when stack detection finds that tool. Each pack adds checks spe
 | [ai-apps.md](ai-apps.md) | Calls to an AI model API (OpenAI, Anthropic, Google, open models) |
 | [mongodb.md](mongodb.md) | MongoDB or Mongoose |
 | [expo-react-native.md](expo-react-native.md) | Expo or React Native |
+| [django.md](django.md) | Django or Django REST Framework |
+| [rails.md](rails.md) | Ruby on Rails |
+| [laravel.md](laravel.md) | Laravel |
+| [flutter.md](flutter.md) | Flutter (load `firebase.md` or `supabase.md` too for its backend) |
+| [clerk.md](clerk.md) | Clerk (load with `auth-providers.md`) |
+| [convex.md](convex.md) | Convex |
+| [ai-agents-mcp.md](ai-agents-mcp.md) | The app runs AI agents with tools, or ships an MCP server |
