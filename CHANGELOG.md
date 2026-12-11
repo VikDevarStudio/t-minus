@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased: 25 extra checks
+
+A folder of drop-in checks, each one built from an idea and tested on Brewly, Brewly Marketplace and RuangKos (Django). Each check is one script in `skills/t-minus/scripts/extras/` and one checklist in `skills/t-minus/references/extras/` that names its phase and when it applies. Every helper is a lead finder: the checklist says to confirm each hit in the code or the running app before it goes in the report.
+
+- `node tminus.mjs extras` lists them; `node tminus.mjs extras all <dir>` runs every read-only one (about half a second per practice app). `node tminus.mjs <name> --help` shows one.
+- **Read-only (18):** blast-radius (what a database leak would expose), brand, copy-scan (every word users see), data-diet (personal data collected but never used), dataflow (Mermaid chart of personal data), demo-data (seeded logins, placeholder content), expiry (future failure calendar), ghost-routes (leftover and missing routes), go-public (beta-to-live switch list), history-scan (git history before going public), id-pack (Midtrans, Xendit, DOKU, WhatsApp, KTP/NIK, Rupiah), licenses, paid-routes (feeds `unit-economics.md`), perf (N+1, missing indexes, unbounded lists), regret (dark patterns, deletes with no way back), silent-fail, supply-chain, translate-guard.
+- **Live, loopback only (5):** role-matrix (every route as every role), double-submit (one write sent 2 to 5 times at once), link-reuse (reset, invite, sign-in code and share links reused or used by another account), cache-leak (one user's page served to another), names-deck (real-world names, phones and addresses). Writes need `--yes-send` or `--allow-writes`.
+- **Report tools (2):** standards (suggested OWASP Top 10:2025, ASVS 5.0, WCAG 2.2, GDPR and UU PDP references per finding) and seal (SHA-256 of report, ledger and code in `.t-minus/seal.json`; `--verify` says if either changed since).
+- Test results per check and per app are in the add-on's TESTS.md.
+
 ## v3.0.0
 
 The biggest update so far. Headline: **every green is tested, current and complete.** A t-minus "OK" now means something tried to break it and failed, on the commit the verdict names, after every security-sensitive file was read.

@@ -85,6 +85,25 @@ Prices read on Dec 10 2026 by the feature tests, used for the unit-economics ref
 - Laws of UX by Jon Yablonski: https://lawsofux.com
 - Ponytail by DietrichGebert (MIT), for the "work lean" rules: https://github.com/DietrichGebert/ponytail
 
+## Sources for the extra checks
+
+Read while building the 25 extra checks in `scripts/extras/` (Dec 2026). Each check's page in `references/extras/` names the sources it uses.
+
+- Node.js release schedule (end-of-life dates for `expiry`): https://nodejs.org/en/about/previous-releases
+- Python versions and end-of-life dates (`expiry`): https://devguide.python.org/versions/
+- Django supported versions (`expiry`): https://www.djangoproject.com/download/
+- Midtrans notification and transaction status docs (`id-pack`): docs.midtrans.com
+- Xendit callback docs (`id-pack`): docs.xendit.co
+- DOKU notification signature docs (`id-pack`): developers.doku.com
+- WhatsApp Cloud API webhooks and message templates (`id-pack`): developers.facebook.com/docs/whatsapp
+- UU PDP (Law 27 of 2022) and UU 8/1999 (`id-pack`, `standards`): peraturan.bpk.go.id
+- OWASP Top 10:2025 (`standards`): https://top10.owasp.org/2025/
+- OWASP ASVS 5.0 chapter list (`standards`): https://cheatsheetseries.owasp.org/IndexASVS.html
+- WCAG 2.2 (`standards`): https://www.w3.org/TR/WCAG22/
+- GDPR, Regulation (EU) 2016/679 (`standards`): https://eur-lex.europa.eu/eli/reg/2016/679/oj
+- Mermaid flowchart syntax (`dataflow` output): https://mermaid.js.org
+- NVIDIA SkillSpector 2.13.8, used to scan the checks (0/100, SAFE): https://github.com/NVIDIA/SkillSpector
+
 ## People
 
 - **VikDevarStudio**: t-minus author; the slides mode brief (staged design.md, anti-slop rules, Morph `!!` pairs, ask the user first), the Brewly and Brewly Marketplace test apps and their answer keys, and the release direction.
