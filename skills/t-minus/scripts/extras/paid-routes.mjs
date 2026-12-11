@@ -457,6 +457,8 @@ export async function scan(root) {
       ('in a loop: ' + (loop ? 'yes' : 'no')),
     ];
     if (growing) parts.push(growing.trim().replace(/\.$/, ''));
+    const onView = r.method === 'GET' && !who.webhook;
+    if (onView) parts.push('a GET route, so it runs on every page view, link preview and crawler visit');
     const mockNote = use.some((h) => paid.get(h.origin)?.mock) ? ' A dev/mock switch exists: use it for the burst test.' : '';
     const fix = placeholder
       ? 'When a real provider is wired in, add a rate limit and per-user/per-recipient caps before launch.'
@@ -464,7 +466,7 @@ export async function scan(root) {
         !who.webhook && (!rl.has || rl.spoofable) ? ('add a rate limit keyed on ' + (anon ? 'the IP from the trusted proxy setting (not a raw header)' : 'the user id')) : '',
         !cap && !who.webhook ? ('add a per-' + (anon ? (kinds.some((k) => k !== 'ai') ? 'recipient' : 'IP') : 'user') + ' daily cap') : '',
         kinds.includes('sms/whatsapp') && anon && !who.webhook ? 'only send to numbers already registered or in allowed country codes' : '', isAI && !maxTok ? 'set max_tokens' : '', !lenCheck && (isAI || kinds.includes('email')) ? 'reject inputs over a set length' : '',
-        loop ? 'cap the number of items per request' : '', 'set a spend limit and billing alert with the provider'].filter(Boolean).join('; ') + '.';
+        loop ? 'cap the number of items per request' : '', onView ? 'cache the result for identical input' : '', 'set a spend limit and billing alert with the provider'].filter(Boolean).join('; ') + '.';
     add(sev, r.rel, r.line,
       ('[' + (kinds.join('+')) + (placeholder ? ', no provider yet' : '') + '] ' + (r.method ? ('' + r.method + ' ') : '') + r.path + ' -> ' + (use.map((h) => h.label).join(', ')) + '. ' + (parts.join('; ')) + '.' + sigNote + mockNote), fix);
   }
