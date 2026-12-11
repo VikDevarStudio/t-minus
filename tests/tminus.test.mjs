@@ -138,12 +138,18 @@ test('clock.cjs shifts Date.now, new Date() and Date(), and leaves explicit date
 
 test('clock.cjs follows the clock file while the process runs', () => {
   const dir = tmp({ '.t-minus/clock': '0' });
+  // The child writes the number as plain text. console.log(number) is coloured
+  // when FORCE_COLOR is set, and node --test sets it for test files when it runs
+  // in a terminal, so the parent would read escape codes instead of a number.
   const code = "const t0=Date.now();require('fs').writeFileSync(require('path').join(process.cwd(),'.t-minus','clock'),'7');" +
-    'setTimeout(()=>{console.log((Date.now()-t0)/86400000)},900)';
-  const child = spawnSync(process.execPath, ['--require', CLOCK, '-e', code],
-  { cwd: dir, encoding: 'utf8', env: { ...process.env, TMINUS_CLOCK_QUIET: '1' } });
-  const days = Number(child.stdout.trim());
-  assert.ok(Math.abs(days - 7) < 0.01, child.stdout + child.stderr);
+    "setTimeout(()=>{process.stdout.write('days=' + String((Date.now()-t0)/86400000) + '\\n')},900)";
+  const env = { ...process.env, TMINUS_CLOCK_QUIET: '1' };
+  delete env.FORCE_COLOR;
+  const child = spawnSync(process.execPath, ['--require', CLOCK, '-e', code], { cwd: dir, encoding: 'utf8', env });
+  const m = /days=(-?[0-9.eE+-]+)/.exec(child.stdout);
+  assert.ok(m, 'no days= line in the output: ' + JSON.stringify(child.stdout + child.stderr));
+  const days = Number(m[1]);
+  assert.ok(Math.abs(days - 7) < 0.01, 'expected about 7 days, got ' + days);
 });
 
 test('effects: snapshot and diff show new rows, hide secret columns and report new log lines', async (t) => {
