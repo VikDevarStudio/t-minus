@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## v3.2.1
+
+Plugin version 3.2.1 (lite 1.0.1), so existing installs pick these changes up with `/plugin update`.
 
 Fixes from running t-minus on its own repo (main 64536a7). Each was reproduced first; every code fix comes with a test that fails on the old code.
 

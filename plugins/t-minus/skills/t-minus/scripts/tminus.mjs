@@ -30,7 +30,7 @@ const say = (t) => { const s = String(t); console.log(s.endsWith('\n') ? s.slice
 const warn = (t) => { const s = String(t); console.error(s.endsWith('\n') ? s.slice(0, -1) : s); };
 
 
-const VERSION = '3.2.0';
+const VERSION = '3.2.1';
 
 // ---------------------------------------------------------------- utilities
 

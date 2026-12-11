@@ -1,6 +1,6 @@
 {
   "name": "t-minus-lite",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lite edition of t-minus: a pre-launch audit for web and mobile apps (especially AI-built ones) covering security, legal, UX, edge cases, accessibility, design and SEO, ending in a Go / No-Go report. Checklists only, with no helper scripts: every check is done by reading and testing. The scripted coverage gate, extra checks and score are in the full t-minus on GitHub.",
   "author": {
     "name": "VikDevarStudio"
