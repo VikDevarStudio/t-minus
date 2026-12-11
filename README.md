@@ -206,17 +206,22 @@ Full details, detection rules and install commands: [companions.md](skills/t-min
 
 ## What it runs and sends
 
-t-minus is Markdown instructions plus small helper scripts in `skills/t-minus/scripts/`: `tminus.mjs` (Node 18 or newer, no dependencies), `slides-scan.mjs`, `portable.mjs` and the time-machine clock preloads (`clock.cjs`, and a standard-library Python version). They run on your machine only when a mode calls them, and `difftest` refuses any address that is not on your own computer. There are no hooks, MCP servers or dependencies, and t-minus does not send data anywhere by itself.
+t-minus is Markdown instructions plus a small set of helper scripts in `skills/t-minus/scripts/`. The scripts use only Node's built-in modules (and, for the Python time machine, Python's standard library), so there is nothing to install. There are no hooks, MCP servers or background processes: a script runs only when Claude calls it during an audit, as a command you can see in your session. t-minus does not send data anywhere by itself.
 
-When you run it, it asks Claude to work inside your project with the tools your session already has:
+What the helper scripts do:
+
+- **Read files:** `inject-scan`, `cockpit`, `coverage`, `gate`, `ledger-diff`, `slides-scan`, `portable`, the 18 static extra checks and `standards`. They never open env files in your working folder; `history-scan` reports secrets it finds in old commits with the values masked.
+- **Send requests only to this computer:** `difftest` and the five live extra checks refuse any address that is not localhost or 127.x. `cache-leak` only reads pages; the others send anything that could change data only when you add `--yes-send` (`role-matrix`: `--allow-writes`).
+- **Write files:** `effects snapshot` writes its snapshot (databases are opened read-only), `sandbox` copies your app into a new, empty folder outside it, `seal` writes `.t-minus/seal.json`, and a few checks write a report only when you pass `--out`.
+- **Move your app's clock:** `clock.cjs` (Node) and `py-clock` (Python) load into your app only when you start it with them, and shift the time that app sees. Your computer's clock is not changed.
+
+When you run it, it also asks Claude to work inside your project with the tools your session already has:
 
 - Read your code and run your project's own build, typecheck, lint and tests
 - Run standard audit commands such as `npm audit` and a git history scan for leaked keys (for example gitleaks, if installed)
 - Look up official documentation on the web (OWASP, WCAG, provider docs, app store guidelines)
 - Create a branch, edit files to fix issues, and write `LAUNCH_AUDIT_REPORT.md`
 - Suggest optional companion tools and install them **only if you say yes**
-
-The extra checks read files; the five live ones send requests only to localhost or 127.x and write only with an explicit flag, and `seal` writes one file, `.t-minus/seal.json`.
 
 It asks before anything destructive, such as rewriting git history, migrating data or rotating keys.
 
