@@ -16,6 +16,8 @@
 //   node tminus.mjs sandbox     <app-folder> [--out empty-folder] [--json]
 //   node tminus.mjs slides-scan <deck.pptx> [--source notes.md] [--max-mb 25] [--json]
 //   node tminus.mjs portable    [skill-dir] [--json]
+//   node tminus.mjs extras      [all <dir>] [--json]   (extra checks in scripts/extras/)
+//   node tminus.mjs <extra-name> ...                    (one extra check; --help for usage)
 //
 // Exit codes: 0 = nothing blocking, 1 = usage error, 2 = something needs attention.
 
@@ -874,9 +876,16 @@ async function main() {
       case 'slides-scan': { const m = await import('./slides-scan.mjs'); return m.cmdSlides(pos, opt); }
       case 'portable': { const m = await import('./portable.mjs'); return m.cmdPortable(pos, opt); }
       case '--version': case 'version': say((VERSION + '\n')); return 0;
-      default:
-        say('t-minus helper. Commands: inject-scan, cockpit, coverage, gate, ledger-diff, difftest, effects, sandbox, slides-scan, portable. See the top of this file.\n');
+      case 'extras': { const m = await import('./extras/_index.mjs'); return m.cmdExtras(rest); }
+      default: {
+        if (cmd && /^[a-z][a-z0-9-]*$/.test(cmd)) {
+          const m = await import('./extras/_index.mjs');
+          const code = await m.runExtra(cmd, rest);
+          if (code !== null) return code;
+        }
+        say('t-minus helper. Commands: inject-scan, cockpit, coverage, gate, ledger-diff, difftest, effects, sandbox, slides-scan, portable, extras (lists the extra checks). See the top of this file.\n');
         return cmd ? 1 : 0;
+      }
     }
   } catch (e) {
     warn(('t-minus: ' + e.message + '\n'));
