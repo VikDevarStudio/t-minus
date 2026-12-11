@@ -1,6 +1,6 @@
-# Credits for t-minus 3.1.0
+# Credits for t-minus 3.2.0
 
-Everything t-minus 3.0 and 3.1 used, learned from or was tested with. t-minus does not copy code from any of these; where an idea already existed elsewhere, it says so below. Licenses are as published by each project on Dec 10 2026.
+Everything t-minus 3.0, 3.1 and 3.2 used, learned from or was tested with. t-minus does not copy code from any of these; where an idea already existed elsewhere, it says so below. Licenses are as published by each project on Dec 10 2026.
 
 ## Tools used to build and test this release
 
@@ -103,6 +103,22 @@ Read while building the 25 extra checks in `scripts/extras/` (Dec 2026). Each ch
 - GDPR, Regulation (EU) 2016/679 (`standards`): https://eur-lex.europa.eu/eli/reg/2016/679/oj
 - Mermaid flowchart syntax (`dataflow` output): https://mermaid.js.org
 - NVIDIA SkillSpector 2.13.8, used to scan the checks (0/100, SAFE): https://github.com/NVIDIA/SkillSpector
+
+## Added in 3.2.0
+
+Named in the new checks and pages (each page says to check the current text before relying on it):
+
+- WCAG 2.2 success criterion 3.2.6 Consistent Help (`consistent-help`): https://www.w3.org/TR/WCAG22/
+- GitHub Actions workflow syntax and contexts (`ci-inject`, `action.yml`): https://docs.github.com/actions
+- Claude Code GitHub Action and hooks documentation (`action.yml`, `docs/weekly-watch.md`, `seatbelt`): https://code.claude.com/docs/en/github-actions
+- npm audit, pip-audit and OSV JSON formats (`cve-reach` reads files the user produced; it never goes online): https://docs.npmjs.com/cli/commands/npm-audit, https://github.com/pypa/pip-audit, https://osv.dev
+- Node.js `node:sqlite` read-only mode (`data-health`): https://nodejs.org/api/sqlite.html
+- shields.io static badges (`passport`): https://shields.io
+- Certificate transparency search and the Internet Archive CDX API, as manual steps for the owner's own domains (`hidden-surface.md`): https://crt.sh, https://web.archive.org
+- Mermaid (`owner-manual.md` diagrams): https://mermaid.js.org
+- Laws and store rules named generally, with "check the current text": GDPR (incl. Article 22, automated decisions), COPPA, the European Accessibility Act, Indonesia's electronic system operator registration (GR 71/2019, MR5/2020), Apple's App Review Guidelines (2.3 metadata, 4.2, 4.3) and the Google Play Developer Policy Center.
+- Findings from the 3.0 site and install tests folded into the checklists: WebKit behaviour of a meta CSP with `upgrade-insecure-requests` and of `vw`-sized headings at 200% zoom; Codex, Gemini and Copilot CLI sign-in behaviour.
+- Express 4.17.1, openai 4.x and stripe 14.x (from npm, as the Marketplace practice app's own package.json lists): installed only on the cloud test computer for the blind runs that proved the three miss fixes.
 
 ## Added in 3.1.0
 

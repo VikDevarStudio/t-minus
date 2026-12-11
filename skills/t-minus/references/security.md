@@ -75,6 +75,7 @@ Part of the t-minus skill. Work through every item; record each in the report as
 ### 2.8 Network, headers and infrastructure
 - **Force HTTPS** (redirect + HSTS).
 - Security headers: CSP, `frame-ancestors`/X-Frame-Options (no clickjacking / invisible frames), X-Content-Type-Options, Referrer-Policy, Permissions-Policy.
+- A CSP in a `<meta>` tag with `upgrade-insecure-requests` makes WebKit load localhost assets over https, which breaks plain-http local previews: send it as a header from the production server only, or test previews over https.
 - **CORS** allows only your own origins.
 - No open redirects that bounce users to phishing pages.
 - No SSRF: server never fetches arbitrary URLs (e.g. cloud metadata endpoints with keys).

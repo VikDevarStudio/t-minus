@@ -1,5 +1,52 @@
 # Changelog
 
+## v3.2.0
+
+**3.1.0 was never published on its own.** 3.1.0 and 3.2.0 ship together in one push: everything in the v3.1.0 entry below is part of this release too.
+
+3.2 builds most of the remaining ideas from the ideas list as skill features, and fixes the three detection misses from the 2.1.0 Marketplace consistency runs. Verdicts below come from tests on fixtures and on the three practice apps (Brewly, Brewly Marketplace, RuangKos); anything that needs a real browser, device, hosted service or a full agent run is marked untested.
+
+**Three benchmark misses fixed** (`benchmarks/MISSES.md` M8 to M10)
+- **Help link that changes language and place** (M8, WCAG 2.2 Consistent Help): new check `consistent-help`. On Marketplace it reports "Bantuan" at the top of the shop screen and "Need help?" at the bottom of My orders, the language switch and the `lang="en"` mismatch.
+- **CI pull-request title pasted into a shell** (M9): new check `ci-inject` for untrusted `github.event` text in `run:` and `github-script`, `pull_request_target` or `workflow_run` jobs that check out the pull request's code, `write-all` permissions and secrets given to pull-request code. It finds both CI problems in Marketplace with exact lines.
+- **Missing third-party license notices** (M10, 1 of 3 runs caught it in 2.1.0): `licenses` now counts declared dependencies even when nothing is installed, and reports a MEDIUM when a Dockerfile ships them with no notices file.
+- `SKILL.md`: `extras all` is required in phase (A) whenever Node is available, every CRITICAL, HIGH and MEDIUM helper hit must get a status in the report, and the run re-checks this before the verdict, so a helper hit can't drop out silently.
+- `benchmarks/check-misses.mjs` re-runs the offline miss cases (M1, M4, M6 to M10) and says which need a model run (M2, M3, M5).
+
+**Product choices are asked, not parked**
+- `SKILL.md` (How to work step 6, report item 7): a product or business decision is never left as a vague "owner decision". The report asks a choice question with 2 to 4 options, each with its trade-off and effort, marks the recommended one, and offers to build whichever option the owner picks, building it only after they pick. Benchmarks count these as "Asked with choices" (`benchmarks/README.md`). In a blind review run on Brewly Marketplace, the free signup bonus came back as question C1 with three options and a recommended pick.
+
+**24 new static checks** (28 with the four from ideas 272 to 300 below) (`extras all` runs them; each has a checklist in `references/extras/`)
+- ai-diff, get-writes, spam-relay, key-scope, dormant, form-feel, legal-lint, prod-guard, migrations, logout-leftovers, auth-chain, cve-reach, data-health, ai-editability, builder-fingerprint, data-cost, design-entropy, ai-search, store-listing, glance, location-leak, services, plus consistent-help and ci-inject above.
+- Work on the practice apps: 18. Partly: form-feel and logout-leftovers (real-phone and browser steps not run), cve-reach (fed hand-written advisory files only; it never goes online). Tested on fixtures only: store-listing, glance and builder-fingerprint's markers (they don't apply to the practice apps).
+
+**Ideas 272 to 300**
+- 4 more static checks: impersonation (reserved and look-alike names), webhook-order (duplicate, late and out-of-order payment events), id-vault (ID card and selfie uploads: storage, access, retention), stale-client (old cached clients after a breaking change). They work on the practice apps; the live replay and preview steps were not run.
+- `redact`: writes a masked copy of a report or log (keys, tokens, emails, phones, NIK, card numbers) and lists what it hid. Screenshots still need redacting by hand.
+- New mode **rehearse** (`commands/rehearse.md`, `references/rehearse.md`): rehearse a planned change (price change, shutdown, domain move, payment provider switch, new country) on a local copy or preview and get an ordered runbook with a rollback per step.
+- New sections: looks-clickable, second user, code delivery and stale client tests; market persona packs; impersonation, store purchase parity, out-of-order events, ID document vault and staff access review; prohibited listings; waitlist, feature pruning, hire-ready briefs, seasonal peaks and lock-in; retention engine and region expansion; battery and vitals; customer domains; the launch contract and the redaction step. Written and scanned, not yet run on an app. Delivery, lifecycle and back office (272 to 274) are the packs above.
+
+**12 report tools** (read the ledger; write only inside `.t-minus/`)
+- score (0-100 with a written formula, capped at 49 while a CRITICAL or HIGH is open), passport and badge (badge only on a sealed Go), issues (draft issue files and `gh` commands, never run), owners (from git history, no emails), summary (five lines for a cofounder), mission (self-refreshing status page), decisions (Fix / Accept risk / Disagree page and import), dossier, flightlog (hash-chained run log), catalog (stable ids for every checklist item), sources (rules with no dated source), checkpoint (save and resume, refuses when the code changed).
+- Work: 10. Partly: mission and decisions (their pages were never opened in a real browser).
+
+**Tools**
+- `bite`: undoes each hunk of a fix on a temporary copy and reruns the tests, to show which parts of a fix no test catches. Runs tests only with `--yes-run`.
+- `seatbelt`: an opt-in Claude Code hook that asks before dangerous edits (removed auth checks, RLS off, secrets, client-set prices, skipped tests, CORS `*`). Not registered automatically (`docs/seatbelt.md`); tested as a script, not in a live session.
+- `plant`: plants known bugs in a copy outside the project and keeps the key out of the copy, to measure recall.
+- `import-deck`: 19 messy CSV files for testing an app's import.
+- `action.yml` and `docs/weekly-watch.md`: untested, because Actions can't run in the build environment; third-party actions carry a placeholder where a full commit pin belongs.
+
+**13 new modes** (with rehearse) (`commands/`, each with its page): plan (before any code), triage (emailed vulnerability reports), incident, acquire (before buying an app), judge (hackathons), second-opinion, manual (owner's manual), internal (employee-built apps), ask, resume, launch (war room) and retro (T+30). Not tested in a full agent run.
+
+**New reference pages** (written and scanned; not yet tested in a full agent run unless noted)
+- abuse, ai-features, business, legal-more, store-more, drills, release, hidden-surface, agent-hygiene, personas, ux-tests and run-control (budget, mission plan, decision inbox, checkpoints, swarm, consensus passes, two-key verdict, Windows-first commands, teach / gentle / cofounder / client output styles).
+- 16 domain packs in `references/packs/`: kids and teens, health and fintech, education, booking, ticketing, location, marketplace money, delivery, lifecycle (forbidden state jumps), back office, browser extensions and desktop apps, API-only, no-code, site builders, AI app builders (export recipes and fix prompts) and on-demand packs.
+- 7 stack packs: Django (all 17 items applied to RuangKos by reading the code: 15 found something, 2 partly), Rails, Laravel, Flutter, Clerk, Convex and AI agents / MCP servers (no practice app; untested).
+- Small additions from the 3.0 site and install tests: a meta CSP with `upgrade-insecure-requests` breaks plain-http localhost previews in WebKit; `vw`-sized headings overflow at 200% zoom in WebKit; Codex, Gemini and Copilot CLIs were format-checked, not run.
+
+**Self-tests:** `node --test tests/*.test.mjs` runs 127 tests in 8 files, and passes with `FORCE_COLOR=1` too.
+
 ## v3.1.0
 
 25 extra checks, three fixes found after 3.0 went public, and a re-tested unit-economics pass.

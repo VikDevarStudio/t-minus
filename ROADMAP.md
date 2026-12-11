@@ -10,7 +10,7 @@ What's planned for t-minus, roughly in order. Want something moved up, or want t
 
 ## Later
 
-- **More stack packs:** Django, Rails, Laravel, Flutter, Clerk-specific details, PlanetScale and Neon.
+- **More stack packs:** PlanetScale and Neon (Django, Rails, Laravel, Flutter, Clerk and Convex landed in 3.2).
 - **Regional legal packs** with more depth: Indonesia (UU PDP and its implementing rules), the EU, US state privacy laws.
 - **An HTML version of the report** that is easier to share with non-developers.
 - **Rules tests for Supabase and Firebase:** ready-made test templates that check row-level security and security rules.
@@ -19,6 +19,17 @@ What's planned for t-minus, roughly in order. Want something moved up, or want t
 ## Maybe
 
 - A comparison mode that runs the same checks on two branches and shows what got better or worse.
+
+## Done in 3.2.0
+
+Ships together with 3.1.0 in one push. 24 new static checks, 12 report tools, `bite`, `seatbelt`, `plant` and `import-deck`, fixes for the three 2.1.0 benchmark misses (help link, CI title, license notices), 12 new modes, abuse / AI-feature / business / legal / store / drills / release / hidden-surface / persona / UX-test pages, 16 domain packs and 7 stack packs. See `CHANGELOG.md`.
+
+### Known gaps in 3.2.0
+
+- **Most new pages and modes have not been through a full agent run yet.** The scripts are tested on fixtures and the three practice apps; the pages are written and scanned.
+- **Browser and device steps** (persona tests, state gallery, form feel on a real phone, mission and decisions pages) need a real browser or device and are marked untested.
+- **`action.yml` and the weekly watch** can't run in the build environment; pin each third-party action to a full commit before use.
+- **Rails, Laravel, Flutter, Clerk, Convex and AI-agent packs** have no practice app yet.
 
 ## Done in 3.1.0
 

@@ -18,20 +18,30 @@ The detailed checklists live in `references/`. Read each one when you reach its 
 | Quick check (quick mode only) | [references/quick.md](references/quick.md) |
 | Companion tools (optional) | [references/companions.md](references/companions.md) |
 | Security | [references/security.md](references/security.md) (includes 35 attack scenarios to test) |
+| Abuse and people risks: money abuse, insiders, takeover by support, someone close, visibility | [references/abuse.md](references/abuse.md) |
+| The app's own AI features *(if the app calls an AI model)* | [references/ai-features.md](references/ai-features.md) |
+| Domain packs: kids, health/fintech, booking, delivery, lifecycle, back office, API-only, no-code *(load only those that apply)* | [references/packs/](references/packs/README.md) |
 | UX and product | [references/ux.md](references/ux.md) |
 | Polish, bugs, typos and user flows | [references/polish-and-flows.md](references/polish-and-flows.md) |
+| Persona tests: five-second, find-it, trust, pricing, disability panel *(ux, full)* | [references/personas.md](references/personas.md) |
+| Hands-on UX tests: state gallery, device settings, shared device, data request drill *(ux, full)* | [references/ux-tests.md](references/ux-tests.md) |
 | Reliability and edge cases | [references/reliability.md](references/reliability.md) |
 | Click to effect: does every button really do something | [references/click-to-effect.md](references/click-to-effect.md) |
 | Time machine: day 1, 7, 30 and 365 | [references/time-machine.md](references/time-machine.md) |
 | Behavior safety net: record before fixing, replay after | [references/safety-net.md](references/safety-net.md) |
 | Unit economics: cost per user vs price per plan | [references/unit-economics.md](references/unit-economics.md) |
+| Founder side: countdown plan, billing guardrails, accounts, approvals, payment fit *(full, advanced)* | [references/business.md](references/business.md) |
+| Drills: incident, panic button, rollback, restore, lifeboat, war room, retro *(advanced, launch)* | [references/drills.md](references/drills.md) |
+| Release kit, launch metrics, fresh-clone test *(full)* | [references/release.md](references/release.md) |
+| Hidden surface: findable links, what ships, client parity, dashboard drift | [references/hidden-surface.md](references/hidden-surface.md) |
 | Production readiness and operations (right-sized) | [references/operations.md](references/operations.md) |
 | Legal and compliance | [references/legal.md](references/legal.md) |
+| More legal: where to launch, registration, checkout law, accessibility duty, store forms, B2B | [references/legal-more.md](references/legal-more.md) |
 | Promise check: policy, pricing and marketing claims vs the code | [references/promises.md](references/promises.md) |
-| App Store / Google Play submission *(if mobile)* | [references/app-store.md](references/app-store.md) |
+| App Store / Google Play submission *(if mobile)* | [references/app-store.md](references/app-store.md) and [references/store-more.md](references/store-more.md) |
 | Accessibility and design | [references/accessibility-and-design.md](references/accessibility-and-design.md) |
 | Public pages and SEO | [references/public-pages-seo.md](references/public-pages-seo.md) |
-| Stack packs *(load only the ones detected)* | [references/stacks/](references/stacks/README.md): Supabase, Firebase, Next.js, Stripe, hosting, hosted login, AI features, MongoDB, Expo/React Native |
+| Stack packs *(load only the ones detected)* | [references/stacks/](references/stacks/README.md): Supabase, Firebase, Next.js, Stripe, hosting, hosted login, AI features, MongoDB, Expo/React Native, Django, Rails, Laravel, Flutter, Clerk, Convex, AI agents and MCP |
 | Repository and CI | [references/repo-and-ci.md](references/repo-and-ci.md) |
 | Cockpit: the AI setup that builds the app (agent settings, MCP servers, agent instruction files) | [references/cockpit.md](references/cockpit.md) |
 | Admin, roles and business customers *(if admin area or teams)* | [references/admin-and-b2b.md](references/admin-and-b2b.md) |
@@ -41,6 +51,9 @@ The detailed checklists live in `references/`. Read each one when you reach its 
 | Blind red-team pass | [references/redteam.md](references/redteam.md) |
 | Launch day and the first week | [references/launch-day.md](references/launch-day.md) |
 | Slide decks (slides mode only) | [references/slides.md](references/slides.md) |
+| Run control: budget, mission plan, decision inbox, checkpoints, swarm, consensus, Windows commands, output styles | [references/run-control.md](references/run-control.md) |
+| Rehearse a planned change: price change, sunset, domain move, provider switch, new country *(rehearse)* | [references/rehearse.md](references/rehearse.md) |
+| Agent hygiene: build transcripts, temptation test, seatbelt hooks | [references/agent-hygiene.md](references/agent-hygiene.md) |
 | Extra checks *(each file says its phase and when it applies)* | [references/extras/](references/extras/README.md) |
 
 ## Modes
@@ -65,6 +78,21 @@ Run the mode the user asks for. If they name no mode, run **full**. If they name
 | **fix** | Apply the fixes from a review I've read | The Open items in the existing `LAUNCH_AUDIT_REPORT.md` |
 | **diff** | Is what changed since the last audit safe? | Only the checklist items touched by the changes |
 | **redteam** | Can a fresh attacker break it? | `redteam.md` only, read-only |
+| **plan** | Is the idea or PRD safe to build, before any code? | `pre-build.md` |
+| **triage** | Is this emailed vulnerability report real? | `triage.md`, on a local copy |
+| **incident** | Something is broken in production: what now? | `incident.md` |
+| **acquire** | Should I buy this app, and what will fixing it cost? | `acquire.md`, read-only |
+| **judge** | Rank many submissions on one rubric | `judge.md`, read-only |
+| **second-opinion** | Is another tool's or pentester's report right? | `second-opinion.md` |
+| **manual** | Explain my app to me | `owner-manual.md`, read-only |
+| **internal** | Is this employee-built app safe to share inside the company? | `internal-app.md`, read-only |
+| **ask** | Follow-up questions about the last report | `ask.md`, read-only |
+| **resume** | Continue a stopped run | `run-control.md` checkpoints |
+| **launch** | Watch the launch as it happens | `drills.md` war room, read-only |
+| **retro** | How did the launch go against the predictions? | `drills.md` T+30 retro |
+| **rehearse** | Is this planned change safe to make? | `rehearse.md`, on a local copy or preview |
+
+The newer modes (plan to rehearse) each follow the rules at the top of their own page; most are read-only. Output styles (`teach`, `gentle`, `cofounder`, `client`) and `budget` work with any mode (`run-control.md`).
 
 **review mode rules:** do not change any code, configuration or dependencies, do not create branches, and do not install anything. Only read, run safe read-only checks (build, typecheck, lint, tests, audit commands that do not modify files), and write `LAUNCH_AUDIT_REPORT.md`. Every finding is recorded as "Open" with a suggested fix, instead of being fixed.
 
@@ -98,7 +126,7 @@ In any mode other than full, the report starts by naming the mode and listing th
 2. **Audit before you fix.** Do not change any code until the phase (A) audit is written and the companion question has been asked, not even for a CRITICAL finding. Record it as a finding and fix it first thing in phase (B).
 3. **Never silently skip an item.** Every item ends up in the report as Fixed / Not applicable (with reason) / Needs human, and every control as Proven / Present, untested / Missing (`proof.md`). "Already OK" is only for items that aren't controls (a favicon exists).
 4. **Work in phases, in this order**, reading the matching reference file at each phase:
-   - (A) Run the helper scans if Node is available (`inject-scan` and `cockpit`, see `proof.md` section 5, plus `extras all`, see `references/extras/README.md`), and note which extra checks apply. Start with a **pre-mortem**: write the five most likely ways *this* launch fails (for this app's users, data, money and traffic), and make sure each one maps to a check or a fix you will do. If the project has a PRD or spec (`PRD.md`, `SPEC.md`, `docs/prd*` and similar), also build a **spec check** table: each requirement, and whether it is Built, Partly built or Missing, with where it lives. Then audit everything and write findings before changing code. Then run the companion check (`companions.md`): detect which companion tools the project already has, and ask the user **once** whether to install any missing ones that fit. Install nothing without a yes, and continue the same way either way. Finally, before any fix, **record the behavior safety net** (`safety-net.md`): a second copy of the starting commit and a scenario file covering every role's main flows.
+   - (A) Run the helper scans if Node is available (`inject-scan` and `cockpit`, see `proof.md` section 5, plus `extras all`, see `references/extras/README.md`). Running `extras all` is required whenever Node is available. Copy every CRITICAL, HIGH and MEDIUM helper hit into the findings list before auditing by hand, and give each one a status in the report (Open, Fixed, Accepted by the owner, or False positive with the reason). A helper hit never drops out of the report silently, and an area with helper hits (help links, CI workflows, license notices) is never "not applicable". Before the verdict, re-run `extras all` and check that every such hit appears in the report. Start with a **pre-mortem**: write the five most likely ways *this* launch fails (for this app's users, data, money and traffic), and make sure each one maps to a check or a fix you will do. If the project has a PRD or spec (`PRD.md`, `SPEC.md`, `docs/prd*` and similar), also build a **spec check** table: each requirement, and whether it is Built, Partly built or Missing, with where it lives. Then audit everything and write findings before changing code. Then run the companion check (`companions.md`): detect which companion tools the project already has, and ask the user **once** whether to install any missing ones that fit. Install nothing without a yes, and continue the same way either way. Finally, before any fix, **record the behavior safety net** (`safety-net.md`): a second copy of the starting commit and a scenario file covering every role's main flows.
    - (B) Critical security fixes (`security.md`).
    - (C) Auth and UX fixes (`ux.md`), then walk every user flow and sweep for bugs, typos and rough edges (`polish-and-flows.md`), pressing every button through to its real effect (`click-to-effect.md`), then edge cases (`reliability.md`) and the time machine (`time-machine.md`), then production readiness sized to the app (`operations.md`) and the unit economics (`unit-economics.md`).
    - (D) Legal pages and consent flows (`legal.md`), then the promise check (`promises.md`), then store submission rules if the app ships to the App Store or Google Play (`app-store.md`). Check the AI setup around the project (`cockpit.md`) with `repo-and-ci.md`.
@@ -107,7 +135,7 @@ In any mode other than full, the report starts by naming the mode and listing th
    - (G) Test every fix with a proof test that failed before and passes after (`proof.md` section 2), replay the safety net (`safety-net.md`) and explain every difference, then walk the core user flows once more. Then run the **blind red-team pass** and the **exploit-chain pass** (`redteam.md`) and fix anything they break.
    - (H) Write the ledger, run the gate (`proof.md`), write the report, write `LAUNCH_DAY.md` from `launch-day.md` (full mode), and add a line to the score history.
 5. **Ask before anything destructive or irreversible:** rewriting git history, dropping or migrating tables with data, rotating live keys, changing the auth provider.
-6. **Fix code, propose product decisions.** Fix bugs, security holes, missing states, accessibility issues, typos and design slop directly. But anything that changes how the product or business works is the user's call: moving or removing sign-up, adding guest checkout, changing onboarding, pricing, fees, refund terms, removing features, or changing what data is collected. For those, explain the problem, propose the change, and ask before doing it. Collect these into one list rather than interrupting for each one.
+6. **Fix code, propose product decisions.** Fix bugs, security holes, missing states, accessibility issues, typos and design slop directly. But anything that changes how the product or business works is the user's call: moving or removing sign-up, adding guest checkout, changing onboarding, pricing, fees, refund terms, removing features, or changing what data is collected. For those, never stop at a vague "owner decision": turn each one into a **choice question**. Give 2 to 4 concrete options (keeping things as they are counts as one when it is safe), each with what it fixes, what it costs or changes for users, and roughly how much work it is; mark the one you recommend and say why in one line. Collect these into one list rather than interrupting for each one, ask once, then offer to build whichever option the user picks, and build it only after they pick (with a proof test, like any fix). In review mode, put the question in the report instead of asking. Example: a free signup bonus that can be farmed becomes "(a) keep it and add one bonus per verified phone, (b) give the bonus only after a first paid order, recommended, (c) remove it".
 7. **Create a safety checkpoint first.** Before changing any code, check that the work is committed (or ask the user to commit) and work on a new branch such as `t-minus-audit`, so every change can be reviewed and reverted. **Commit your fixes on that branch as you go** (one commit per phase is fine) and never finish with fixes left uncommitted: an uncommitted fix can't be merged or deployed, and is easy to lose. If you work in a separate git worktree, commit there too.
 8. **Mark legal drafts as drafts.** Every privacy policy, terms, refund, cookie policy, DPA or accessibility statement you write starts with a visible note that it is a draft to be reviewed by a qualified person before publishing.
 9. **Do not break existing features.** Run the app and existing tests after each phase.
@@ -155,6 +183,7 @@ t-minus is a plain Agent Skill, so Codex CLI, Gemini CLI, GitHub Copilot, Cursor
 - **Slash commands** (`/t-minus:quick` and the rest): ask in words instead, such as "use the t-minus skill in quick mode" or "run t-minus slides on deck.pptx". Every mode works by name.
 - **Subagents** (`scout`, `polisher`, `red-team`, `chain-builder`): if your agent can start a helper with fresh context, give it the matching file from the repo's `agents/` folder as its instructions (a skill-only install doesn't have that folder; then describe the job in a few lines). If it can't, do that step yourself. For the red-team pass, first write down every fix you made, then start a new chat or clear the context, and attack the running app with only the route list, as a stranger would. Mark the report "red-team ran in the same session" when you couldn't.
 - **Model routing**: if you can't pick a model per task, run everything on one model and say "routing off" in the report.
+
 
 The helper script needs Node.js 18 or newer (`effects snapshot --db` needs 22.5 or newer for its built-in SQLite reader). Nothing else changes: the same checklists, statuses, gate and report.
 
@@ -205,7 +234,7 @@ Then include:
 4. Every attack scenario and edge case: how it was tested, result.
 5. Every user flow walked (per role), and every bug, typo and rough edge found, each with a severity (Blocker / Major / Minor / Polish), the screen it is on, and whether it was fixed.
 6. Companion tools: Already covered / Suggested and installed / Suggested and declined / Not relevant.
-7. Proposed product and business changes waiting for the user's decision, each with the problem it solves.
+7. **Choices for the owner:** every product or business decision as a choice question (problem, 2 to 4 options with trade-offs, the recommended pick and why, and "say which and I'll build it"). Count these as "Asked with choices", not as plain Open, and list what was built after the user picked.
 8. Dependency scan before/after; packages updated and removed.
 9. Git history scan results; keys needing rotation.
 10. `/security-review` and other audit tool findings and actions.

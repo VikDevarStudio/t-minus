@@ -45,11 +45,12 @@ Target **WCAG 2.2 level AA**. This is not just good practice: inaccessible apps 
 - Required fields are marked in text, not only with color or an asterisk alone.
 - Users are not asked to re-enter information they already gave in the same flow.
 - Login does not depend on puzzles or memory tests; pasting passwords and password managers work.
-- **Help is in the same place on every page:** if the app offers a help link, contact option or chat, it appears in the same spot across screens (WCAG 2.2 "Consistent Help").
+- **Help is in the same place on every page:** if the app offers a help link, contact option or chat, it appears in the same spot across screens (WCAG 2.2 "Consistent Help"). Run the `consistent-help` helper (`references/extras/consistent-help.md`) and never mark this not applicable while the app has a help or contact link: the same label, in the page's language, in the same place on every screen.
 
 ### Sizing, zoom and motion
 - Touch and click targets at least 24 by 24 CSS pixels (aim for 44 by 44 on mobile).
 - The layout works zoomed to 200% and at 320px wide without horizontal scrolling or cut-off content.
+- Headings sized in `vw` don't overflow at 200% zoom (seen in WebKit): add `overflow-wrap: anywhere` or use `clamp()` with a `rem` ceiling.
 - Text resizes without breaking. No text baked into images.
 - Respect `prefers-reduced-motion`. Nothing flashes more than three times per second.
 - Anything that needs dragging also has a simple click or tap alternative.

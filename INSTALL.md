@@ -26,10 +26,10 @@ Then copy `t-minus/skills/t-minus` to the folder your agent reads. Personal fold
 | Agent | Personal folder | Project folder | Status |
 |---|---|---|---|
 | Claude Code | `~/.claude/skills/` (or the plugin, see README) | `.claude/skills/` | tested |
-| Codex CLI | `~/.agents/skills/` | `.agents/skills/` | should work, untested |
-| Gemini CLI | `~/.gemini/skills/` or `~/.agents/skills/` | `.gemini/skills/` or `.agents/skills/` | should work, untested |
-| GitHub Copilot (cloud agent, CLI, VS Code agent mode) | `~/.copilot/skills/` or `~/.agents/skills/` | `.github/skills/` or `.agents/skills/` | should work, untested |
-| Cursor | `~/.cursor/skills/` or `~/.agents/skills/` | `.cursor/skills/` or `.agents/skills/` | should work, untested |
+| Codex CLI | `~/.agents/skills/` | `.agents/skills/` | finds the skill; format-checked, not run |
+| Gemini CLI | `~/.gemini/skills/` or `~/.agents/skills/` | `.gemini/skills/` or `.agents/skills/` | finds the skill; format-checked, not run |
+| GitHub Copilot (cloud agent, CLI, VS Code agent mode) | `~/.copilot/skills/` or `~/.agents/skills/` | `.github/skills/` or `.agents/skills/` | finds the skill; format-checked, not run |
+| Cursor | `~/.cursor/skills/` or `~/.agents/skills/` | `.cursor/skills/` or `.agents/skills/` | format-checked, not run (not installable in the test) |
 
 `~/.agents/skills/` is read by Codex, Gemini CLI and Copilot, so one copy there covers all three.
 
@@ -67,3 +67,5 @@ There are no `/t-minus:...` commands in other agents. Ask by name instead:
 Subagents and per-task model choice are Claude Code features. Elsewhere t-minus does those steps itself, runs the red-team pass in a fresh chat where it can, and says in the report what ran differently (see "Running outside Claude Code" in `SKILL.md`). The helper script `skills/t-minus/scripts/tminus.mjs` needs Node.js 18 or newer and has no dependencies.
 
 **Honest status:** only Claude Code has been run end to end. What was tested for the others on Dec 10 2026: the folder passes the Agent Skills format check (`node skills/t-minus/scripts/tminus.mjs portable`), and `npx skills@1.9.1 add ... -a '*' -g --copy` installed an identical copy into 55 agent folders, from which the helper script runs. Loading and running the skill inside each agent was not tested. The other paths above come from each agent's own skills documentation (Cursor's from a third-party guide, because its docs page redirected elsewhere when checked on Dec 10 2026). If you try one, please open an issue saying what worked.
+
+In a later test (Dec 11 2026), Codex CLI, Gemini CLI and Copilot CLI each found the installed skill but stopped at their own sign-in, so the skill was format-checked there, not run. Cursor couldn't be installed in the test environment. Codex CLI's default sandbox is read-only with no network, so fix-mode steps that edit files or install packages need your approval there each time.

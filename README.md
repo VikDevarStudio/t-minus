@@ -18,9 +18,23 @@ Getting hacked is only one way a launch goes wrong. You can also get fined for a
 - **Will it hold up as it grows?** Production readiness sized to your app: timeouts and safe retries, race conditions, database indexes and connection pooling, migrations, CI, rollbacks, health checks, monitoring, incident plan. Big-scale topics (Kubernetes, sharding, multi-region) are only suggested when your app actually needs them
 
 - **Is the live site safe from outside?** *(new in 2.0)* HTTPS, headers, exposed files, secrets in your JavaScript, email DNS, domain expiry, checked on the deployed site
-- **Did it miss your stack's classic mistakes?** *(new in 2.0)* Packs for Supabase, Firebase, Next.js, Stripe, hosting, hosted login, AI features, MongoDB and Expo
+- **Did it miss your stack's classic mistakes?** *(new in 2.0)* Packs for Supabase, Firebase, Next.js, Stripe, hosting, hosted login, AI features, MongoDB and Expo, and *(new in 3.2)* Django, Rails, Laravel, Flutter, Clerk, Convex and AI agents / MCP servers
 
 Then it tests every fix, sends a separate attacker that hasn't seen the fixes to try to break the app again, and writes a report with a final **Go / No-Go** verdict and a launch-day plan.
+
+## New in 3.2: more checks, more modes, three misses fixed
+
+3.1 and 3.2 ship together. 3.2 adds:
+
+- **Three benchmark misses fixed.** In the 2.1.0 Marketplace runs, t-minus missed a help link that changes language between screens, a pull-request title pasted into a CI shell command, and missing third-party license notices in 2 of 3 runs. New checks `consistent-help` and `ci-inject`, a stricter `licenses`, and a rule that every helper hit gets a status in the report now catch all three from the code.
+- **24 more read-only checks:** removed auth checks since the last AI edit (`ai-diff`), links that change data when an email scanner opens them, invite forms that can be used to spam, keys with more power than the code uses, hidden features, phone-friendly forms, legal-page leftovers, dev setups pointed at production, risky migrations, logout leftovers, per-route auth chains, which vulnerable packages your code really uses, SQLite data health, AI-edit hotspots, builder fingerprints, page weight, design consistency, AI search readiness, store listings, lock-screen privacy, location precision and service seams.
+- **Report tools:** a 0-100 launch score with a written formula, a one-page passport (badge only on a sealed Go), draft issues, owners from git history, a five-line cofounder summary, a live status page, a decisions page, a dossier, a tamper-evident run log, checkpoints to resume a run, and maintenance tools for t-minus itself.
+- **Tools:** `bite` shows which parts of a fix no test catches, `plant` plants known bugs in a copy to measure recall, `import-deck` writes messy CSVs, and `seatbelt` is an opt-in hook that asks before an agent removes an auth check or commits a key.
+- **13 new modes:** plan (before any code), triage, incident, acquire, judge, second-opinion, manual, internal, ask, resume, launch, retro and rehearse.
+- **Product choices come as questions:** instead of a vague "owner decision", the report gives 2 to 4 options with trade-offs and a recommended pick, and offers to build the one you choose.
+- **New pages:** abuse and people risks, the app's own AI features, the founder's side of launch, more legal and store rules, drills, release, hidden surface, agent hygiene, persona and hands-on UX tests, run control (budget, decision inbox, checkpoints, Windows-first commands, output styles), and 16 domain packs.
+
+Most of the new pages and modes haven't been through a full agent run yet; the CHANGELOG says what was tested and how.
 
 ## New in 3.0: every green is tested, current and complete
 
@@ -38,17 +52,17 @@ Most audit tools say "OK" when they found nothing wrong. t-minus 3.0 only says "
 - **Exploit chains:** a `chain-builder` agent combines low and medium findings into real attacks (for example email enumeration + no rate limit + weak reset = account takeover), tests each chain locally and names the cheapest link to break.
 - **Unit economics:** traces what each user action costs to run (AI tokens, SMS, emails, images) against the pricing page, and flags plans that lose money at heavy use.
 - **Slides** (`/t-minus:slides`): audits a .pptx for generic design and AI slop, per slide with a concrete fix: purple-blue gradients, icons in circles, three identical cards, text under 18pt, overflow, personal data, missing speaker notes, Morph pairs, numbers that aren't in your source. It can also build a deck in stages, starting with a `design.md` you approve.
-- **Works beyond Claude.** Install lines for Codex CLI, Gemini CLI, GitHub Copilot and Cursor, fallbacks when there are no subagents, and a format check (`tminus.mjs portable`). Only Claude Code has been run end to end; the others are marked "should work, untested".
+- **Works beyond Claude.** Install lines for Codex CLI, Gemini CLI, GitHub Copilot and Cursor, fallbacks when there are no subagents, and a format check (`tminus.mjs portable`). Only Claude Code has been run end to end; the others are marked "format-checked, not run".
 - **Read-only means read-only.** Review, red-team and the other read-only modes run on a copy made by `tminus.mjs sandbox`, so a crash or a test write never touches your real app or data.
 - **Self-tests:** `node --test tests/tminus.test.mjs` runs 19 tests of the helper script, including the planted slide decks, the Python clock and the Indonesian prompt-injection rules.
 
 Full list and test results in [CHANGELOG.md](CHANGELOG.md).
 
-## Extra checks (new in 3.1)
+## Extra checks (new in 3.1, 69 in 3.2)
 
-25 drop-in checks in `skills/t-minus/scripts/extras/`, each with its own checklist that says when it applies. `node skills/t-minus/scripts/tminus.mjs extras` lists them, and `extras all <dir>` runs the read-only ones in about half a second. Five are live checks that only talk to an app on your own computer: every route as every role, one write sent several times at once, reset and invite links reused, one user's page served to another, and real-world names in your forms. Two help with the report: `standards` maps findings to OWASP Top 10:2025, ASVS 5.0, WCAG 2.2, GDPR and UU PDP, and `seal` ties the report to the exact code it audited. Their output is a list of leads; t-minus confirms each one before it reports it.
+69 drop-in helpers in 3.2 (46 read-only checks, 5 live checks, 12 report tools and 6 tools); 3.1 added the first 25 in `skills/t-minus/scripts/extras/`, each with its own checklist that says when it applies. `node skills/t-minus/scripts/tminus.mjs extras` lists them, and `extras all <dir>` runs the read-only ones in about half a second. Five are live checks that only talk to an app on your own computer: every route as every role, one write sent several times at once, reset and invite links reused, one user's page served to another, and real-world names in your forms. Two help with the report: `standards` maps findings to OWASP Top 10:2025, ASVS 5.0, WCAG 2.2, GDPR and UU PDP, and `seal` ties the report to the exact code it audited. Their output is a list of leads; t-minus confirms each one before it reports it.
 
-`node --test tests/extras.test.mjs` runs 8 tests of them: planted problems in a small app, a duplicate-write check against a local server, the loopback-only rule, the standards mapping and the seal.
+`node --test tests/*.test.mjs` runs 115 tests of the helper script and the extras: planted problems in small apps, a duplicate-write check against a local server, the loopback-only rule, the standards mapping, the seal, tampering with the run log, and the Marketplace miss cases.
 
 ## New in 2.1: model routing
 
@@ -109,7 +123,7 @@ A second run, on a **live realtime web app** with no accounts, a NoSQL database 
 ```
 In the Claude desktop app, open the plugin browser in a local Code session and add the marketplace `VikDevarStudio/t-minus`.
 
-**Codex CLI, Gemini CLI, GitHub Copilot, Cursor and other agents** (should work, untested):
+**Codex CLI, Gemini CLI, GitHub Copilot, Cursor and other agents** (format-checked, not run end to end):
 ```bash
 npx skills@1.9.1 add VikDevarStudio/t-minus --skill t-minus -g
 ```
@@ -145,6 +159,19 @@ Run everything, or just the part you need. With the Claude Code plugin you get s
 | `/t-minus:timetravel` | timetravel | *(new in 3.0)* What breaks after day 7, 30 and 365? Moves the clock of a local copy forward |
 | `/t-minus:cockpit` | cockpit | *(new in 3.0)* Is the AI setup around the project safe? Agent instruction files, MCP servers, agent access to secrets |
 | `/t-minus:slides` | slides | *(new in 3.0)* Is this .pptx generic or AI slop? Per-slide fixes, or a new deck built in stages with your approval |
+| `/t-minus:plan` | plan | *(new in 3.2)* Is the idea or PRD safe to build? Before any code exists |
+| `/t-minus:triage` | triage | *(new in 3.2)* Is this emailed vulnerability report real? Reproduced on a local copy |
+| `/t-minus:incident` | incident | *(new in 3.2)* Something broke in production: likely cause and the smallest safe fix |
+| `/t-minus:acquire` | acquire | *(new in 3.2)* Before buying an app: hidden debt, data exposure, real costs; read-only |
+| `/t-minus:judge` | judge | *(new in 3.2)* Ranks many submissions on one rubric; read-only |
+| `/t-minus:second-opinion` | second-opinion | *(new in 3.2)* Re-checks another scanner's or pentester's report |
+| `/t-minus:manual` | manual | *(new in 3.2)* A plain-language owner's manual for your app |
+| `/t-minus:internal` | internal | *(new in 3.2)* Is an employee-built app safe to share inside the company? |
+| `/t-minus:ask` | ask | *(new in 3.2)* Follow-up questions about the last report |
+| `/t-minus:resume` | resume | *(new in 3.2)* Continues a stopped run from its checkpoint |
+| `/t-minus:launch` | launch | *(new in 3.2)* Watches the launch as it happens; read-only |
+| `/t-minus:retro` | retro | *(new in 3.2)* T+30: how the launch went against the predictions |
+| `/t-minus:rehearse` | rehearse | *(new in 3.2)* Rehearses a planned change (price, domain, provider, shutdown) on a copy and writes the runbook |
 
 Add `explain` to any command (for example `/t-minus:full explain`) to get a plain-language "why it matters" with each finding. To run t-minus on every pull request, see [docs/github-action.md](docs/github-action.md).
 
@@ -173,7 +200,15 @@ Claude will:
 | App Store / Google Play submission | [app-store.md](skills/t-minus/references/app-store.md) |
 | Accessibility, semantic colors, clutter and design | [accessibility-and-design.md](skills/t-minus/references/accessibility-and-design.md) |
 | Public pages and SEO | [public-pages-seo.md](skills/t-minus/references/public-pages-seo.md) |
-| Stack packs (Supabase, Firebase, Next.js, Stripe, hosting, hosted login, AI features, MongoDB, Expo) | [stacks/](skills/t-minus/references/stacks/README.md) |
+| Stack packs (Supabase, Firebase, Next.js, Stripe, hosting, hosted login, AI features, MongoDB, Expo, Django, Rails, Laravel, Flutter, Clerk, Convex, AI agents and MCP) | [stacks/](skills/t-minus/references/stacks/README.md) |
+| Abuse and people risks | [abuse.md](skills/t-minus/references/abuse.md) |
+| The app's own AI features | [ai-features.md](skills/t-minus/references/ai-features.md) |
+| Domain packs (kids, health and fintech, booking, delivery, API-only, no-code and more) | [packs/](skills/t-minus/references/packs/README.md) |
+| Persona and hands-on UX tests | [personas.md](skills/t-minus/references/personas.md), [ux-tests.md](skills/t-minus/references/ux-tests.md) |
+| Founder side, more legal, more store rules | [business.md](skills/t-minus/references/business.md), [legal-more.md](skills/t-minus/references/legal-more.md), [store-more.md](skills/t-minus/references/store-more.md) |
+| Drills, release, hidden surface, agent hygiene | [drills.md](skills/t-minus/references/drills.md), [release.md](skills/t-minus/references/release.md), [hidden-surface.md](skills/t-minus/references/hidden-surface.md), [agent-hygiene.md](skills/t-minus/references/agent-hygiene.md) |
+| Run control: budget, checkpoints, output styles | [run-control.md](skills/t-minus/references/run-control.md) |
+| Extra checks | [extras/](skills/t-minus/references/extras/README.md) |
 | Repository and CI | [repo-and-ci.md](skills/t-minus/references/repo-and-ci.md) |
 | Admin, roles and business customers | [admin-and-b2b.md](skills/t-minus/references/admin-and-b2b.md) |
 | User-posted content | [ugc.md](skills/t-minus/references/ugc.md) |
@@ -206,13 +241,14 @@ Full details, detection rules and install commands: [companions.md](skills/t-min
 
 ## What it runs and sends
 
-t-minus is Markdown instructions plus a small set of helper scripts in `skills/t-minus/scripts/`. The scripts use only Node's built-in modules (and, for the Python time machine, Python's standard library), so there is nothing to install. There are no hooks, MCP servers or background processes: a script runs only when Claude calls it during an audit, as a command you can see in your session. t-minus does not send data anywhere by itself.
+t-minus is Markdown instructions plus a small set of helper scripts in `skills/t-minus/scripts/`. The scripts use only Node's built-in modules (and, for the Python time machine, Python's standard library), so there is nothing to install. There are no MCP servers or background processes, and no hooks unless you turn on the optional `seatbelt` hook yourself (`docs/seatbelt.md`): a script runs only when Claude calls it during an audit, as a command you can see in your session. t-minus does not send data anywhere by itself.
 
 What the helper scripts do:
 
-- **Read files:** `inject-scan`, `cockpit`, `coverage`, `gate`, `ledger-diff`, `slides-scan`, `portable`, the 18 static extra checks and `standards`. They never open env files in your working folder; `history-scan` reports secrets it finds in old commits with the values masked.
+- **Read files:** `inject-scan`, `cockpit`, `coverage`, `gate`, `ledger-diff`, `slides-scan`, `portable`, the 42 static extra checks, `standards`, `score`, `summary`, `owners`, `catalog` and `sources`. `ai-diff`, `owners` and `checkpoint` run read-only git commands; `data-health` opens a SQLite file read-only. They never open env files in your working folder; `history-scan` reports secrets it finds in old commits with the values masked.
 - **Send requests only to this computer:** `difftest` and the five live extra checks refuse any address that is not localhost or 127.x. `cache-leak` only reads pages; the others send anything that could change data only when you add `--yes-send` (`role-matrix`: `--allow-writes`).
-- **Write files:** `effects snapshot` writes its snapshot (databases are opened read-only), `sandbox` copies your app into a new, empty folder outside it, `seal` writes `.t-minus/seal.json`, and a few checks write a report only when you pass `--out`.
+- **Write files:** `effects snapshot` writes its snapshot (databases are opened read-only), `sandbox` copies your app into a new, empty folder outside it, `seal`, `passport`, `issues`, `mission`, `decisions`, `dossier`, `flightlog` and `checkpoint` write only inside `.t-minus/` (`score --save` adds a line to `T-MINUS-HISTORY.md`), `plant` and `import-deck` write only to a folder you name outside the project, and a few checks write a report only when you pass `--out`.
+- **Run your tests:** `bite` runs your project's own test command on a temporary copy, and only when you add `--yes-run`.
 - **Move your app's clock:** `clock.cjs` (Node) and `py-clock` (Python) load into your app only when you start it with them, and shift the time that app sees. Your computer's clock is not changed.
 
 When you run it, it also asks Claude to work inside your project with the tools your session already has:
@@ -225,7 +261,7 @@ When you run it, it also asks Claude to work inside your project with the tools 
 
 It asks before anything destructive, such as rewriting git history, migrating data or rotating keys.
 
-Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) 2.13.8 in static mode (v3.0.0 plugin folders: skills, agents, commands and `.claude-plugin`): **0/100, SAFE**, no findings.
+Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) 2.13.8 in static mode (v3.2.0 plugin folders: skills, agents, commands and `.claude-plugin`): **0/100, SAFE**, no findings.
 
 ## What it can't do
 
@@ -250,7 +286,7 @@ t-minus stands on other people's work:
 - **[Laws of UX](https://lawsofux.com)** by Jon Yablonski: the UX laws t-minus checks against (Hick's, Jakob's, Fitts's, Tesler's and others).
 - **Standards and guidelines:** [OWASP](https://owasp.org), [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (W3C), Apple's App Store Review Guidelines and Google Play's policies.
 - **[NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector)** for the static safety scan.
-- **3.0 research, tools and test material:** every source, tool and license is listed in [CREDITS.md](CREDITS.md).
+- **3.0 to 3.2 research, tools and test material:** every source, tool and license is listed in [CREDITS.md](CREDITS.md).
 - **And other creators not mentioned here**, whose videos, posts and open-source work shaped the checklists.
 
 Built something t-minus learned from and you're not listed? [Open an issue](https://github.com/VikDevarStudio/t-minus/issues/new/choose).
