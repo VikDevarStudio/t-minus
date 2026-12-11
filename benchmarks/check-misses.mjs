@@ -21,7 +21,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
 const JSON_OUT = argv.includes('--json');
 const ti = argv.indexOf('--tminus');
-const TM = ti >= 0 && argv[ti + 1] ? path.resolve(argv[ti + 1]) : path.join(HERE, '..', 'skills', 't-minus', 'scripts', 'tminus.mjs');
+const TM = ti >= 0 && argv[ti + 1] ? path.resolve(argv[ti + 1]) : path.join(HERE, '..', 'plugins', 't-minus', 'skills', 't-minus', 'scripts', 'tminus.mjs');
 
 const MADE = []; // temporary folders, removed at the end
 function mkd(prefix) { const d = fs.mkdtempSync(path.join(os.tmpdir(), prefix)); MADE.push(d); return d; }

@@ -11,7 +11,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const TM = path.join(here, '..', 'skills', 't-minus', 'scripts', 'tminus.mjs');
+const TM = path.join(here, '..', 'plugins', 't-minus', 'skills', 't-minus', 'scripts', 'tminus.mjs');
 const ENV = { ...process.env, FORCE_COLOR: '0', NO_COLOR: '1' };
 
 function run(args) {

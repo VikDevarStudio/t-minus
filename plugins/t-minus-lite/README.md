@@ -24,7 +24,13 @@ The plan, incident, manual, slides, triage, acquire, judge, second-opinion, inte
 
 ## Install
 
-Install it from the Claude plugin directory. To get the full version instead, follow the install steps in the main t-minus README on GitHub.
+Install it from the Claude plugin directory, or straight from the t-minus repository:
+
+```
+/plugin install t-minus-lite --marketplace VikDevarStudio/t-minus
+```
+
+To get the full version instead, follow the install steps in the main t-minus README on GitHub.
 
 ## License
 

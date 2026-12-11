@@ -14,7 +14,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const TM = path.join(here, '..', 'skills', 't-minus', 'scripts', 'tminus.mjs');
+const TM = path.join(here, '..', 'plugins', 't-minus', 'skills', 't-minus', 'scripts', 'tminus.mjs');
 const ENV = { ...process.env, FORCE_COLOR: '0', NO_COLOR: '1' };
 
 function run(args) {
@@ -464,7 +464,7 @@ test('batch B checks are listed and each has a reference page', () => {
   const list = run(['extras']).out;
   for (const n of names) {
     assert.match(list, new RegExp('\\b' + n + '\\b'), n + ' listed');
-    const page = fs.readFileSync(path.join(here, '..', 'skills', 't-minus', 'references', 'extras', n + '.md'), 'utf8').replace(/\r\n/g, '\n'); // Windows checkouts use CR LF
+    const page = fs.readFileSync(path.join(here, '..', 'plugins', 't-minus', 'skills', 't-minus', 'references', 'extras', n + '.md'), 'utf8').replace(/\r\n/g, '\n'); // Windows checkouts use CR LF
     assert.match(page, /^# .+\n\*\*Phase:\*\* .+\n\*\*Applies when:\*\* .+\n\*\*Helper:\*\* .+tminus\.mjs /);
     assert.equal(run([n, '--help']).code, 0);
   }

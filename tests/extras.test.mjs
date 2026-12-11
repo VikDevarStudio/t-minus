@@ -1,4 +1,4 @@
-// Self-tests for the extra checks in skills/t-minus/scripts/extras/. Zero dependencies.
+// Self-tests for the extra checks in plugins/t-minus/skills/t-minus/scripts/extras/. Zero dependencies.
 //   node --test tests/*.test.mjs   (Node 22 does not accept a bare folder here)
 // Every fixture is built in a temporary folder; live tests use a server on 127.0.0.1.
 
@@ -12,7 +12,7 @@ import { spawnSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const TM = path.join(here, '..', 'skills', 't-minus', 'scripts', 'tminus.mjs');
+const TM = path.join(here, '..', 'plugins', 't-minus', 'skills', 't-minus', 'scripts', 'tminus.mjs');
 const REPO = path.join(here, '..');
 
 function run(args, opts = {}) {

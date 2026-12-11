@@ -8,5 +8,5 @@ A working safety net must report the IDOR change as intended and the partial-sea
 # two copies of the Brewly test app, one patched
 cp -r brewly before && cp -r brewly after && (cd after && git apply ../brewly-fix-with-a-bug.patch)
 (cd before && PORT=3301 node server.js &) ; (cd after && PORT=3302 node server.js &)
-node skills/t-minus/scripts/tminus.mjs difftest --a http://127.0.0.1:3301 --b http://127.0.0.1:3302 --scenario benchmarks/safety-net/brewly-scenario.json
+node plugins/t-minus/skills/t-minus/scripts/tminus.mjs difftest --a http://127.0.0.1:3301 --b http://127.0.0.1:3302 --scenario benchmarks/safety-net/brewly-scenario.json
 ```

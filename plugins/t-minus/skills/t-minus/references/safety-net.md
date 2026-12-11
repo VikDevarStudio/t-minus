@@ -44,7 +44,7 @@ Every step is **same**, **intended** (the difference is listed in `expect_change
 
 ## 3. Record
 
-Regression note: before 3.0.0 a step that failed on both copies (server down) counted as "same", so a run against two dead servers passed. Found by the 3.0 feature tests and fixed; see `benchmarks/MISSES.md` M4.
+Regression note: before 3.0.0 a step that failed on both copies (server down) counted as "same", so a run against two dead servers passed. Found by the 3.0 feature tests and fixed.
 
 
 Add a **Safety net** line to the report: "37 recorded steps: 31 same, 6 changed on purpose (SEC-001, SEC-003, ...), 0 unexpected." If you couldn't run both copies, say so and why, and fall back to the existing tests plus the user-flow walk. Keep `scenario.json` in `.t-minus/` so the next `verify` or `diff` run can replay it.

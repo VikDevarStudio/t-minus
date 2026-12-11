@@ -21,7 +21,7 @@ Seatbelt is a pattern check, not a proof. It will miss dangerous edits written i
 
 ## Turn it on
 
-You need Node 18 or newer. Find where the t-minus plugin lives on your computer (for a plugin install, Claude Code's plugin folder; for a manual install, the folder you cloned). The script is at `skills/t-minus/scripts/seatbelt.mjs` inside it.
+You need Node 18 or newer. Find where the t-minus plugin lives on your computer (for a plugin install, Claude Code's plugin folder; for a manual install, the folder you cloned). The script is at `skills/t-minus/scripts/seatbelt.mjs` inside the installed plugin folder, or at `plugins/t-minus/skills/t-minus/scripts/seatbelt.mjs` in a clone of this repo.
 
 Add this to the project's `.claude/settings.json` (create the file if it doesn't exist; merge with an existing `hooks` block if there is one):
 
@@ -34,7 +34,7 @@ Add this to the project's `.claude/settings.json` (create the file if it doesn't
         "hooks": [
           {
             "type": "command",
-            "command": "node /absolute/path/to/t-minus/skills/t-minus/scripts/seatbelt.mjs"
+            "command": "node /absolute/path/to/skills/t-minus/scripts/seatbelt.mjs"
           }
         ]
       }
@@ -50,7 +50,7 @@ Check it works: ask Claude to remove the auth middleware from one route in a scr
 You can also test the script directly:
 
 ```sh
-echo '{"tool_name":"Edit","tool_input":{"file_path":"server.js","old_string":"app.get(\"/a\", requireAuth, h)","new_string":"app.get(\"/a\", h)"}}' | node skills/t-minus/scripts/seatbelt.mjs
+echo '{"tool_name":"Edit","tool_input":{"file_path":"server.js","old_string":"app.get(\"/a\", requireAuth, h)","new_string":"app.get(\"/a\", h)"}}' | node plugins/t-minus/skills/t-minus/scripts/seatbelt.mjs
 ```
 
 It prints one line of JSON with `"permissionDecision":"ask"`. For a harmless edit it prints nothing.

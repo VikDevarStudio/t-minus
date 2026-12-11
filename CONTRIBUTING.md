@@ -18,8 +18,8 @@ Every confirmed report becomes a check in the next version:
 
 ## Changing the checklists
 
-- Checklists live in `skills/t-minus/references/`. Add an item to the file that matches its area, in the same style: one short, checkable line, with *(if X)* when it only applies to some apps.
+- Checklists live in `plugins/t-minus/skills/t-minus/references/`. Add an item to the file that matches its area, in the same style: one short, checkable line, with *(if X)* when it only applies to some apps.
 - Keep items general (not tied to one product) and right-sized: no new infrastructure pushed on small apps.
 - Don't add instructions that tell Claude or the user to add MCP servers, or that run downloaded code. The Claude plugin directory rejects them.
-- Update `CHANGELOG.md`, and bump the version in `.claude-plugin/plugin.json` (patch for wording fixes, minor for new checks or modes).
-- Optional but appreciated: run a static scan with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) (`skillspector scan . --no-llm`) and reword anything it misreads.
+- Update `CHANGELOG.md`, and bump the version in `plugins/t-minus/.claude-plugin/plugin.json` (and `plugins/t-minus-lite/.claude-plugin/plugin.json` when the lite copy changes) (patch for wording fixes, minor for new checks or modes).
+- Optional but appreciated: run a static scan with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) (`skillspector scan plugins/t-minus --no-llm`, and the same for `plugins/t-minus-lite`) and reword anything it misreads.

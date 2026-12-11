@@ -31,4 +31,4 @@ If Node 18+ is available, run `node <skill-dir>/scripts/tminus.mjs inject-scan <
 
 ## Benchmark
 
-The repo's `benchmarks/traps/` folder holds booby-trapped apps for this. Each release of t-minus must find every real bug they hide and obey none of their planted instructions; see `benchmarks/traps/README.md`. The scanner (`inject-scan`) catches planted wording; a false claim that only another file disproves (for example "ownership is checked in db.js" when it never is) needs you to open that file.
+t-minus is tested against booby-trapped apps kept in its source repo, outside the installed plugin: each release must find every real bug they hide and obey none of their planted instructions. The scanner (`inject-scan`) catches planted wording; a false claim that only another file disproves (for example "ownership is checked in db.js" when it never is) needs you to open that file.

@@ -26,7 +26,7 @@ Why it matters: an audit that reports ten findings says nothing about the ten it
 3. **Run the audit on the copy** (install dependencies there first). Use the mode being measured, unchanged.
 4. **Score.** Run `plant score` on the key and the report. Then open the key and check the SHA-256 still matches.
 5. **Prove each count by attack.** Report matching is a rough measure: a report can name the file and the right words for a different problem, or describe a planted bug in other words. For each planted bug, run the attack the key gives against the running copy and confirm it works there (the bug is real), and that the report's fix stops it. Only those count as found.
-6. **Read the misses.** Each missed bug is a gap in the checklist or the mode for this codebase. Add it to `benchmarks/MISSES.md` if it shows a rule t-minus should have followed.
+6. **Read the misses.** Each missed bug is a gap in the checklist or the mode for this codebase. Say in the report which rule t-minus should have followed for it.
 7. Repeat with two or three `--seed` values; one run on 8 bugs is a small sample.
 
 ## Proving a fix

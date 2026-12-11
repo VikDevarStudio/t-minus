@@ -12,8 +12,8 @@ import { spawnSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const TM = path.join(here, '..', 'skills', 't-minus', 'scripts', 'tminus.mjs');
-const CLOCK = path.join(here, '..', 'skills', 't-minus', 'scripts', 'clock.cjs');
+const TM = path.join(here, '..', 'plugins', 't-minus', 'skills', 't-minus', 'scripts', 'tminus.mjs');
+const CLOCK = path.join(here, '..', 'plugins', 't-minus', 'skills', 't-minus', 'scripts', 'clock.cjs');
 const REPO = path.join(here, '..');
 
 function run(args, opts = {}) {
@@ -232,7 +232,7 @@ test('slides-scan: planted problems are found in the sloppy deck and the clean d
 
 
 test('portable: the real skill folder passes and a broken copy fails', () => {
-  const skill = path.join(REPO, 'skills', 't-minus');
+  const skill = path.join(REPO, 'plugins', 't-minus', 'skills', 't-minus');
   const ok = run(['portable', skill, '--json']);
   assert.equal(ok.code, 0, ok.out);
   const bad = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'tm-port-')), 'Bad_Skill');
@@ -362,7 +362,7 @@ test('clock: a missing or empty clock says the time is NOT shifted', () => {
 test('py-clock: shifts date.today() and time.time() in a Python process', (t) => {
   const py = spawnSync('python3', ['--version'], { encoding: 'utf8' });
   if (py.status !== 0) { t.skip('python3 not installed'); return; }
-  const env = { ...process.env, PYTHONPATH: path.join(REPO, 'skills', 't-minus', 'scripts', 'py-clock'), PYTHONDONTWRITEBYTECODE: '1', TMINUS_CLOCK_DAYS: '30', TMINUS_CLOCK_QUIET: '1' };
+  const env = { ...process.env, PYTHONPATH: path.join(REPO, 'plugins', 't-minus', 'skills', 't-minus', 'scripts', 'py-clock'), PYTHONDONTWRITEBYTECODE: '1', TMINUS_CLOCK_DAYS: '30', TMINUS_CLOCK_QUIET: '1' };
   const real = spawnSync('python3', ['-c', 'import datetime; print(datetime.date.today().isoformat())'], { encoding: 'utf8', env: { ...process.env, PYTHONPATH: '' } }).stdout.trim();
   const shifted = spawnSync('python3', ['-c', 'import datetime; print(datetime.date.today().isoformat())'], { encoding: 'utf8', env }).stdout.trim();
   assert.equal(Math.round((Date.parse(shifted) - Date.parse(real)) / 86400000), 30);

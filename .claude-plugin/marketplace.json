@@ -3,11 +3,19 @@
   "owner": {
     "name": "VikDevarStudio"
   },
+  "metadata": {
+    "description": "t-minus, a pre-launch audit for web and mobile apps, in two editions: the full plugin with helper scripts and a checklists-only lite copy."
+  },
   "plugins": [
     {
       "name": "t-minus",
-      "source": "./",
+      "source": "./plugins/t-minus",
       "description": "Pre-launch audit for web and mobile apps: security, legal, UX, edge cases, accessibility, design and SEO."
+    },
+    {
+      "name": "t-minus-lite",
+      "source": "./plugins/t-minus-lite",
+      "description": "Checklists-only edition of t-minus with no helper scripts: the same pre-launch audit areas, done by reading and testing."
     }
   ]
 }

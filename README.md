@@ -60,7 +60,7 @@ Full list and test results in [CHANGELOG.md](CHANGELOG.md).
 
 ## Extra checks (new in 3.1, 69 in 3.2)
 
-69 drop-in helpers in 3.2 (46 read-only checks, 5 live checks, 12 report tools and 6 tools); 3.1 added the first 25 in `skills/t-minus/scripts/extras/`, each with its own checklist that says when it applies. `node skills/t-minus/scripts/tminus.mjs extras` lists them, and `extras all <dir>` runs the read-only ones in about half a second. Five are live checks that only talk to an app on your own computer: every route as every role, one write sent several times at once, reset and invite links reused, one user's page served to another, and real-world names in your forms. Two help with the report: `standards` maps findings to OWASP Top 10:2025, ASVS 5.0, WCAG 2.2, GDPR and UU PDP, and `seal` ties the report to the exact code it audited. Their output is a list of leads; t-minus confirms each one before it reports it.
+69 drop-in helpers in 3.2 (46 read-only checks, 5 live checks, 12 report tools and 6 tools); 3.1 added the first 25 in `plugins/t-minus/skills/t-minus/scripts/extras/`, each with its own checklist that says when it applies. `node plugins/t-minus/skills/t-minus/scripts/tminus.mjs extras` lists them, and `extras all <dir>` runs the read-only ones in about half a second. Five are live checks that only talk to an app on your own computer: every route as every role, one write sent several times at once, reset and invite links reused, one user's page served to another, and real-world names in your forms. Two help with the report: `standards` maps findings to OWASP Top 10:2025, ASVS 5.0, WCAG 2.2, GDPR and UU PDP, and `seal` ties the report to the exact code it audited. Their output is a list of leads; t-minus confirms each one before it reports it.
 
 `node --test tests/*.test.mjs` runs 131 tests of the helper script and the extras: planted problems in small apps, a duplicate-write check against a local server, the loopback-only rule (every request stays on the app you named), the standards mapping, the seal, tampering with the run log, and the Marketplace miss cases.
 
@@ -124,12 +124,15 @@ A second run, on a **live realtime web app** with no accounts, a NoSQL database 
 In the Claude desktop app, open the plugin browser in a local Code session and add the marketplace `VikDevarStudio/t-minus`.
 
 **Lite edition:** [`plugins/t-minus-lite`](plugins/t-minus-lite) is a checklists-only copy with no scripts, made for the Claude plugin directory. It has no coverage gate, extra checks or score, so use the full plugin above when you can.
+Install it from the same marketplace with `/plugin install t-minus-lite@t-minus`.
+
+The plugin lives in [`plugins/t-minus`](plugins/t-minus), so an install copies only the skill, agents and commands. The benchmark apps, their answer keys, tests and examples stay in this repository and never reach your machine. The install lines above are unchanged.
 
 **Codex CLI, Gemini CLI, GitHub Copilot, Cursor and other agents** (format-checked, not run end to end):
 ```bash
 npx skills@1.9.1 add VikDevarStudio/t-minus --skill t-minus -g
 ```
-or copy `skills/t-minus` into `~/.agents/skills/` (Codex, Gemini CLI and Copilot read it), `~/.cursor/skills/` or `~/.gemini/skills/`. Exact lines for macOS, Linux and Windows, and a paste-in option for any agent, are in [INSTALL.md](INSTALL.md).
+or copy `plugins/t-minus/skills/t-minus` into `~/.agents/skills/` (Codex, Gemini CLI and Copilot read it), `~/.cursor/skills/` or `~/.gemini/skills/`. Exact lines for macOS, Linux and Windows, and a paste-in option for any agent, are in [INSTALL.md](INSTALL.md).
 
 ## Usage
 
@@ -193,31 +196,31 @@ Claude will:
 
 | Area | Checklist |
 |---|---|
-| Security | [security.md](skills/t-minus/references/security.md) |
-| UX, onboarding and choices | [ux.md](skills/t-minus/references/ux.md) |
-| Polish, bugs, typos and user flows | [polish-and-flows.md](skills/t-minus/references/polish-and-flows.md) |
-| Reliability and edge cases | [reliability.md](skills/t-minus/references/reliability.md) |
-| Production readiness and operations | [operations.md](skills/t-minus/references/operations.md) |
-| Legal and compliance | [legal.md](skills/t-minus/references/legal.md) |
-| App Store / Google Play submission | [app-store.md](skills/t-minus/references/app-store.md) |
-| Accessibility, semantic colors, clutter and design | [accessibility-and-design.md](skills/t-minus/references/accessibility-and-design.md) |
-| Public pages and SEO | [public-pages-seo.md](skills/t-minus/references/public-pages-seo.md) |
-| Stack packs (Supabase, Firebase, Next.js, Stripe, hosting, hosted login, AI features, MongoDB, Expo, Django, Rails, Laravel, Flutter, Clerk, Convex, AI agents and MCP) | [stacks/](skills/t-minus/references/stacks/README.md) |
-| Abuse and people risks | [abuse.md](skills/t-minus/references/abuse.md) |
-| The app's own AI features | [ai-features.md](skills/t-minus/references/ai-features.md) |
-| Domain packs (kids, health and fintech, booking, delivery, API-only, no-code and more) | [packs/](skills/t-minus/references/packs/README.md) |
-| Persona and hands-on UX tests | [personas.md](skills/t-minus/references/personas.md), [ux-tests.md](skills/t-minus/references/ux-tests.md) |
-| Founder side, more legal, more store rules | [business.md](skills/t-minus/references/business.md), [legal-more.md](skills/t-minus/references/legal-more.md), [store-more.md](skills/t-minus/references/store-more.md) |
-| Drills, release, hidden surface, agent hygiene | [drills.md](skills/t-minus/references/drills.md), [release.md](skills/t-minus/references/release.md), [hidden-surface.md](skills/t-minus/references/hidden-surface.md), [agent-hygiene.md](skills/t-minus/references/agent-hygiene.md) |
-| Run control: budget, checkpoints, output styles | [run-control.md](skills/t-minus/references/run-control.md) |
-| Extra checks | [extras/](skills/t-minus/references/extras/README.md) |
-| Repository and CI | [repo-and-ci.md](skills/t-minus/references/repo-and-ci.md) |
-| Admin, roles and business customers | [admin-and-b2b.md](skills/t-minus/references/admin-and-b2b.md) |
-| User-posted content | [ugc.md](skills/t-minus/references/ugc.md) |
-| Languages and countries | [i18n.md](skills/t-minus/references/i18n.md) |
-| Live site (deployed) | [live.md](skills/t-minus/references/live.md) |
-| Blind red-team pass | [redteam.md](skills/t-minus/references/redteam.md) |
-| Launch day and the first week | [launch-day.md](skills/t-minus/references/launch-day.md) |
+| Security | [security.md](plugins/t-minus/skills/t-minus/references/security.md) |
+| UX, onboarding and choices | [ux.md](plugins/t-minus/skills/t-minus/references/ux.md) |
+| Polish, bugs, typos and user flows | [polish-and-flows.md](plugins/t-minus/skills/t-minus/references/polish-and-flows.md) |
+| Reliability and edge cases | [reliability.md](plugins/t-minus/skills/t-minus/references/reliability.md) |
+| Production readiness and operations | [operations.md](plugins/t-minus/skills/t-minus/references/operations.md) |
+| Legal and compliance | [legal.md](plugins/t-minus/skills/t-minus/references/legal.md) |
+| App Store / Google Play submission | [app-store.md](plugins/t-minus/skills/t-minus/references/app-store.md) |
+| Accessibility, semantic colors, clutter and design | [accessibility-and-design.md](plugins/t-minus/skills/t-minus/references/accessibility-and-design.md) |
+| Public pages and SEO | [public-pages-seo.md](plugins/t-minus/skills/t-minus/references/public-pages-seo.md) |
+| Stack packs (Supabase, Firebase, Next.js, Stripe, hosting, hosted login, AI features, MongoDB, Expo, Django, Rails, Laravel, Flutter, Clerk, Convex, AI agents and MCP) | [stacks/](plugins/t-minus/skills/t-minus/references/stacks/README.md) |
+| Abuse and people risks | [abuse.md](plugins/t-minus/skills/t-minus/references/abuse.md) |
+| The app's own AI features | [ai-features.md](plugins/t-minus/skills/t-minus/references/ai-features.md) |
+| Domain packs (kids, health and fintech, booking, delivery, API-only, no-code and more) | [packs/](plugins/t-minus/skills/t-minus/references/packs/README.md) |
+| Persona and hands-on UX tests | [personas.md](plugins/t-minus/skills/t-minus/references/personas.md), [ux-tests.md](plugins/t-minus/skills/t-minus/references/ux-tests.md) |
+| Founder side, more legal, more store rules | [business.md](plugins/t-minus/skills/t-minus/references/business.md), [legal-more.md](plugins/t-minus/skills/t-minus/references/legal-more.md), [store-more.md](plugins/t-minus/skills/t-minus/references/store-more.md) |
+| Drills, release, hidden surface, agent hygiene | [drills.md](plugins/t-minus/skills/t-minus/references/drills.md), [release.md](plugins/t-minus/skills/t-minus/references/release.md), [hidden-surface.md](plugins/t-minus/skills/t-minus/references/hidden-surface.md), [agent-hygiene.md](plugins/t-minus/skills/t-minus/references/agent-hygiene.md) |
+| Run control: budget, checkpoints, output styles | [run-control.md](plugins/t-minus/skills/t-minus/references/run-control.md) |
+| Extra checks | [extras/](plugins/t-minus/skills/t-minus/references/extras/README.md) |
+| Repository and CI | [repo-and-ci.md](plugins/t-minus/skills/t-minus/references/repo-and-ci.md) |
+| Admin, roles and business customers | [admin-and-b2b.md](plugins/t-minus/skills/t-minus/references/admin-and-b2b.md) |
+| User-posted content | [ugc.md](plugins/t-minus/skills/t-minus/references/ugc.md) |
+| Languages and countries | [i18n.md](plugins/t-minus/skills/t-minus/references/i18n.md) |
+| Live site (deployed) | [live.md](plugins/t-minus/skills/t-minus/references/live.md) |
+| Blind red-team pass | [redteam.md](plugins/t-minus/skills/t-minus/references/redteam.md) |
+| Launch day and the first week | [launch-day.md](plugins/t-minus/skills/t-minus/references/launch-day.md) |
 
 Items that only apply to some apps (payments, uploads, AI features, subscriptions, marketing pages) are marked conditional.
 
@@ -239,11 +242,11 @@ t-minus works on its own. During the audit it also checks whether your project a
 
 t-minus never adds MCP servers or connectors. If you already have a browser tool or a service connector (such as your database) connected, it uses it during the audit, read-only where possible.
 
-Full details, detection rules and install commands: [companions.md](skills/t-minus/references/companions.md). All of these belong to their authors and are under their own licenses. t-minus does not include their code.
+Full details, detection rules and install commands: [companions.md](plugins/t-minus/skills/t-minus/references/companions.md). All of these belong to their authors and are under their own licenses. t-minus does not include their code.
 
 ## What it runs and sends
 
-t-minus is Markdown instructions plus a small set of helper scripts in `skills/t-minus/scripts/`. The scripts use only Node's built-in modules (and, for the Python time machine, Python's standard library), so there is nothing to install. There are no MCP servers or background processes, and no hooks unless you turn on the optional `seatbelt` hook yourself (`docs/seatbelt.md`): a script runs only when Claude calls it during an audit, as a command you can see in your session. t-minus does not send data anywhere by itself.
+t-minus is Markdown instructions plus a small set of helper scripts in `plugins/t-minus/skills/t-minus/scripts/`. The scripts use only Node's built-in modules (and, for the Python time machine, Python's standard library), so there is nothing to install. There are no MCP servers or background processes, and no hooks unless you turn on the optional `seatbelt` hook yourself (`docs/seatbelt.md`): a script runs only when Claude calls it during an audit, as a command you can see in your session. t-minus does not send data anywhere by itself.
 
 What the helper scripts do:
 
@@ -263,7 +266,7 @@ When you run it, it also asks Claude to work inside your project with the tools 
 
 It asks before anything destructive, such as rewriting git history, migrating data or rotating keys.
 
-Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) 2.13.8 in static mode (v3.2.0 plugin folders: skills, agents, commands and `.claude-plugin`): **0/100, SAFE**, no findings.
+Scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) 2.13.8 in static mode (the shipped plugin folders `plugins/t-minus` and `plugins/t-minus-lite`): **0/100, SAFE**, no findings.
 
 ## What it can't do
 
@@ -284,7 +287,7 @@ t-minus is a checklist and helper, not a guarantee. It does not replace a profes
 t-minus stands on other people's work:
 
 - **[Ponytail](https://github.com/DietrichGebert/ponytail)** by DietrichGebert (MIT): the idea behind t-minus's "work lean" rules, making the smallest fix and reusing existing code before writing new code.
-- **Companion tools** and their authors are credited in [`companions.md`](skills/t-minus/references/companions.md): Playwright (Microsoft), the Cloudflare security-audit skill, UI UX Pro Max, the PRD skill (GitHub awesome-copilot), Superpowers (Jesse Vincent), shadcn/ui, Motion and Magic UI.
+- **Companion tools** and their authors are credited in [`companions.md`](plugins/t-minus/skills/t-minus/references/companions.md): Playwright (Microsoft), the Cloudflare security-audit skill, UI UX Pro Max, the PRD skill (GitHub awesome-copilot), Superpowers (Jesse Vincent), shadcn/ui, Motion and Magic UI.
 - **[Laws of UX](https://lawsofux.com)** by Jon Yablonski: the UX laws t-minus checks against (Hick's, Jakob's, Fitts's, Tesler's and others).
 - **Standards and guidelines:** [OWASP](https://owasp.org), [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (W3C), Apple's App Store Review Guidelines and Google Play's policies.
 - **[NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector)** for the static safety scan.

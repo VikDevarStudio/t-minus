@@ -14,8 +14,8 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.join(here, '..');
-const TM = path.join(REPO, 'skills', 't-minus', 'scripts', 'tminus.mjs');
-const SEATBELT = path.join(REPO, 'skills', 't-minus', 'scripts', 'seatbelt.mjs');
+const TM = path.join(REPO, 'plugins', 't-minus', 'skills', 't-minus', 'scripts', 'tminus.mjs');
+const SEATBELT = path.join(REPO, 'plugins', 't-minus', 'skills', 't-minus', 'scripts', 'seatbelt.mjs');
 const MISSES = path.join(REPO, 'benchmarks', 'check-misses.mjs');
 const ENV = { ...process.env, FORCE_COLOR: '0', NO_COLOR: '1' };
 
