@@ -591,10 +591,15 @@ async function runScenario(origin, sc) {
     if (step.json !== undefined) { headers['content-type'] = 'application/json'; body = JSON.stringify(fill(step.json, vars)); }
     else if (step.body !== undefined) body = fill(step.body, vars);
     const path0 = fill(step.path, vars);
-    const url = origin + path0;
+    // Build the address from the app's origin and refuse any step whose path
+    // would point it at another host (for example a path that starts with a dot
+    // after a port-less http://localhost).
+    let url = null;
+    try { const u = new URL(String(path0), origin); if (u.origin === origin && String(path0).startsWith('/')) url = u.href; } catch { /* not a path */ }
     const unfilled = [...new Set([path0, body || '', JSON.stringify(headers)].join(' ').match(/\{\{\w+\}\}/g) || [])];
     let status = 0; let out = null; let ctype = ''; let error = null;
     try {
+      if (!url) throw new Error(('path must start with / and stay on ' + origin + ': ' + path0));
       const res = await fetch(url, { method: step.method || 'GET', headers, body, redirect: 'manual' });
       status = res.status;
       ctype = res.headers.get('content-type') || '';

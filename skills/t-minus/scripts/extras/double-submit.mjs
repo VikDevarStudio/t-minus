@@ -4,7 +4,7 @@
 // Sends nothing unless --yes-send is given.
 
 import fs from 'node:fs';
-import { args, assertLoopback, render } from './_lib.mjs';
+import { args, assertLoopback, sameOrigin, render } from './_lib.mjs';
 
 export const meta = {
   name: 'double-submit',
@@ -37,6 +37,7 @@ export async function run(argv) {
   try {
     if (!opt.base || !opt.path || (!opt['check-url'] && !(opt.db && (opt.table || opt.query)))) { process.stderr.write(('' + HELP + '\n')); return 1; }
     const base = assertLoopback(String(opt.base));
+    sameOrigin(String(opt.path), base);
     const method = String(opt.method || 'POST').toUpperCase();
     const count = Math.max(1, Math.min(5, parseInt(opt.count || '2', 10) || 2));
     const mode = String(opt.mode || 'both');
@@ -47,7 +48,7 @@ export async function run(argv) {
       return 1;
     }
     if (opt.check && typeof opt.check === 'string') opt['check-url'] = opt.check;
-    if (opt['check-url']) assertLoopback(new URL(String(opt['check-url']), base).href);
+    if (opt['check-url']) sameOrigin(String(opt['check-url']), base);
 
     const headers = {};
     if (opt.headers) Object.assign(headers, JSON.parse(String(opt.headers)));
@@ -67,7 +68,7 @@ export async function run(argv) {
     const probe = async () => {
       if (db && opt.query) { const row = db.prepare(String(opt.query)).get(); return Number(row ? Object.values(row)[0] : NaN); }
       if (db) return Number(db.prepare(('SELECT COUNT(*) AS n FROM ' + opt.table + where)).get().n);
-      const res = await fetch(new URL(String(opt['check-url']), base), { headers: probeHeaders, redirect: 'manual' });
+      const res = await fetch(sameOrigin(String(opt['check-url']), base), { headers: probeHeaders, redirect: 'manual' });
       const text = await res.text();
       let data;
       try { data = JSON.parse(text); } catch { throw new Error(('--check-url returned ' + res.status + ', not JSON: ' + (text.slice(0, 100)))); }
@@ -80,7 +81,7 @@ export async function run(argv) {
     const send = async () => {
       const t0 = Date.now();
       try {
-        const res = await fetch(new URL(String(opt.path), base), { method, headers, body, redirect: 'manual' });
+        const res = await fetch(sameOrigin(String(opt.path), base), { method, headers, body, redirect: 'manual' });
         const text = await res.text();
         return { status: res.status, ms: Date.now() - t0, body: text.slice(0, 120) };
       } catch (e) { return { status: 0, ms: Date.now() - t0, body: e.message }; }

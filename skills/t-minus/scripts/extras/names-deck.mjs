@@ -6,7 +6,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { args, assertLoopback, render, textFiles, lineOf, excerpt } from './_lib.mjs';
+import { args, assertLoopback, sameOrigin, render, textFiles, lineOf, excerpt } from './_lib.mjs';
 
 export const meta = {
   name: 'names-deck',
@@ -109,7 +109,8 @@ function compare(kind, sent, stored) {
 
 async function live(opt) {
   const base = assertLoopback(String(opt.base));
-  if (opt['readback-url']) assertLoopback(new URL(String(opt['readback-url']), base).href);
+  sameOrigin(String(opt.path), base);
+  if (opt['readback-url']) sameOrigin(String(opt['readback-url']), base);
   const kind = String(opt.kind || guessKind(opt.field));
   let deck = DECK.filter((d) => kind === 'all' || d.kind === kind);
   if (opt.limit) deck = deck.slice(0, Math.max(1, parseInt(opt.limit, 10) || deck.length));
@@ -140,7 +141,7 @@ async function live(opt) {
     }
     const row = { id: d.id, kind: d.kind, value: d.value, note: d.note };
     try {
-      const res = await fetch(new URL(String(opt.path), base), { method, headers, body, redirect: 'manual' });
+      const res = await fetch(sameOrigin(String(opt.path), base), { method, headers, body, redirect: 'manual' });
       const text = await res.text();
       row.status = res.status;
       if (res.status >= 500) { row.outcome = 'crashed'; row.detail = message(text); } else if (res.status >= 400) { row.outcome = 'rejected'; row.detail = message(text); } else if (res.status >= 300) { row.outcome = 'redirect'; row.detail = res.headers.get('location') || ''; } else { row.outcome = 'accepted'; }
@@ -149,7 +150,7 @@ async function live(opt) {
         const cookie = cookieJoin(opt.cookie, setCookies(res));
         if (cookie) rh.cookie = cookie;
         if (opt['token-field']) { try { const tok = pick(JSON.parse(text), opt['token-field']); if (tok) rh.Authorization = ('Bearer ' + tok); } catch { /* no token */ } }
-        const rb = await fetch(new URL(String(opt['readback-url']).replace(/\{\{n\}\}/g, n), base), { headers: rh, redirect: 'manual' });
+        const rb = await fetch(sameOrigin(String(opt['readback-url']).replace(/\{\{n\}\}/g, n), base), { headers: rh, redirect: 'manual' });
         const rbText = await rb.text();
         let stored;
         try { stored = opt['readback-field'] ? pick(JSON.parse(rbText), opt['readback-field']) : undefined; } catch { stored = undefined; }

@@ -7,7 +7,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { args, assertLoopback, render, textFiles, lineOf, excerpt } from './_lib.mjs';
+import { args, assertLoopback, sameOrigin, render, textFiles, lineOf, excerpt } from './_lib.mjs';
 
 export const meta = {
   name: 'cache-leak',
@@ -55,7 +55,7 @@ async function prepare(base, name, spec) {
   let cookie = spec.cookie || '';
   if (spec.login) {
     const l = spec.login;
-    const res = await fetch(new URL(l.path, base), {
+    const res = await fetch(sameOrigin(l.path, base), {
       method: l.method || 'POST', redirect: 'manual',
       headers: { 'content-type': l.form ? 'application/x-www-form-urlencoded' : 'application/json', ...(l.headers || {}) },
       body: l.form ? new URLSearchParams(l.body || {}).toString() : JSON.stringify(l.body || {}),
@@ -92,7 +92,7 @@ function collectIds(v, out, depth = 0) {
 function jsonOf(text) { try { return JSON.parse(text); } catch { return null; } }
 
 async function get(base, p, headers, extra = {}) {
-  const res = await fetch(new URL(p, base), { headers: { ...headers, ...extra }, redirect: 'manual' });
+  const res = await fetch(sameOrigin(p, base), { headers: { ...headers, ...extra }, redirect: 'manual' });
   const text = (await res.text()).slice(0, 400000);
   const h = Object.fromEntries([...res.headers].map(([k, v]) => [k.toLowerCase(), v]));
   return { status: res.status, headers: h, text };
@@ -125,7 +125,7 @@ function hasMarker(text, markers) {
 // A marker in someone else's answer is either a cache serving A's copy, or the
 // route simply lets them read A's data. A cache-busting query tells them apart.
 async function leakOrAccess(base, p, headers, who, status, n, markers) {
-  const u = new URL(p, base);
+  const u = sameOrigin(p, base);
   u.searchParams.set('_cl', String(Date.now()));
   let again = null;
   try { again = await get(base, u.pathname + u.search, headers); } catch { /* ignore */ }
@@ -158,7 +158,7 @@ async function live(opt) {
   for (const p of paths) {
     if (/:[A-Za-z_]\w*|<[^>]+>|\{[^}]+\}/.test(p)) { notes.push(('skipped ' + p + ': fill in path parameters')); continue; }
     // learn markers on cache-busted URLs, so a URL-keyed cache cannot mix them up
-    const bust = (who) => { const u = new URL(p, base); u.searchParams.set('_cl', ('learn-' + who + '-' + (Date.now()))); return u.pathname + u.search; };
+    const bust = (who) => { const u = sameOrigin(p, base); u.searchParams.set('_cl', ('learn-' + who + '-' + (Date.now()))); return u.pathname + u.search; };
     const la = await get(base, bust('a'), hA);
     const ja = jsonOf(la.text);
     if (ja && la.status < 300) collectIds(ja, markersA);

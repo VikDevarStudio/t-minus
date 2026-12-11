@@ -5,7 +5,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { args, assertLoopback, render, textFiles, lineOf, readText, walk } from './_lib.mjs';
+import { args, assertLoopback, sameOrigin, render, textFiles, lineOf, readText, walk } from './_lib.mjs';
 
 export const meta = {
   name: 'role-matrix',
@@ -47,7 +47,7 @@ async function prepareRole(base, name, spec) {
   let cookie = spec.cookie || '';
   if (spec.login) {
     const l = spec.login;
-    const res = await fetch(new URL(l.path, base), {
+    const res = await fetch(sameOrigin(l.path, base), {
       method: l.method || 'POST', redirect: 'manual',
       headers: { 'content-type': l.form ? 'application/x-www-form-urlencoded' : 'application/json', ...(l.headers || {}) },
       body: l.form ? new URLSearchParams(l.body || {}).toString() : JSON.stringify(l.body || {}),
@@ -220,6 +220,8 @@ export async function run(argv) {
     const base = assertLoopback(String(opt.base));
     const routes = readJson(opt.routes, 'routes');
     const roleSpecs = readJson(opt.roles, 'roles');
+    for (const r of routes) sameOrigin(r.path, base);
+    for (const n of Object.keys(roleSpecs)) if (roleSpecs[n] && roleSpecs[n].login) sameOrigin(roleSpecs[n].login.path, base);
     if (!roleSpecs.anonymous) roleSpecs.anonymous = {};
     const loginRe = new RegExp(opt['login-re'] || 'login|signin|sign-in|masuk|auth', 'i');
     const roleNames = ['anonymous', ...Object.keys(roleSpecs).filter((n) => n !== 'anonymous')];
@@ -239,7 +241,7 @@ export async function run(argv) {
         if (!SAFE.has(method) && r.body !== undefined) { headers['content-type'] = headers['content-type'] || 'application/json'; body = typeof r.body === 'string' ? r.body : JSON.stringify(r.body); }
         let status = 0; let location = ''; let ctype = ''; let text = ''; let got;
         try {
-          const res = await fetch(new URL(r.path, base), { method, headers, body, redirect: 'manual' });
+          const res = await fetch(sameOrigin(r.path, base), { method, headers, body, redirect: 'manual' });
           status = res.status; location = res.headers.get('location') || ''; ctype = res.headers.get('content-type') || '';
           text = method === 'HEAD' ? '' : (await res.text()).slice(0, 20000);
           got = classify(status, location, ctype, text, loginRe);

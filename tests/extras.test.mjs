@@ -158,6 +158,35 @@ test('live checks refuse a non-loopback address', () => {
   }
 });
 
+test('live checks send nothing to another host named in a path, route or login block', async () => {
+  const hits = [];
+  const srv = http.createServer((req, res) => { hits.push(req.headers.host + req.url); res.setHeader('content-type', 'application/json'); res.end('[]'); });
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  const port = srv.address().port;
+  // The base is one loopback port; every path points at a second listener on
+  // another origin (localhost instead of 127.0.0.1), which must stay silent.
+  const base = 'http://127.0.0.1:' + port;
+  const other = 'http://localhost:' + port;
+  const dir = tmp({
+    'routes.json': JSON.stringify([{ method: 'GET', path: '//localhost:' + port + '/route-leak', expect: { guest: 'deny' } }]),
+    'roles.json': JSON.stringify({ guest: {} }),
+    'roles-login.json': JSON.stringify({ member: { login: { path: other + '/login-leak', body: { email: 'a@b.c', password: 'pw' } } } }),
+    'routes-ok.json': JSON.stringify([{ method: 'GET', path: '/fine', expect: { member: 'allow' } }]),
+  });
+  try {
+    const calls = [
+      ['role-matrix', '--base', base, '--routes', path.join(dir, 'routes.json'), '--roles', path.join(dir, 'roles.json')],
+      ['role-matrix', '--base', base, '--routes', path.join(dir, 'routes-ok.json'), '--roles', path.join(dir, 'roles-login.json')],
+      ['cache-leak', '--base', base, '--paths', other + '/cache-leak', '--as-a', '{"cookie":"sid=A"}', '--as-b', '{}'],
+      ['double-submit', '--base', base, '--path', other + '/order', '--body', '{}', '--check-url', '/orders', '--yes-send'],
+      ['double-submit', '--base', base, '--path', '/order', '--body', '{}', '--check-url', other + '/orders', '--yes-send'],
+      ['names-deck', '--base', base, '--path', other + '/signup', '--field', 'name', '--template', '{"name":"{{value}}"}', '--yes-send'],
+    ];
+    for (const c of calls) await runAsync(c);
+    assert.deepEqual(hits.filter((h) => h.startsWith('localhost:')), [], 'a request went to another origin');
+  } finally { srv.close(); }
+});
+
 test('double-submit counts duplicate effects on a local server', async () => {
   const rows = [];
   const srv = http.createServer((req, res) => {

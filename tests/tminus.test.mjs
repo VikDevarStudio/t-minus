@@ -195,6 +195,16 @@ test('difftest: an explained change is intended, any other change is UNEXPECTED'
   assert.equal(j.rows.find((x) => x.step === 'search').result, 'UNEXPECTED');
 });
 
+test('difftest refuses a step whose path leaves the app', async () => {
+  const dir = tmp({ 'sc.json': JSON.stringify({ steps: [{ path: '.example.invalid/leak' }, { path: 'leak' }] }) });
+  // With a port-less base, the old string join turned .example.invalid/leak
+  // into a request to localhost.example.invalid, another machine.
+  const r = await runAsync(['difftest', '--a', 'http://localhost', '--b', 'http://localhost', '--scenario', path.join(dir, 'sc.json'), '--json']);
+  const rows = JSON.parse(r.out).rows;
+  assert.equal(rows.length, 2);
+  for (const row of rows) assert.match(row.error, /path must start with \/ and stay on http:\/\/localhost/);
+});
+
 test('difftest refuses anything that is not on this computer', () => {
   const dir = tmp({ 'sc.json': JSON.stringify({ steps: [{ path: '/' }] }) });
   const r = run(['difftest', '--a', 'https://example.com', '--b', 'http://127.0.0.1:1', '--scenario', path.join(dir, 'sc.json')]);

@@ -102,6 +102,18 @@ export function assertLoopback(u) {
   return url;
 }
 
+// Every request a live check sends must stay on the app the owner named. A
+// route path such as //other.host/x, or a full http address in a route list,
+// login block or --path, would otherwise send cookies, tokens and passwords to
+// another machine. Resolve each path against the base and refuse any other
+// origin before the request goes out.
+export function sameOrigin(p, base) {
+  const b = base instanceof URL ? base : new URL(String(base));
+  const u = new URL(String(p), b);
+  if (u.origin !== b.origin) throw new Error(('refusing ' + u.origin + ': live extra checks only send requests to ' + b.origin + ', the app named in --base.'));
+  return u;
+}
+
 const SEV_ORDER = { CRITICAL: 0, HIGH: 1, MEDIUM: 2, LOW: 3, INFO: 4 };
 
 // result = { title, findings: [{ sev, file, line, what, fix }], notes: [string] }
